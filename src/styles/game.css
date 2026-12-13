@@ -275,9 +275,135 @@ dialog p + p {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  button { transition: none; }
+  button {
+    transition: none;
+  }
   .action:active,
   .action[aria-pressed="true"] {
     transform: none;
+  }
+}
+main.simple button {
+  transition: none;
+  transform: none;
+}
+main.simple .station,
+main.simple .shop,
+main.simple .panel,
+main.simple button {
+  box-shadow: none;
+}
+.shop {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--round);
+  box-shadow: var(--shadow);
+  margin: var(--lg) auto var(--xl);
+}
+.home h2 {
+  margin: 0;
+}
+.tag {
+  font: italic var(--large) var(--display);
+  color: var(--secondary);
+  text-align: center;
+}
+.home footer,
+.pair {
+  display: flex;
+  align-items: stretch;
+  gap: var(--md);
+}
+.home footer {
+  justify-content: space-between;
+  align-items: center;
+}
+footer {
+  margin-top: var(--xl);
+}
+footer select {
+  width: auto;
+  font: var(--normal) var(--body);
+}
+.light {
+  color: var(--secondary);
+  background: var(--surface);
+  border: var(--edge);
+  box-shadow: 0 3px var(--latte);
+  font-size: var(--normal);
+  padding-inline: var(--xs);
+}
+.light:active {
+  color: var(--surface);
+}
+.danger {
+  background: var(--warning);
+}
+.reward {
+  text-align: center;
+  color: var(--success);
+  font-weight: bold;
+}
+.panel label:has(select),
+.panel label:has([type="checkbox"]) {
+  margin-block: var(--sm);
+}
+input[type="range"]:focus-visible {
+  outline-offset: -3px;
+}
+input[type="checkbox"] {
+  appearance: none;
+  width: var(--target);
+  margin: 0;
+  background: var(--surface);
+  border: 2px solid var(--coffee);
+  border-radius: var(--radius);
+  display: grid;
+  place-items: center;
+}
+input[type="checkbox"]:checked {
+  background: var(--button);
+}
+input[type="checkbox"]:checked::after {
+  content: "";
+  width: 8px;
+  height: 16px;
+  border: solid var(--on-button);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+@media (forced-colors: active) {
+  input[type="checkbox"] {
+    appearance: auto;
+  }
+}
+.recipe dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--xs);
+}
+.recipe dd {
+  font-weight: 700;
+  text-align: right;
+  margin: 0;
+}
+.recipe ol {
+  padding-left: var(--xl);
+  line-height: 1.65;
+}
+.recipe p {
+  color: var(--secondary);
+}
+@media (max-height: 680px) {
+  .shop {
+    width: min(100%, 48vh);
+    margin: var(--sm) auto var(--lg);
+  }
+  .home h2 {
+    font-size: 1.25rem;
+  }
+  footer {
+    margin-top: var(--md);
   }
 }

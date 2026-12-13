@@ -1,0 +1,19 @@
+---
+import {standard,ratio,goal,windows,targets,duration} from '../game/brew';
+---
+<article class="recipe">
+  <h2 tabindex="-1" id="book-title"><span x-text="t.book"></span> · V60</h2>
+  <dl>
+    <dt x-text="t.dose"></dt><dd>{standard.dose} g</dd>
+    <dt x-text="t.water"></dt><dd>{goal.water} g</dd>
+    <dt x-text="t.ratio"></dt><dd>1:{ratio}</dd>
+    <dt x-text="t.temperature"></dt><dd>{standard.temperature} °C</dd>
+    <dt x-text="t.grind"></dt><dd x-text={`t.${standard.grind}`}></dd>
+    <dt x-text="t.duration"></dt><dd>{duration} <span x-text="t.unit"></span></dd>
+  </dl>
+  <p x-text="t.instructions"></p>
+  <ol>
+    {targets.map(({water,time},i)=><li>{windows[i][0]}–{time} <span x-text="t.unit"></span> · <span x-text={i?'t.pour':'t.bloom'}></span> {water} g</li>)}
+    <li>{goal.time}–{duration} <span x-text="t.unit"></span> · <span x-text="t.drain"></span></li>
+  </ol>
+</article>

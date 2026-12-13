@@ -1,8 +1,11 @@
 export type Grind = 'fine'|'medium'|'coarse';
 export type Recipe = {dose:number; temperature:number; grind:Grind};
+export const standard: Recipe = {dose:15, temperature:93, grind:'medium'};
 export const targets = [{time:10,water:45},{time:55,water:105},{time:85,water:165},{time:115,water:225}];
 export const windows = [[0,10],[40,55],[70,85],[100,115]];
 export const duration=165;
+export const goal = targets[targets.length-1];
+export const ratio = goal.water / standard.dose;
 export class Brew {
   seconds=0; water=0; pouring=false; finished=false; checkpoints:number[]=[]; outside=0;
   constructor(public recipe:Recipe) {}
@@ -20,5 +23,5 @@ export class Brew {
     }
     if(this.seconds>=duration-1e-7){this.seconds=duration;this.finished=true;this.pouring=false;}
   }
-  score(){const r=this.recipe;const penalty=Math.abs(r.dose-15)*3+Math.abs(r.temperature-93)*2+(r.grind==='medium'?0:12)+Math.abs(this.water/r.dose-15)*3+targets.reduce((s,t,i)=>s+Math.abs((this.checkpoints[i]??0)-t.water)*.15,0)+this.outside*.3;return Math.max(0,Math.min(100,Math.round(100-penalty)));}
+  score(){const r=this.recipe;const penalty=Math.abs(r.dose-standard.dose)*3+Math.abs(r.temperature-standard.temperature)*2+(r.grind===standard.grind?0:12)+Math.abs(this.water/r.dose-ratio)*3+targets.reduce((s,t,i)=>s+Math.abs((this.checkpoints[i]??0)-t.water)*.15,0)+this.outside*.3;return Math.max(0,Math.min(100,Math.round(100-penalty)));}
 }

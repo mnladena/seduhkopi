@@ -3,7 +3,7 @@
 **seduh kopi.**
 Every brew tells a story.
 
-A cozy V60 simulator for web and PWA, with Capacitor configured for Android. The current interface is English. Indonesian is planned.
+A cozy V60 simulator for web and PWA, with Capacitor configured for Android. New players start in Indonesian. Choose English on Home or in Settings.
 
 Use Node 22 and npm from the repository root.
 
@@ -17,7 +17,9 @@ npm run preview
 
 Use `npm run dev` for development. Serve the production build at the origin root over localhost or HTTPS. Wait for service worker control, disconnect and reload. Development does not install the worker.
 
-Start with 15 g, 93 ?C and medium grind. Hold the pour button or focus it and hold Space. Release at 45, 105, 165 and 225 g during the indicated windows. Time runs at 3?. At 165 simulated seconds, check quality and gold, then brew again. IndexedDB stores gold only.
+Choose Start brewing to set up the V60. Start with 15 g, 93 °C and medium grind. Hold the pour button or focus it and hold Space. Release at 45, 105, 165 and 225 g during the indicated windows. Time runs at 3×. At 165 simulated seconds, check quality and gold, then brew again. Retry uses the current recipe. Edit recipe returns to setup. IndexedDB stores gold and localStorage stores preferences. Reset progress asks before clearing gold.
+
+See [navigation](docs/NAVIGATION_SPEC.md), [localization](docs/LOCALIZATION.md) and the [Home screen](docs/screenshots/phase2-home-390.png).
 
 The station uses local SVG. A real `public/rive/brewing.riv` is optional and requires a rebuild. Android packages `dist` without registering the worker. No native project is included.
 

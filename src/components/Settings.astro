@@ -1,0 +1,20 @@
+---
+import Language from './Language.astro';
+import GamePanel from './GamePanel.astro';
+import GameButton from './GameButton.astro';
+import {version} from '../../package.json';
+---
+<GamePanel>
+  <h2 tabindex="-1" id="settings-title" x-text="t.settings"></h2>
+  <label><span x-text="t.language"></span><Language/></label>
+  <label><span x-text="t.motion"></span><input type="checkbox" x-model="settings.reduced"/></label>
+  <label><span x-text="t.graphics"></span>
+    <select x-model="settings.quality">
+      <option value="auto" x-text="t.auto"></option>
+      <option value="low" x-text="t.low"></option>
+    </select>
+  </label>
+  <small x-text="t.simple"></small>
+  <GameButton id="reset" class="danger" :disabled="!ready" aria-haspopup="dialog" @click="ask('reset')" x-text="t.reset"/>
+  <footer>seduh kopi. · v{version}</footer>
+</GamePanel>
