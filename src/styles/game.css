@@ -65,6 +65,7 @@ h1 img {
 .station canvas {
   width: 100%;
   display: block;
+  aspect-ratio: 8 / 5;
 }
 .stream {
   position: absolute;

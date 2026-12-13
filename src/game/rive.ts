@@ -24,7 +24,7 @@ export async function mountRive(canvas: HTMLCanvasElement) {
       autoplay: true,
       autoBind: true,
       onLoad: () => {
-        instance.resizeDrawingSurfaceToCanvas();
+        // Alpine resizes after revealing the canvas. Hidden bounds are zero.
         resolve(instance);
       },
       onLoadError: () => {

@@ -25,6 +25,6 @@ See the [brewing rules](docs/BREWING_SPEC.md), [score calculation](docs/SCORING_
 
 See [navigation](docs/NAVIGATION_SPEC.md), [localization](docs/LOCALIZATION.md) and the [Home screen](docs/screenshots/phase2-home-390.png).
 
-The station uses local SVG. A real `public/rive/brewing.riv` is optional and requires a rebuild. Android packages `dist` without registering the worker. No native project is included.
+The station loads [local Rive animation](docs/RIVE_SPEC.md#phase-4b-local-export) with SVG fallback. Rebuild after changing the export. Android packages `dist` without registering the worker. No native project is included.
 
 See [brand](docs/BRAND_GUIDELINES.md), [design](docs/GDD.md), [architecture](docs/TECH_SPEC.md), [Android](docs/CAPACITOR.md), [roadmap](docs/ROADMAP.md) and [tasks](docs/TASKS.md).

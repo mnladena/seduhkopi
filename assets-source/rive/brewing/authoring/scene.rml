@@ -1,0 +1,2208 @@
+<Rive version="1" kind="fragment">
+  <Artboard width="480" height="300" name="BrewingStation" styleId="0:7" defaultStateMachineId="0:2" viewModelId="0:3" viewModelInstanceId="0:4" id="0:1">
+    <LayoutComponentStyle id="0:7"/>
+    <Node name="StationArtwork">
+      <Node name="Steam">
+        <Node name="Glints" id="0:23" x="233.5" y="106">
+          <Node x="-233.5" y="-106">
+            <Shape x="234" y="111" name="GlintsArt">
+              <PointsPath name="Path">
+                <StraightVertex x="50" y="-48"/>
+                <StraightVertex x="50" y="-34"/>
+              </PointsPath>
+              <PointsPath name="Path">
+                <StraightVertex x="43" y="-41"/>
+                <StraightVertex x="57" y="-41"/>
+              </PointsPath>
+              <PointsPath name="Path">
+                <StraightVertex x="-51" y="36"/>
+                <StraightVertex x="-51" y="48"/>
+              </PointsPath>
+              <PointsPath name="Path">
+                <StraightVertex x="-57" y="42"/>
+                <StraightVertex x="-45" y="42"/>
+              </PointsPath>
+              <Stroke thickness="3" cap="round" join="round" name="Stroke">
+                <SolidColor colorValue="FFFFFBEA" name="Color"/>
+              </Stroke>
+            </Shape>
+          </Node>
+        </Node>
+        <Node name="Wisps" id="0:24" x="134" y="191">
+          <Node x="-134" y="-191">
+            <Shape x="132.719" y="175" name="WispsArt">
+              <PointsPath name="Path">
+                <CubicDetachedVertex x="-4.71875" y="16" outRotation="-2.27942" outDistance="18.4391"/>
+                <CubicDetachedVertex x="-3.71875" y="-16" inRotation="0.950547" inDistance="17.2047"/>
+              </PointsPath>
+              <PointsPath name="Path">
+                <CubicDetachedVertex x="7.28125" y="16" outRotation="-2.1294" outDistance="6.28931"/>
+                <CubicDetachedVertex x="8.28125" y="2" inRotation="2.35619" inDistance="5.65685"/>
+              </PointsPath>
+              <Stroke thickness="3" cap="round" join="round" name="Stroke">
+                <SolidColor colorValue="FFFFFBEA" name="Color"/>
+              </Stroke>
+            </Shape>
+          </Node>
+        </Node>
+      </Node>
+      <Node name="Kettle" id="0:18" x="240.72" y="52.52">
+        <Node x="-240.72" y="-52.52">
+          <Node name="KettleArt">
+            <Node name="KettleLid">
+              <Shape x="375.24" y="86.74" name="LidEdge">
+                <PointsPath name="Path">
+                  <StraightVertex x="-34.22" y="0"/>
+                  <StraightVertex x="34.22" y="0"/>
+                </PointsPath>
+                <Stroke thickness="5.9" cap="round" join="round" name="Stroke">
+                  <SolidColor colorValue="FF39372B" name="Color"/>
+                </Stroke>
+              </Shape>
+              <Shape x="375.24" y="74.645" name="LidDome">
+                <PointsPath isClosed="true" name="Path">
+                  <CubicDetachedVertex x="-41.3" y="10.915" outRotation="-0.813169" outDistance="40.066"/>
+                  <CubicDetachedVertex x="41.3" y="10.915" inRotation="-2.32842" inDistance="40.066"/>
+                </PointsPath>
+                <Fill name="Fill">
+                  <SolidColor colorValue="FFA5B49A" name="Color"/>
+                </Fill>
+                <Stroke thickness="2.832" cap="round" join="round" name="Stroke">
+                  <SolidColor colorValue="FF39372B" name="Color"/>
+                </Stroke>
+              </Shape>
+              <Shape x="375.83" y="57.24" name="WoodKnob">
+                <PointsPath isClosed="true" name="Path">
+                  <StraightVertex x="-7.67001" y="8.26"/>
+                  <CubicDetachedVertex x="-12.39" y="-5.9" outRotation="-0.34877" outDistance="9.20771"/>
+                  <CubicDetachedVertex x="12.39" y="-5.9" inRotation="-2.76109" inDistance="8.47266"/>
+                  <StraightVertex x="7.66998" y="8.26"/>
+                </PointsPath>
+                <Fill name="Fill">
+                  <SolidColor colorValue="FFB77344" name="Color"/>
+                </Fill>
+                <Stroke thickness="2.832" cap="round" join="round" name="Stroke">
+                  <SolidColor colorValue="FF39372B" name="Color"/>
+                </Stroke>
+              </Shape>
+            </Node>
+            <Node name="KettleBody">
+              <Shape x="345.15" y="128.04" name="EnamelShine">
+                <PointsPath name="Path">
+                  <StraightVertex x="-5.31" y="24.78"/>
+                  <StraightVertex x="5.31" y="-24.78"/>
+                </PointsPath>
+                <Stroke thickness="4.72" cap="round" join="round" name="Stroke">
+                  <SolidColor colorValue="FFF5DFAB" name="Color"/>
+                </Stroke>
+              </Shape>
+              <Shape x="378.19" y="170.384" name="BodySeam">
+                <PointsPath name="Path">
+                  <CubicDetachedVertex x="-47.79" y="-1.04385" outRotation="0.14889" outDistance="31.8187"/>
+                  <CubicDetachedVertex x="47.79" y="-2.22385" inRotation="2.97249" inDistance="32.72"/>
+                </PointsPath>
+                <Stroke thickness="2.832" cap="round" join="round" name="Stroke">
+                  <SolidColor colorValue="FF39372B" name="Color"/>
+                </Stroke>
+              </Shape>
+              <Shape x="357.54" y="133.35" name="EnamelPanel">
+                <PointsPath isClosed="true" name="Path">
+                  <StraightVertex x="-11.8" y="-43.07"/>
+                  <StraightVertex x="22.42" y="-43.07"/>
+                  <StraightVertex x="14.16" y="43.07"/>
+                  <StraightVertex x="-22.42" y="43.07"/>
+                </PointsPath>
+                <Fill name="Fill">
+                  <SolidColor colorValue="FF89A38B" name="Color"/>
+                </Fill>
+              </Shape>
+              <Shape x="375.977" y="136.3" name="Enamel">
+                <PointsPath isClosed="true" name="Path">
+                  <CubicDetachedVertex x="-34.9572" y="-50.74" outRotation="1.96559" outDistance="20.4533"/>
+                  <CubicDetachedVertex x="-51.4772" y="7.08002" inRotation="-1.41214" inDistance="19.9168"/>
+                  <CubicDetachedVertex x="-52.6572" y="31.86" outRotation="1.69515" outDistance="12.6846"/>
+                  <CubicDetachedVertex x="-32.5972" y="50.74" inRotation="3.14159" inDistance="14.9467"/>
+                  <CubicDetachedVertex x="35.8428" y="50.74" outRotation="0" outDistance="14.9467"/>
+                  <CubicDetachedVertex x="51.1828" y="27.14" inRotation="1.27934" inDistance="16.4261"/>
+                  <StraightVertex x="33.4828" y="-50.74"/>
+                </PointsPath>
+                <Fill name="Fill">
+                  <SolidColor colorValue="FF648578" name="Color"/>
+                </Fill>
+                <Stroke thickness="2.832" cap="round" join="round" name="Stroke">
+                  <SolidColor colorValue="FF39372B" name="Color"/>
+                </Stroke>
+              </Shape>
+            </Node>
+            <Node name="KettleSpout">
+              <Shape x="302.08" y="133.678" name="SpoutSeam">
+                <PointsPath name="Path">
+                  <CubicDetachedVertex x="25.96" y="21.5022" outRotation="2.63743" outDistance="26.0552"/>
+                  <CubicDetachedVertex x="-25.96" y="-25.6978" inRotation="1.30908" inDistance="45.6063"/>
+                </PointsPath>
+                <Stroke thickness="2.832" cap="round" join="round" name="Stroke">
+                  <SolidColor colorValue="FF39372B" name="Color"/>
+                </Stroke>
+              </Shape>
+              <Shape x="284.38" y="109.685" name="Gooseneck">
+                <PointsPath isClosed="true" name="Path">
+                  <CubicDetachedVertex x="40.12" y="33.6946" outRotation="2.70041" outDistance="46.9782"/>
+                  <CubicDetachedVertex x="-42.48" y="-60.7054" inRotation="0.28473" inDistance="50.4096"/>
+                  <CubicDetachedVertex x="-46.02" y="-53.6254" outRotation="0.291457" outDistance="36.9587"/>
+                  <CubicDetachedVertex x="38.94" y="58.4746" inRotation="2.80765" inDistance="61.201"/>
+                  <StraightVertex x="46.02" y="51.3946"/>
+                  <StraightVertex x="46.02" y="31.3346"/>
+                </PointsPath>
+                <Fill name="Fill">
+                  <SolidColor colorValue="FF648578" name="Color"/>
+                </Fill>
+                <Stroke thickness="2.832" cap="round" join="round" name="Stroke">
+                  <SolidColor colorValue="FF39372B" name="Color"/>
+                </Stroke>
+              </Shape>
+            </Node>
+            <Node name="KettleHandle">
+              <Shape x="426.631" y="127.659" name="Grip">
+                <PointsPath name="Path">
+                  <CubicDetachedVertex x="-20.7112" y="-33.8386" outRotation="-0.301951" outDistance="50.2605"/>
+                  <CubicDetachedVertex x="-1.83124" y="38.1414" inRotation="-1.05841" inDistance="72.2064"/>
+                </PointsPath>
+                <Stroke thickness="11.8" cap="round" join="round" name="Stroke">
+                  <SolidColor colorValue="FF39372B" name="Color"/>
+                </Stroke>
+              </Shape>
+            </Node>
+          </Node>
+        </Node>
+      </Node>
+      <Node name="WaterStream" id="0:19" x="240.72" y="52.52">
+        <Node x="-240.72" y="-52.52">
+          <Node name="WaterStreamArt">
+            <Shape x="239.8" y="88.5" name="StreamLight">
+              <PointsPath name="Path">
+                <StraightVertex x="0.199997" y="-28.5"/>
+                <StraightVertex x="-0.199997" y="28.5"/>
+              </PointsPath>
+              <Stroke thickness="1" cap="round" join="round" name="Stroke">
+                <SolidColor colorValue="FFFFF9ED" name="Color"/>
+              </Stroke>
+            </Shape>
+            <Shape x="240.72" y="90.51" name="Flow">
+              <PointsPath isClosed="true" name="Path">
+                <CubicDetachedVertex x="-2.22" y="-37.99" outRotation="1.5554" outDistance="21.6559"/>
+                <CubicDetachedVertex x="-3.02" y="36.49" inRotation="-1.53985" inDistance="28.0134" outRotation="0.782075" outDistance="2.83787"/>
+                <CubicDetachedVertex x="3.02" y="36.49" inRotation="2.35952" inDistance="2.83787" outRotation="-1.60174" outDistance="28.0134"/>
+                <CubicDetachedVertex x="2.22" y="-37.99" inRotation="1.58619" inDistance="21.6559"/>
+              </PointsPath>
+              <Fill name="Fill">
+                <SolidColor colorValue="FFC9EFF5" name="Color"/>
+              </Fill>
+              <Stroke thickness="1.25" cap="round" join="round" name="Stroke">
+                <SolidColor colorValue="FF477F89" name="Color"/>
+              </Stroke>
+            </Shape>
+          </Node>
+        </Node>
+      </Node>
+      <Node name="BloomingBubbles" id="0:20" x="239" y="129">
+        <Node x="-239" y="-129">
+          <Node name="BloomingBubblesArt">
+            <Shape x="261" y="128" name="Bubble6">
+              <Ellipse originX="0.5" originY="0.5" width="3.8" height="2.736" name="Path"/>
+              <Fill name="Fill">
+                <SolidColor colorValue="FFB5713E" name="Color"/>
+              </Fill>
+              <Stroke thickness="0.85" name="Stroke">
+                <SolidColor colorValue="FFF4BD75" name="Color"/>
+              </Stroke>
+            </Shape>
+            <Shape x="254" y="129" name="Bubble5">
+              <Ellipse originX="0.5" originY="0.5" width="2.6" height="1.872" name="Path"/>
+              <Fill name="Fill">
+                <SolidColor colorValue="FFB5713E" name="Color"/>
+              </Fill>
+              <Stroke thickness="0.85" name="Stroke">
+                <SolidColor colorValue="FFF4BD75" name="Color"/>
+              </Stroke>
+            </Shape>
+            <Shape x="247" y="128" name="Bubble4">
+              <Ellipse originX="0.5" originY="0.5" width="5.2" height="3.744" name="Path"/>
+              <Fill name="Fill">
+                <SolidColor colorValue="FFB5713E" name="Color"/>
+              </Fill>
+              <Stroke thickness="0.85" name="Stroke">
+                <SolidColor colorValue="FFF4BD75" name="Color"/>
+              </Stroke>
+            </Shape>
+            <Shape x="228" y="130" name="Bubble3">
+              <Ellipse originX="0.5" originY="0.5" width="2.2" height="1.584" name="Path"/>
+              <Fill name="Fill">
+                <SolidColor colorValue="FFB5713E" name="Color"/>
+              </Fill>
+              <Stroke thickness="0.85" name="Stroke">
+                <SolidColor colorValue="FFF4BD75" name="Color"/>
+              </Stroke>
+            </Shape>
+            <Shape x="222" y="127" name="Bubble2">
+              <Ellipse originX="0.5" originY="0.5" width="4.4" height="3.168" name="Path"/>
+              <Fill name="Fill">
+                <SolidColor colorValue="FFB5713E" name="Color"/>
+              </Fill>
+              <Stroke thickness="0.85" name="Stroke">
+                <SolidColor colorValue="FFF4BD75" name="Color"/>
+              </Stroke>
+            </Shape>
+            <Shape x="216" y="129" name="Bubble1">
+              <Ellipse originX="0.5" originY="0.5" width="3.2" height="2.304" name="Path"/>
+              <Fill name="Fill">
+                <SolidColor colorValue="FFB5713E" name="Color"/>
+              </Fill>
+              <Stroke thickness="0.85" name="Stroke">
+                <SolidColor colorValue="FFF4BD75" name="Color"/>
+              </Stroke>
+            </Shape>
+          </Node>
+        </Node>
+      </Node>
+      <Node name="WetGrounds" id="0:22" x="0" y="0">
+        <Node x="0" y="0">
+          <Node name="WetGroundsArt">
+            <Shape x="239" y="129" name="WetBed">
+              <Ellipse originX="0.5" originY="0.5" width="72" height="8" name="Path"/>
+              <Fill name="Fill">
+                <SolidColor colorValue="FF452518" name="Color"/>
+              </Fill>
+              <Stroke thickness="3" name="Stroke">
+                <SolidColor colorValue="FFD89450" name="Color"/>
+              </Stroke>
+            </Shape>
+          </Node>
+        </Node>
+      </Node>
+      <Node name="DryGrounds">
+        <Shape x="239" y="129" name="DryBed">
+          <Ellipse originX="0.5" originY="0.5" width="72" height="8" name="Path"/>
+          <Fill name="Fill">
+            <SolidColor colorValue="FF815039" name="Color"/>
+          </Fill>
+          <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+            <SolidColor colorValue="FF39372B" name="Color"/>
+          </Stroke>
+        </Shape>
+      </Node>
+      <Node name="CoffeeFilter">
+        <Shape x="260.5" y="123" name="Fold">
+          <PointsPath name="Path">
+            <StraightVertex x="-4.5" y="2"/>
+            <StraightVertex x="-0.5" y="-2"/>
+            <StraightVertex x="4.5" y="2"/>
+          </PointsPath>
+          <Stroke thickness="1" cap="round" join="round" name="Stroke">
+            <SolidColor colorValue="FFD9B389" name="Color"/>
+          </Stroke>
+        </Shape>
+        <Shape x="239" y="127.5" name="Paper">
+          <PointsPath isClosed="true" name="Path">
+            <CubicDetachedVertex x="-42" y="-1.5" inRotation="0.610726" inDistance="8.13771" outRotation="-0.463648" outDistance="7.45357"/>
+            <CubicDetachedVertex x="-3" y="-5.5" inRotation="-3.10712" inDistance="19.3448"/>
+            <StraightVertex x="21" y="-6.5"/>
+            <CubicDetachedVertex x="27" y="-4.5" outRotation="-0.124354" outDistance="5.37485"/>
+            <CubicDetachedVertex x="42" y="-1.5" inRotation="-2.62245" inDistance="5.37483" outRotation="2.42276" outDistance="7.08677"/>
+            <CubicDetachedVertex x="1" y="6.5" inRotation="-0.030294" inDistance="22.0101" outRotation="-3.1113" outDistance="22.0101"/>
+          </PointsPath>
+          <Fill name="Fill">
+            <SolidColor colorValue="FFFFF9E5" name="Color"/>
+          </Fill>
+          <Stroke thickness="1.3" cap="round" join="round" name="Stroke">
+            <SolidColor colorValue="FFC29065" name="Color"/>
+          </Stroke>
+        </Shape>
+      </Node>
+      <Node name="V60Dripper">
+        <Shape x="239" y="127" name="DripperRim">
+          <Ellipse originX="0.5" originY="0.5" width="92" height="14" name="Path"/>
+          <Fill name="Fill">
+            <SolidColor colorValue="FFFFE8C3" name="Color"/>
+          </Fill>
+          <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+            <SolidColor colorValue="FF39372B" name="Color"/>
+          </Stroke>
+        </Shape>
+        <Shape x="239" y="173" name="DripperFoot">
+          <Rectangle originX="0.5" originY="0.5" width="60" height="8" cornerRadiusTL="4" name="Path"/>
+          <Fill name="Fill">
+            <SolidColor colorValue="FFEDC697" name="Color"/>
+          </Fill>
+          <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+            <SolidColor colorValue="FF39372B" name="Color"/>
+          </Stroke>
+        </Shape>
+        <Shape x="239" y="147.5" name="Fluting">
+          <PointsPath name="Path">
+            <StraightVertex x="-35" y="-18.5"/>
+            <StraightVertex x="-13" y="18.5"/>
+          </PointsPath>
+          <PointsPath name="Path">
+            <StraightVertex x="-18" y="-14.5"/>
+            <StraightVertex x="-7" y="18.5"/>
+          </PointsPath>
+          <PointsPath name="Path">
+            <StraightVertex x="0" y="-14.5"/>
+            <StraightVertex x="0" y="18.5"/>
+          </PointsPath>
+          <PointsPath name="Path">
+            <StraightVertex x="18" y="-14.5"/>
+            <StraightVertex x="7" y="18.5"/>
+          </PointsPath>
+          <PointsPath name="Path">
+            <StraightVertex x="35" y="-18.5"/>
+            <StraightVertex x="13" y="18.5"/>
+          </PointsPath>
+          <Stroke thickness="4" cap="round" join="round" name="Stroke">
+            <SolidColor colorValue="FFDCA473" name="Color"/>
+          </Stroke>
+        </Shape>
+        <Shape x="239" y="149" name="Porcelain">
+          <PointsPath isClosed="true" name="Path">
+            <StraightVertex x="-45" y="-23"/>
+            <StraightVertex x="45" y="-23"/>
+            <StraightVertex x="16" y="23"/>
+            <StraightVertex x="-16" y="23"/>
+          </PointsPath>
+          <Fill name="Fill">
+            <SolidColor colorValue="FFFFF3D7" name="Color"/>
+          </Fill>
+          <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+            <SolidColor colorValue="FF39372B" name="Color"/>
+          </Stroke>
+        </Shape>
+        <Shape x="274.16" y="142.591" name="DripperHandle">
+          <PointsPath name="Path">
+            <CubicDetachedVertex x="4.83969" y="-14.5906" outRotation="-0.170735" outDistance="29.4279"/>
+            <CubicDetachedVertex x="-16.1603" y="14.4094" inRotation="0.358771" inDistance="17.088"/>
+          </PointsPath>
+          <Stroke thickness="5" cap="round" join="round" name="Stroke">
+            <SolidColor colorValue="FF39372B" name="Color"/>
+          </Stroke>
+        </Shape>
+      </Node>
+      <Node name="CoffeeDrops" id="0:21" x="240" y="193">
+        <Node x="-240" y="-193">
+          <Node name="CoffeeDropsArt">
+            <Shape x="239" y="195" name="DropGlint">
+              <Ellipse originX="0.5" originY="0.5" width="1.4" height="2" name="Path"/>
+              <Fill name="Fill">
+                <SolidColor colorValue="FFFFDEB6" name="Color"/>
+              </Fill>
+            </Shape>
+            <Shape x="240" y="193.5" name="AmberDrop">
+              <PointsPath isClosed="true" name="Path">
+                <CubicDetachedVertex x="0" y="-4.5" inRotation="2.2143" inDistance="6.66666" outRotation="0.927295" outDistance="6.66666"/>
+                <CubicDetachedVertex x="0" y="4.5" inRotation="-0.16515" inDistance="4.05518" outRotation="-2.97644" outDistance="4.05518"/>
+              </PointsPath>
+              <Fill name="Fill">
+                <SolidColor colorValue="FF85462B" name="Color"/>
+              </Fill>
+            </Shape>
+          </Node>
+        </Node>
+      </Node>
+      <Shape name="FillWindow" id="0:6" x="239" y="240" scaleY="0">
+        <Rectangle width="76" height="36" originX="0.5" originY="1"/>
+        <DataBindContext sourcePathIds="0:3-0:10" propertyKey="17" converterId="0:5"/>
+      </Shape>
+      <Node name="CoffeeLiquid">
+        <ClippingShape sourceId="0:6"/>
+        <Shape x="215.415" y="216.5" name="GlassGlint">
+          <PointsPath name="Path">
+            <StraightVertex x="2.41499" y="-7.5"/>
+            <StraightVertex x="-2.41501" y="7.5"/>
+          </PointsPath>
+          <Stroke thickness="3" cap="round" join="round" name="Stroke">
+            <SolidColor colorValue="FFFFFFFF" name="Color"/>
+          </Stroke>
+        </Shape>
+        <Shape x="240" y="210" name="Meniscus">
+          <Ellipse originX="0.5" originY="0.5" width="58" height="8" name="Path"/>
+          <Fill name="Fill">
+            <SolidColor colorValue="FFC07B42" name="Color"/>
+          </Fill>
+          <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+            <SolidColor colorValue="FF39372B" name="Color"/>
+          </Stroke>
+        </Shape>
+        <Shape x="238.896" y="223.5" name="BrewFill">
+          <PointsPath isClosed="true" name="Path">
+            <CubicDetachedVertex x="-27.8956" y="-14.5" outRotation="0.235545" outDistance="17.14"/>
+            <CubicDetachedVertex x="31.1044" y="-14.5" inRotation="2.96692" inDistance="23.0169"/>
+            <CubicDetachedVertex x="35.1044" y="3.5" outRotation="1.48014" outDistance="7.36357"/>
+            <CubicDetachedVertex x="24.1044" y="14.5" inRotation="0" inDistance="8"/>
+            <CubicDetachedVertex x="-24.8956" y="14.5" outRotation="3.14159" outDistance="8"/>
+            <CubicDetachedVertex x="-34.8956" y="2.5" inRotation="1.73594" inDistance="8.11035"/>
+          </PointsPath>
+          <Fill name="Fill">
+            <SolidColor colorValue="FF85462B" name="Color"/>
+          </Fill>
+          <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+            <SolidColor colorValue="FF39372B" name="Color"/>
+          </Stroke>
+        </Shape>
+      </Node>
+      <Node name="CoffeeServer">
+        <Shape x="241" y="187.5" name="Collar">
+          <PointsPath isClosed="true" name="Path">
+            <StraightVertex x="-27" y="-4.5"/>
+            <StraightVertex x="27" y="-4.5"/>
+            <StraightVertex x="27" y="4.5"/>
+            <StraightVertex x="-27" y="4.5"/>
+          </PointsPath>
+          <Fill name="Fill">
+            <SolidColor colorValue="FF476154" name="Color"/>
+          </Fill>
+          <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+            <SolidColor colorValue="FF39372B" name="Color"/>
+          </Stroke>
+        </Shape>
+        <Shape x="238.5" y="209.5" name="Reflection">
+          <PointsPath name="Path">
+            <StraightVertex x="-14.5" y="-14.5"/>
+            <StraightVertex x="-25.5" y="14.5"/>
+          </PointsPath>
+          <PointsPath name="Path">
+            <StraightVertex x="19.5" y="-13.5"/>
+            <StraightVertex x="25.5" y="-13.5"/>
+          </PointsPath>
+          <PointsPath name="Path">
+            <StraightVertex x="19.5" y="-7.5"/>
+            <StraightVertex x="25.5" y="-7.5"/>
+          </PointsPath>
+          <Stroke thickness="3" cap="round" join="round" name="Stroke">
+            <SolidColor colorValue="FFFFFFFF" name="Color"/>
+          </Stroke>
+        </Shape>
+        <Shape x="239" y="209" name="GlassBody">
+          <PointsPath isClosed="true" name="Path">
+            <StraightVertex x="-26" y="-32"/>
+            <StraightVertex x="27" y="-32"/>
+            <CubicDetachedVertex x="38" y="16" outRotation="1.32582" outDistance="10.995"/>
+            <CubicDetachedVertex x="25" y="32" inRotation="0" inDistance="11.3333"/>
+            <CubicDetachedVertex x="-25" y="32" outRotation="3.14159" outDistance="11.3333"/>
+            <CubicDetachedVertex x="-38" y="16" inRotation="1.81578" inDistance="10.995"/>
+            <StraightVertex x="-22" y="-22"/>
+          </PointsPath>
+          <Fill name="Fill">
+            <SolidColor colorValue="FFFFF7DE" name="Color"/>
+          </Fill>
+          <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+            <SolidColor colorValue="FF39372B" name="Color"/>
+          </Stroke>
+        </Shape>
+        <Shape x="279.388" y="206.902" name="GlassHandle">
+          <PointsPath name="Path">
+            <CubicDetachedVertex x="-8.38794" y="-19.9022" outRotation="-0.0906599" outDistance="22.0907"/>
+            <CubicDetachedVertex x="-0.387939" y="20.0978" inRotation="-1.04417" inDistance="33.1595"/>
+            <StraightVertex x="-10.3879" y="20.0978"/>
+          </PointsPath>
+          <Stroke thickness="8" cap="round" join="round" name="Stroke">
+            <SolidColor colorValue="FF39372B" name="Color"/>
+          </Stroke>
+        </Shape>
+      </Node>
+      <Node name="DigitalScale">
+        <Shape x="281" y="249" name="PowerButton">
+          <Ellipse originX="0.5" originY="0.5" width="6" height="6" name="Path"/>
+          <Fill name="Fill">
+            <SolidColor colorValue="FFDCA473" name="Color"/>
+          </Fill>
+          <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+            <SolidColor colorValue="FF39372B" name="Color"/>
+          </Stroke>
+        </Shape>
+        <Shape x="239" y="249" name="Digits">
+          <PointsPath name="Path">
+            <StraightVertex x="-13" y="0"/>
+            <StraightVertex x="-7" y="0"/>
+          </PointsPath>
+          <PointsPath name="Path">
+            <StraightVertex x="-2" y="0"/>
+            <StraightVertex x="4" y="0"/>
+          </PointsPath>
+          <PointsPath name="Path">
+            <StraightVertex x="9" y="0"/>
+            <StraightVertex x="13" y="0"/>
+          </PointsPath>
+          <Stroke thickness="1" cap="round" join="round" name="Stroke">
+            <SolidColor colorValue="FF39372B" name="Color"/>
+          </Stroke>
+        </Shape>
+        <Shape x="239" y="249" name="Display">
+          <Rectangle originX="0.5" originY="0.5" width="46" height="8" cornerRadiusTL="2" name="Path"/>
+          <Fill name="Fill">
+            <SolidColor colorValue="FFCCD4AD" name="Color"/>
+          </Fill>
+          <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+            <SolidColor colorValue="FF39372B" name="Color"/>
+          </Stroke>
+        </Shape>
+        <Shape x="239" y="249" name="ScaleBase">
+          <Rectangle originX="0.5" originY="0.5" width="116" height="16" cornerRadiusTL="6" name="Path"/>
+          <Fill name="Fill">
+            <SolidColor colorValue="FF415448" name="Color"/>
+          </Fill>
+          <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+            <SolidColor colorValue="FF39372B" name="Color"/>
+          </Stroke>
+        </Shape>
+      </Node>
+      <Node name="Countertop">
+        <Node name="Bean3">
+          <Shape x="352" y="258" name="Seam3">
+            <PointsPath name="Path">
+              <CubicDetachedVertex x="4" y="-5.5" outRotation="2.62245" outDistance="8.06226"/>
+              <CubicDetachedVertex x="-4" y="5.5" inRotation="-0.62025" inDistance="8.60233"/>
+            </PointsPath>
+            <Stroke thickness="1.2" cap="round" join="round" name="Stroke">
+              <SolidColor colorValue="FFFFF0CE" name="Color"/>
+            </Stroke>
+          </Shape>
+          <Node x="241.337" y="-159.01" rotation="0.680678" name="Transform">
+            <Shape x="345.183" y="261.252" name="Shell3">
+              <Ellipse originX="0.5" originY="0.5" width="11" height="15" name="Path"/>
+              <Fill name="Fill">
+                <SolidColor colorValue="FFA47856" name="Color"/>
+              </Fill>
+              <Stroke thickness="1.2" cap="round" join="round" name="Stroke">
+                <SolidColor colorValue="FF39372B" name="Color"/>
+              </Stroke>
+            </Shape>
+          </Node>
+        </Node>
+        <Node name="Bean2">
+          <Shape x="388.84" y="251.84" name="Seam2">
+            <PointsPath name="Path">
+              <CubicDetachedVertex x="3.91998" y="-5.39" outRotation="2.62245" outDistance="7.90103"/>
+              <CubicDetachedVertex x="-3.92001" y="5.39001" inRotation="-0.620251" inDistance="8.43027"/>
+            </PointsPath>
+            <Stroke thickness="1.176" cap="round" join="round" name="Stroke">
+              <SolidColor colorValue="FFFFF0CE" name="Color"/>
+            </Stroke>
+          </Shape>
+          <Node x="245.659" y="-183.667" rotation="0.680678" name="Transform">
+            <Shape x="382.159" y="255.027" name="Shell2">
+              <Ellipse originX="0.5" originY="0.5" width="10.78" height="14.7" name="Path"/>
+              <Fill name="Fill">
+                <SolidColor colorValue="FFA47856" name="Color"/>
+              </Fill>
+              <Stroke thickness="1.176" cap="round" join="round" name="Stroke">
+                <SolidColor colorValue="FF39372B" name="Color"/>
+              </Stroke>
+            </Shape>
+          </Node>
+        </Node>
+        <Node name="Bean1">
+          <Shape x="368.24" y="242.24" name="Seam1">
+            <PointsPath name="Path">
+              <CubicDetachedVertex x="5.12" y="-7.03999" outRotation="2.62245" outDistance="10.3197"/>
+              <CubicDetachedVertex x="-5.12" y="7.04001" inRotation="-0.62025" inDistance="11.011"/>
+            </PointsPath>
+            <Stroke thickness="1.536" cap="round" join="round" name="Stroke">
+              <SolidColor colorValue="FFFFF0CE" name="Color"/>
+            </Stroke>
+          </Shape>
+          <Node x="235.185" y="-171.338" rotation="0.680678" name="Transform">
+            <Shape x="359.514" y="246.402" name="Shell1">
+              <Ellipse originX="0.5" originY="0.5" width="14.08" height="19.2" name="Path"/>
+              <Fill name="Fill">
+                <SolidColor colorValue="FFA47856" name="Color"/>
+              </Fill>
+              <Stroke thickness="1.536" cap="round" join="round" name="Stroke">
+                <SolidColor colorValue="FF39372B" name="Color"/>
+              </Stroke>
+            </Shape>
+          </Node>
+        </Node>
+        <Node name="Cup">
+          <Shape x="129.32" y="225.97" name="PaintedBand">
+            <PointsPath name="Path">
+              <StraightVertex x="-16.92" y="-3.29001"/>
+              <StraightVertex x="-9.40001" y="3.28999"/>
+              <StraightVertex x="-0.940002" y="-3.29001"/>
+              <StraightVertex x="7.51999" y="3.28999"/>
+              <StraightVertex x="16.92" y="-3.29001"/>
+            </PointsPath>
+            <Stroke thickness="2.256" cap="round" join="round" name="Stroke">
+              <SolidColor colorValue="FFFFEAC6" name="Color"/>
+            </Stroke>
+          </Shape>
+          <Shape x="129.32" y="210.46" name="Rim">
+            <Ellipse originX="0.5" originY="0.5" width="47" height="11.28" name="Path"/>
+            <Fill name="Fill">
+              <SolidColor colorValue="FFFFEAC6" name="Color"/>
+            </Fill>
+            <Stroke thickness="2.256" cap="round" join="round" name="Stroke">
+              <SolidColor colorValue="FF39372B" name="Color"/>
+            </Stroke>
+          </Shape>
+          <Shape x="128.85" y="227.615" name="Clay">
+            <PointsPath isClosed="true" name="Path">
+              <StraightVertex x="-23.03" y="-17.155"/>
+              <StraightVertex x="23.03" y="-17.155"/>
+              <CubicDetachedVertex x="17.39" y="13.865" outRotation="2.75099" outDistance="11.5211"/>
+              <CubicDetachedVertex x="-16.45" y="13.865" inRotation="0.352991" inDistance="12.689"/>
+            </PointsPath>
+            <Fill name="Fill">
+              <SolidColor colorValue="FFCE7950" name="Color"/>
+            </Fill>
+            <Stroke thickness="2.256" cap="round" join="round" name="Stroke">
+              <SolidColor colorValue="FF39372B" name="Color"/>
+            </Stroke>
+          </Shape>
+          <Shape x="155.995" y="224.02" name="CupHandle">
+            <PointsPath name="Path">
+              <CubicDetachedVertex x="-6.93457" y="-10.7404" outRotation="-0.0688569" outDistance="18.2165"/>
+              <CubicDetachedVertex x="-5.99457" y="10.8796" inRotation="-0.728855" inDistance="23.523"/>
+            </PointsPath>
+            <Stroke thickness="4.7" cap="round" join="round" name="Stroke">
+              <SolidColor colorValue="FF39372B" name="Color"/>
+            </Stroke>
+          </Shape>
+        </Node>
+        <Shape x="239" y="256" name="StationShadow">
+          <Ellipse originX="0.5" originY="0.5" width="188" height="20" name="Path"/>
+          <Fill name="Fill">
+            <SolidColor colorValue="FFBC9069" name="Color"/>
+          </Fill>
+        </Shape>
+        <Shape x="229.5" y="242.5" name="Stripes">
+          <PointsPath name="Path">
+            <StraightVertex x="-118.5" y="-30.5"/>
+            <StraightVertex x="-146.5" y="30.5"/>
+          </PointsPath>
+          <PointsPath name="Path">
+            <StraightVertex x="-109.5" y="-30.5"/>
+            <StraightVertex x="-135.5" y="30.5"/>
+          </PointsPath>
+          <PointsPath name="Path">
+            <StraightVertex x="118.5" y="-30.5"/>
+            <StraightVertex x="146.5" y="30.5"/>
+          </PointsPath>
+          <PointsPath name="Path">
+            <StraightVertex x="109.5" y="-30.5"/>
+            <StraightVertex x="135.5" y="30.5"/>
+          </PointsPath>
+          <Stroke thickness="5" cap="round" join="round" name="Stroke">
+            <SolidColor colorValue="FFB16347" name="Color"/>
+          </Stroke>
+        </Shape>
+        <Shape x="233" y="243" name="Linen">
+          <PointsPath isClosed="true" name="Path">
+            <StraightVertex x="-139" y="-36"/>
+            <StraightVertex x="136" y="-36"/>
+            <StraightVertex x="172" y="36"/>
+            <StraightVertex x="-172" y="36"/>
+          </PointsPath>
+          <Fill name="Fill">
+            <SolidColor colorValue="FFF8E8BF" name="Color"/>
+          </Fill>
+          <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+            <SolidColor colorValue="FF39372B" name="Color"/>
+          </Stroke>
+        </Shape>
+        <Node name="PottedPlant">
+          <Shape x="43" y="172.5" name="Zigzag">
+            <PointsPath name="Path">
+              <StraightVertex x="-27" y="-5.5"/>
+              <StraightVertex x="-14" y="5.5"/>
+              <StraightVertex x="0" y="-5.5"/>
+              <StraightVertex x="14" y="5.5"/>
+              <StraightVertex x="27" y="-5.5"/>
+            </PointsPath>
+            <Stroke thickness="5" cap="round" join="round" name="Stroke">
+              <SolidColor colorValue="FFFFCE93" name="Color"/>
+            </Stroke>
+          </Shape>
+          <Shape x="43" y="141" name="Lip">
+            <Rectangle originX="0.5" originY="0.5" width="74" height="14" cornerRadiusTL="4" name="Path"/>
+            <Fill name="Fill">
+              <SolidColor colorValue="FFE49060" name="Color"/>
+            </Fill>
+            <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+              <SolidColor colorValue="FF39372B" name="Color"/>
+            </Stroke>
+          </Shape>
+          <Shape x="43" y="172.75" name="Planter">
+            <PointsPath isClosed="true" name="Path">
+              <StraightVertex x="-34" y="-33.75"/>
+              <StraightVertex x="34" y="-33.75"/>
+              <CubicDetachedVertex x="25" y="30.25" outRotation="2.86858" outDistance="17.3077"/>
+              <CubicDetachedVertex x="-25" y="30.25" inRotation="0.273009" inDistance="17.3077"/>
+            </PointsPath>
+            <Fill name="Fill">
+              <SolidColor colorValue="FFB45836" name="Color"/>
+            </Fill>
+            <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+              <SolidColor colorValue="FF39372B" name="Color"/>
+            </Stroke>
+          </Shape>
+          <Shape x="67.426" y="107.463" name="Vein7">
+            <PointsPath name="Path">
+              <StraightVertex x="-16.426" y="2.5375"/>
+              <StraightVertex x="16.426" y="-2.5375"/>
+            </PointsPath>
+            <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+              <SolidColor colorValue="FFA5B49A" name="Color"/>
+            </Stroke>
+          </Shape>
+          <Shape x="74.5125" y="107.151" name="Leaf7">
+            <PointsPath name="Path">
+              <CubicDetachedVertex x="-23.5125" y="2.84914" outRotation="-0.856861" outDistance="19.4366"/>
+              <CubicDetachedVertex x="23.5125" y="-3.28886" inRotation="-2.62421" inDistance="21.4271" outRotation="2.18164" outDistance="18.667"/>
+              <CubicDetachedVertex x="-23.5125" y="2.84914" inRotation="0.497079" inDistance="23.4856"/>
+            </PointsPath>
+            <Fill name="Fill">
+              <SolidColor colorValue="FF567354" name="Color"/>
+            </Fill>
+            <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+              <SolidColor colorValue="FF39372B" name="Color"/>
+            </Stroke>
+          </Shape>
+          <Shape x="60.246" y="57.871" name="Vein6">
+            <PointsPath name="Path">
+              <StraightVertex x="8.754" y="14.129"/>
+              <StraightVertex x="-8.754" y="-14.129"/>
+            </PointsPath>
+            <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+              <SolidColor colorValue="FFA5B49A" name="Color"/>
+            </Stroke>
+          </Shape>
+          <Shape x="56.9522" y="51.556" name="Leaf6">
+            <PointsPath name="Path">
+              <CubicDetachedVertex x="12.0478" y="20.444" outRotation="-2.82907" outDistance="19.4368"/>
+              <CubicDetachedVertex x="-11.9762" y="-20.444" inRotation="1.68677" inDistance="21.4266" outRotation="0.209422" outDistance="18.6665"/>
+              <CubicDetachedVertex x="12.0478" y="20.444" inRotation="-1.47516" inDistance="23.4853"/>
+            </PointsPath>
+            <Fill name="Fill">
+              <SolidColor colorValue="FF567354" name="Color"/>
+            </Fill>
+            <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+              <SolidColor colorValue="FF39372B" name="Color"/>
+            </Stroke>
+          </Shape>
+          <Shape x="63.6425" y="73.0405" name="Vein5">
+            <PointsPath name="Path">
+              <StraightVertex x="-4.6425" y="15.9595"/>
+              <StraightVertex x="4.6425" y="-15.9595"/>
+            </PointsPath>
+            <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+              <SolidColor colorValue="FFA5B49A" name="Color"/>
+            </Stroke>
+          </Shape>
+          <Shape x="66.6134" y="66.3935" name="Leaf5">
+            <PointsPath name="Path">
+              <CubicDetachedVertex x="-7.61339" y="22.6065" outRotation="-1.99131" outDistance="19.4367"/>
+              <CubicDetachedVertex x="6.69761" y="-22.6065" inRotation="2.52452" inDistance="21.427" outRotation="1.0472" outDistance="18.6668"/>
+              <CubicDetachedVertex x="-7.61339" y="22.6065" inRotation="-0.637387" inDistance="23.4852"/>
+            </PointsPath>
+            <Fill name="Fill">
+              <SolidColor colorValue="FF567354" name="Color"/>
+            </Fill>
+            <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+              <SolidColor colorValue="FF39372B" name="Color"/>
+            </Stroke>
+          </Shape>
+          <Shape x="24.4835" y="68.3875" name="Vein4">
+            <PointsPath name="Path">
+              <StraightVertex x="0.5165" y="16.6125"/>
+              <StraightVertex x="-0.5165" y="-16.6125"/>
+            </PointsPath>
+            <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+              <SolidColor colorValue="FFA5B49A" name="Color"/>
+            </Stroke>
+          </Shape>
+          <Shape x="25.1355" y="61.289" name="Leaf4">
+            <PointsPath name="Path">
+              <CubicDetachedVertex x="-0.135475" y="23.711" outRotation="-2.30548" outDistance="19.4365"/>
+              <CubicDetachedVertex x="-0.496475" y="-23.711" inRotation="2.21036" inDistance="21.427" outRotation="0.733022" outDistance="18.6663"/>
+              <CubicDetachedVertex x="-0.135475" y="23.711" inRotation="-0.951557" inDistance="23.4854"/>
+            </PointsPath>
+            <Fill name="Fill">
+              <SolidColor colorValue="FF567354" name="Color"/>
+            </Fill>
+            <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+              <SolidColor colorValue="FF39372B" name="Color"/>
+            </Stroke>
+          </Shape>
+          <Shape x="15.7255" y="92.4475" name="Vein3">
+            <PointsPath name="Path">
+              <StraightVertex x="15.2745" y="6.55251"/>
+              <StraightVertex x="-15.2745" y="-6.5525"/>
+            </PointsPath>
+            <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+              <SolidColor colorValue="FFA5B49A" name="Color"/>
+            </Stroke>
+          </Shape>
+          <Shape x="9.434" y="88.7005" name="Leaf3">
+            <PointsPath name="Path">
+              <CubicDetachedVertex x="21.566" y="10.2995" outRotation="2.84324" outDistance="19.4367"/>
+              <CubicDetachedVertex x="-21.566" y="-9.41453" inRotation="1.07589" inDistance="21.4269" outRotation="-0.401445" outDistance="18.6667"/>
+              <CubicDetachedVertex x="21.566" y="10.2995" inRotation="-2.08602" inDistance="23.4855"/>
+            </PointsPath>
+            <Fill name="Fill">
+              <SolidColor colorValue="FF567354" name="Color"/>
+            </Fill>
+            <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+              <SolidColor colorValue="FF39372B" name="Color"/>
+            </Stroke>
+          </Shape>
+          <Shape x="52.8205" y="120.591" name="Vein2">
+            <PointsPath name="Path">
+              <StraightVertex x="-9.8205" y="13.409"/>
+              <StraightVertex x="9.8205" y="-13.409"/>
+            </PointsPath>
+            <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+              <SolidColor colorValue="FFA5B49A" name="Color"/>
+            </Stroke>
+          </Shape>
+          <Shape x="57.6965" y="115.204" name="Leaf2">
+            <PointsPath name="Path">
+              <CubicDetachedVertex x="-14.6965" y="18.796" outRotation="-1.64224" outDistance="19.4362"/>
+              <CubicDetachedVertex x="14.2155" y="-18.796" inRotation="2.87356" inDistance="21.4271" outRotation="1.39627" outDistance="18.6669"/>
+              <CubicDetachedVertex x="-14.6965" y="18.796" inRotation="-0.288325" inDistance="23.4854"/>
+            </PointsPath>
+            <Fill name="Fill">
+              <SolidColor colorValue="FF567354" name="Color"/>
+            </Fill>
+            <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+              <SolidColor colorValue="FF39372B" name="Color"/>
+            </Stroke>
+          </Shape>
+          <Shape x="31.5" y="127" name="Vein1">
+            <PointsPath name="Path">
+              <StraightVertex x="11.5" y="12"/>
+              <StraightVertex x="-11.5" y="-12"/>
+            </PointsPath>
+            <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+              <SolidColor colorValue="FFA5B49A" name="Color"/>
+            </Stroke>
+          </Shape>
+          <Shape x="27" y="121.5" name="Leaf1">
+            <PointsPath name="Path">
+              <CubicDetachedVertex x="16" y="17.5" outRotation="-3.03851" outDistance="19.4365"/>
+              <CubicDetachedVertex x="-16" y="-17.5" inRotation="1.47732" inDistance="21.4269" outRotation="0" outDistance="18.6667"/>
+              <CubicDetachedVertex x="16" y="17.5" inRotation="-1.68459" inDistance="23.4852"/>
+            </PointsPath>
+            <Fill name="Fill">
+              <SolidColor colorValue="FF567354" name="Color"/>
+            </Fill>
+            <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+              <SolidColor colorValue="FF39372B" name="Color"/>
+            </Stroke>
+          </Shape>
+          <Shape x="37.5" y="93" name="Branches">
+            <PointsPath name="Path">
+              <CubicDetachedVertex x="5.5" y="50" outRotation="-1.5708" outDistance="30.6667"/>
+              <CubicDetachedVertex x="40.5" y="-31" inRotation="2.35619" inDistance="32.9983"/>
+            </PointsPath>
+            <PointsPath name="Path">
+              <CubicDetachedVertex x="5.5" y="43" outRotation="-1.67849" outDistance="49.6208"/>
+              <CubicDetachedVertex x="-40.5" y="-50" inRotation="0.463648" inDistance="28.3235"/>
+            </PointsPath>
+            <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+              <SolidColor colorValue="FF39372B" name="Color"/>
+            </Stroke>
+          </Shape>
+        </Node>
+        <Shape x="240" y="250" name="Grain">
+          <PointsPath name="Path">
+            <StraightVertex x="-240" y="-29"/>
+            <StraightVertex x="240" y="-29"/>
+          </PointsPath>
+          <PointsPath name="Path">
+            <StraightVertex x="-240" y="20"/>
+            <StraightVertex x="240" y="20"/>
+          </PointsPath>
+          <PointsPath name="Path">
+            <StraightVertex x="-218" y="30"/>
+            <StraightVertex x="-143" y="30"/>
+          </PointsPath>
+          <PointsPath name="Path">
+            <StraightVertex x="-186" y="36"/>
+            <StraightVertex x="-111" y="36"/>
+          </PointsPath>
+          <PointsPath name="Path">
+            <StraightVertex x="129" y="-39"/>
+            <StraightVertex x="209" y="-39"/>
+          </PointsPath>
+          <PointsPath name="Path">
+            <StraightVertex x="93" y="39"/>
+            <StraightVertex x="214" y="39"/>
+          </PointsPath>
+          <PointsPath name="Path">
+            <StraightVertex x="-235" y="-38"/>
+            <StraightVertex x="-178" y="-38"/>
+          </PointsPath>
+          <Stroke thickness="2.4" cap="round" join="round" name="Stroke">
+            <SolidColor colorValue="FFBE8056" name="Color"/>
+          </Stroke>
+        </Shape>
+        <Shape x="240" y="247" name="Timber">
+          <PointsPath isClosed="true" name="Path">
+            <StraightVertex x="-240" y="-50"/>
+            <StraightVertex x="240" y="-50"/>
+            <StraightVertex x="240" y="50"/>
+            <StraightVertex x="-240" y="50"/>
+          </PointsPath>
+          <Fill name="Fill">
+            <SolidColor colorValue="FFE3AC77" name="Color"/>
+          </Fill>
+        </Shape>
+        <Shape x="240" y="245.5" name="CounterEdge">
+          <PointsPath isClosed="true" name="Path">
+            <StraightVertex x="-240" y="-54.5"/>
+            <StraightVertex x="240" y="-54.5"/>
+            <StraightVertex x="240" y="54.5"/>
+            <StraightVertex x="-240" y="54.5"/>
+          </PointsPath>
+          <Fill name="Fill">
+            <SolidColor colorValue="FFC68A5E" name="Color"/>
+          </Fill>
+        </Shape>
+      </Node>
+      <Node name="Background">
+        <Shape x="240" y="90" name="SunlitRails">
+          <PointsPath name="Path">
+            <StraightVertex x="-240" y="90"/>
+            <StraightVertex x="240" y="90"/>
+          </PointsPath>
+          <PointsPath name="Path">
+            <StraightVertex x="-132" y="-90"/>
+            <StraightVertex x="-132" y="89"/>
+          </PointsPath>
+          <PointsPath name="Path">
+            <StraightVertex x="186" y="-90"/>
+            <StraightVertex x="186" y="89"/>
+          </PointsPath>
+          <Stroke thickness="4" cap="round" join="round" name="Stroke">
+            <SolidColor colorValue="FFC18758" name="Color"/>
+          </Stroke>
+        </Shape>
+        <Shape x="240" y="92" name="Rails">
+          <PointsPath name="Path">
+            <StraightVertex x="-240" y="92"/>
+            <StraightVertex x="240" y="92"/>
+          </PointsPath>
+          <PointsPath name="Path">
+            <StraightVertex x="-137" y="-92"/>
+            <StraightVertex x="-137" y="92"/>
+          </PointsPath>
+          <PointsPath name="Path">
+            <StraightVertex x="181" y="-92"/>
+            <StraightVertex x="181" y="92"/>
+          </PointsPath>
+          <Stroke thickness="13" cap="round" join="round" name="Stroke">
+            <SolidColor colorValue="FF86502F" name="Color"/>
+          </Stroke>
+        </Shape>
+        <Shape x="240" y="143.5" name="Terraces">
+          <PointsPath name="Path">
+            <CubicDetachedVertex x="-240" y="-18.5" outRotation="-0.00999963" outDistance="66.67"/>
+            <CubicDetachedVertex x="-29" y="40.5" inRotation="-2.64604" inDistance="84.119"/>
+          </PointsPath>
+          <PointsPath name="Path">
+            <CubicDetachedVertex x="-240" y="5.5" outRotation="-0.0855053" outDistance="70.2567"/>
+            <CubicDetachedVertex x="-72" y="38.5" inRotation="-2.55359" inDistance="50.4777"/>
+          </PointsPath>
+          <PointsPath name="Path">
+            <CubicDetachedVertex x="240" y="-40.5" outRotation="3.06482" outDistance="121.692"/>
+            <CubicDetachedVertex x="-27" y="37.5" inRotation="-0.645381" inDistance="70.9334"/>
+          </PointsPath>
+          <PointsPath name="Path">
+            <CubicDetachedVertex x="240" y="-14.5" outRotation="3.10115" outDistance="115.428"/>
+            <CubicDetachedVertex x="15" y="36.5" inRotation="-0.702257" inDistance="45.4117"/>
+          </PointsPath>
+          <Stroke thickness="7" cap="round" join="round" name="Stroke">
+            <SolidColor colorValue="FFB2B981" name="Color"/>
+          </Stroke>
+        </Shape>
+        <Shape x="240" y="141.794" name="NearHills">
+          <PointsPath name="Path">
+            <CubicDetachedVertex x="-240" y="-42.7941" outRotation="0.0459446" outDistance="58.0613"/>
+            <CubicDetachedVertex x="-49" y="20.2059" inRotation="-2.62556" inDistance="79.7134" outRotation="-0.468132" outDistance="132.973"/>
+            <CubicDetachedVertex x="240" y="-57.7941" inRotation="-3.0339" inDistance="74.4312"/>
+            <StraightVertex x="240" y="59.2059"/>
+            <StraightVertex x="-240" y="59.2059"/>
+          </PointsPath>
+          <Fill name="Fill">
+            <SolidColor colorValue="FF6F8965" name="Color"/>
+          </Fill>
+        </Shape>
+        <Shape x="240" y="120" name="FarHills">
+          <PointsPath name="Path">
+            <StraightVertex x="-240" y="15"/>
+            <StraightVertex x="-146" y="-26"/>
+            <StraightVertex x="-98" y="-5"/>
+            <StraightVertex x="16" y="-47"/>
+            <StraightVertex x="67" y="-17"/>
+            <StraightVertex x="240" y="-80"/>
+            <StraightVertex x="240" y="80"/>
+            <StraightVertex x="-240" y="80"/>
+          </PointsPath>
+          <Fill name="Fill">
+            <SolidColor colorValue="FF9CA783" name="Color"/>
+          </Fill>
+        </Shape>
+        <Shape x="172.5" y="97.5" name="Mountain">
+          <PointsPath isClosed="true" name="Path">
+            <StraightVertex x="-172.5" y="9.5"/>
+            <StraightVertex x="-95.5" y="-28.5"/>
+            <StraightVertex x="-44.5" y="-1.5"/>
+            <StraightVertex x="34.5" y="-36.5"/>
+            <StraightVertex x="172.5" y="36.5"/>
+            <StraightVertex x="-172.5" y="36.5"/>
+          </PointsPath>
+          <Fill name="Fill">
+            <SolidColor colorValue="FFDBA67C" name="Color"/>
+          </Fill>
+        </Shape>
+        <Shape x="155.5" y="42" name="Clouds">
+          <PointsPath name="Path">
+            <CubicDetachedVertex x="-133.5" y="15" outRotation="-0.785398" outDistance="9.42809"/>
+            <CubicDetachedVertex x="-110.5" y="8" inRotation="-2.91479" inDistance="8.89444" outRotation="-0.844154" outDistance="16.0555"/>
+            <CubicDetachedVertex x="-76.5" y="9" inRotation="-2.32917" inDistance="17.4483" outRotation="-0.0798299" outDistance="16.7199"/>
+            <CubicDetachedVertex x="-40.5" y="15" inRotation="-2.5128" inDistance="9.06765"/>
+          </PointsPath>
+          <PointsPath name="Path">
+            <CubicDetachedVertex x="41.5" y="-1" outRotation="-0.54042" outDistance="11.6619"/>
+            <CubicDetachedVertex x="65.5" y="-7" inRotation="-2.81984" inDistance="6.32456" outRotation="-0.785398" outDistance="15.0849"/>
+            <CubicDetachedVertex x="98.5" y="-7" inRotation="-2.38649" inDistance="15.5635"/>
+            <StraightVertex x="133.5" y="-1"/>
+          </PointsPath>
+          <Fill name="Fill">
+            <SolidColor colorValue="FFFFF1CF" name="Color"/>
+          </Fill>
+        </Shape>
+        <Shape x="167" y="65" name="Sun">
+          <Ellipse originX="0.5" originY="0.5" width="78" height="78" name="Path"/>
+          <Fill name="Fill">
+            <SolidColor colorValue="FFFFF6CE" name="Color"/>
+          </Fill>
+        </Shape>
+        <Shape x="240" y="150" name="Sky">
+          <PointsPath isClosed="true" name="Path">
+            <StraightVertex x="-240" y="-150"/>
+            <StraightVertex x="240" y="-150"/>
+            <StraightVertex x="240" y="150"/>
+            <StraightVertex x="-240" y="150"/>
+          </PointsPath>
+          <Fill name="Fill">
+            <SolidColor colorValue="FFFFDFB4" name="Color"/>
+          </Fill>
+        </Shape>
+      </Node>
+    </Node>
+    <StateMachine name="BrewingController" id="0:2">
+      <StateMachineLayer name="Kettle">
+        <AnyState y="-160"/>
+        <ExitState x="220" y="-160"/>
+        <EntryState>
+          <StateTransition stateToId="0:42"/>
+        </EntryState>
+        <AnimationState x="220" y="0" animationId="0:25" id="0:42">
+          <StateTransition stateToId="0:43" duration="0" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:14" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:17" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:13" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="true"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+        </AnimationState>
+        <AnimationState x="480" y="0" animationId="0:26" id="0:43">
+          <StateTransition stateToId="0:42" duration="0" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:14" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="true"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+          <StateTransition stateToId="0:42" duration="0" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:17" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="true"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+          <StateTransition stateToId="0:44" duration="50" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:14" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:17" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:13" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+        </AnimationState>
+        <AnimationState x="480" y="170" animationId="0:27" id="0:44">
+          <StateTransition stateToId="0:42" duration="0" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:14" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="true"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+          <StateTransition stateToId="0:42" duration="0" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:17" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="true"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+          <StateTransition stateToId="0:43" duration="50" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:14" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:17" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:13" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="true"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+          <StateTransition stateToId="0:42" duration="0" enableEarlyExit="true" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100">
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:14" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:17" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:13" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+        </AnimationState>
+      </StateMachineLayer>
+      <StateMachineLayer name="Water">
+        <AnyState y="-160"/>
+        <ExitState x="220" y="-160"/>
+        <EntryState>
+          <StateTransition stateToId="0:45"/>
+        </EntryState>
+        <AnimationState x="220" y="0" animationId="0:28" id="0:45">
+          <StateTransition stateToId="0:46" duration="0" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:14" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:17" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:13" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="true"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+        </AnimationState>
+        <AnimationState x="480" y="0" animationId="0:29" id="0:46">
+          <StateTransition stateToId="0:45" duration="0" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:14" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="true"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+          <StateTransition stateToId="0:45" duration="0" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:17" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="true"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+          <StateTransition stateToId="0:45" duration="33" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:14" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:17" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:13" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+          <StateTransition stateToId="0:47" duration="0" enableEarlyExit="true" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100">
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:14" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:17" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:13" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="true"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+        </AnimationState>
+        <AnimationState x="480" y="170" animationId="0:30" id="0:47">
+          <StateTransition stateToId="0:45" duration="0" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:14" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="true"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+          <StateTransition stateToId="0:45" duration="0" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:17" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="true"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+          <StateTransition stateToId="0:48" duration="0" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:14" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:17" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:13" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+        </AnimationState>
+        <AnimationState x="220" y="170" animationId="0:31" id="0:48">
+          <StateTransition stateToId="0:45" duration="0" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:14" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="true"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+          <StateTransition stateToId="0:45" duration="0" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:17" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="true"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+          <StateTransition stateToId="0:46" duration="33" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:14" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:17" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:13" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="true"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+          <StateTransition stateToId="0:45" duration="0" enableEarlyExit="true" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100">
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:14" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:17" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:13" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+        </AnimationState>
+      </StateMachineLayer>
+      <StateMachineLayer name="Bed">
+        <AnyState y="-160"/>
+        <ExitState x="220" y="-160"/>
+        <EntryState>
+          <StateTransition stateToId="0:49"/>
+        </EntryState>
+        <AnimationState x="220" y="0" animationId="0:32" id="0:49">
+          <StateTransition stateToId="0:50" duration="0" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="greaterThan">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyNumber>
+                  <DataBindContext sourcePathIds="0:3-0:10" propertyKey="636"/>
+                </BindablePropertyNumber>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueNumberComparator value="0"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+        </AnimationState>
+        <AnimationState x="480" y="0" animationId="0:33" id="0:50">
+          <StateTransition stateToId="0:49" duration="0" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyNumber>
+                  <DataBindContext sourcePathIds="0:3-0:10" propertyKey="636"/>
+                </BindablePropertyNumber>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueNumberComparator value="0"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+        </AnimationState>
+      </StateMachineLayer>
+      <StateMachineLayer name="Bloom">
+        <AnyState y="-160"/>
+        <ExitState x="220" y="-160"/>
+        <EntryState>
+          <StateTransition stateToId="0:51"/>
+        </EntryState>
+        <AnimationState x="220" y="0" animationId="0:34" id="0:51">
+          <StateTransition stateToId="0:52" duration="0" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:14" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:17" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+            <TransitionViewModelCondition opValue="greaterThan">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyNumber>
+                  <DataBindContext sourcePathIds="0:3-0:10" propertyKey="636"/>
+                </BindablePropertyNumber>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueNumberComparator value="0"/>
+            </TransitionViewModelCondition>
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:15" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="true"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+        </AnimationState>
+        <AnimationState x="480" y="0" animationId="0:35" id="0:52">
+          <StateTransition stateToId="0:51" duration="0" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:14" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="true"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+          <StateTransition stateToId="0:51" duration="0" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:17" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="true"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+          <StateTransition stateToId="0:51" duration="0" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyNumber>
+                  <DataBindContext sourcePathIds="0:3-0:10" propertyKey="636"/>
+                </BindablePropertyNumber>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueNumberComparator value="0"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+          <StateTransition stateToId="0:51" duration="100" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:15" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+        </AnimationState>
+      </StateMachineLayer>
+      <StateMachineLayer name="Drips">
+        <AnyState y="-160"/>
+        <ExitState x="220" y="-160"/>
+        <EntryState>
+          <StateTransition stateToId="0:53"/>
+        </EntryState>
+        <AnimationState x="220" y="0" animationId="0:36" id="0:53">
+          <StateTransition stateToId="0:54" duration="0" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:14" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:17" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+            <TransitionViewModelCondition opValue="greaterThan">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyNumber>
+                  <DataBindContext sourcePathIds="0:3-0:10" propertyKey="636"/>
+                </BindablePropertyNumber>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueNumberComparator value="0"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+        </AnimationState>
+        <AnimationState x="480" y="0" animationId="0:37" id="0:54">
+          <StateTransition stateToId="0:53" duration="0" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:14" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="true"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+          <StateTransition stateToId="0:53" duration="0" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:17" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="true"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+          <StateTransition stateToId="0:53" duration="0" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyNumber>
+                  <DataBindContext sourcePathIds="0:3-0:10" propertyKey="636"/>
+                </BindablePropertyNumber>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueNumberComparator value="0"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+        </AnimationState>
+      </StateMachineLayer>
+      <StateMachineLayer name="Vapour">
+        <AnyState y="-160"/>
+        <ExitState x="220" y="-160"/>
+        <EntryState>
+          <StateTransition stateToId="0:55"/>
+        </EntryState>
+        <AnimationState x="220" y="0" animationId="0:38" id="0:55">
+          <StateTransition stateToId="0:56" duration="0" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:14" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:17" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+        </AnimationState>
+        <AnimationState x="480" y="0" animationId="0:39" id="0:56">
+          <StateTransition stateToId="0:55" duration="0" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:14" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="true"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+          <StateTransition stateToId="0:55" duration="0" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:17" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="true"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+        </AnimationState>
+      </StateMachineLayer>
+      <StateMachineLayer name="Finish">
+        <AnyState y="-160"/>
+        <ExitState x="220" y="-160"/>
+        <EntryState>
+          <StateTransition stateToId="0:57"/>
+        </EntryState>
+        <AnimationState x="220" y="0" animationId="0:40" id="0:57">
+          <StateTransition stateToId="0:58" duration="0" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:14" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="true"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+        </AnimationState>
+        <AnimationState x="480" y="0" animationId="0:41" id="0:58">
+          <StateTransition stateToId="0:57" duration="0" enableEarlyExit="true" >
+            <TransitionViewModelCondition opValue="equal">
+              <TransitionPropertyViewModelComparator>
+                <BindablePropertyBoolean>
+                  <DataBindContext sourcePathIds="0:3-0:14" propertyKey="634"/>
+                </BindablePropertyBoolean>
+              </TransitionPropertyViewModelComparator>
+              <TransitionValueBooleanComparator value="false"/>
+            </TransitionViewModelCondition>
+          </StateTransition>
+        </AnimationState>
+      </StateMachineLayer>
+    </StateMachine>
+    <LinearAnimation name="Idle" id="0:25" duration="60" loopValue="loop">
+      <KeyedObject objectId="0:18">
+        <KeyedProperty propertyKey="15">
+          <KeyFrameDouble frame="0" value="0" interpolationType="linear">
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="60" value="0" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+      </KeyedObject>
+    </LinearAnimation>
+    <LinearAnimation name="Kettle_Tilt" id="0:26" duration="11" loopValue="oneShot">
+      <KeyedObject objectId="0:18">
+        <KeyedProperty propertyKey="15">
+          <KeyFrameDouble frame="0" value="0" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="6" value="-0.083776" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="11" value="-0.10472" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+      </KeyedObject>
+    </LinearAnimation>
+    <LinearAnimation name="Kettle_Return" id="0:27" duration="12" loopValue="oneShot">
+      <KeyedObject objectId="0:18">
+        <KeyedProperty propertyKey="15">
+          <KeyFrameDouble frame="0" value="-0.10472" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="6" value="-0.020944" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="12" value="0" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+      </KeyedObject>
+    </LinearAnimation>
+    <LinearAnimation name="Off" id="0:28" duration="1" loopValue="oneShot">
+      <KeyedObject objectId="0:19">
+        <KeyedProperty propertyKey="16">
+          <KeyFrameDouble frame="0" value="0.65" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+        <KeyedProperty propertyKey="17">
+          <KeyFrameDouble frame="0" value="0.02" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+        <KeyedProperty propertyKey="18">
+          <KeyFrameDouble frame="0" value="0" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+      </KeyedObject>
+    </LinearAnimation>
+    <LinearAnimation name="Water_Start" id="0:29" duration="6" loopValue="oneShot">
+      <KeyedObject objectId="0:19">
+        <KeyedProperty propertyKey="16">
+          <KeyFrameDouble frame="0" value="0.65" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="3" value="0.85" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="6" value="1" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+        <KeyedProperty propertyKey="17">
+          <KeyFrameDouble frame="0" value="0.02" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="3" value="0.68" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="6" value="1" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+        <KeyedProperty propertyKey="18">
+          <KeyFrameDouble frame="0" value="0" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="3" value="0.8" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="6" value="1" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+      </KeyedObject>
+    </LinearAnimation>
+    <LinearAnimation name="Water_Flow" id="0:30" duration="36" loopValue="loop">
+      <KeyedObject objectId="0:19">
+        <KeyedProperty propertyKey="16">
+          <KeyFrameDouble frame="0" value="1" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="9" value="0.94" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="18" value="1.04" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="27" value="0.97" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="36" value="1" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+        <KeyedProperty propertyKey="17">
+          <KeyFrameDouble frame="0" value="1" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="9" value="1" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="18" value="1" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="27" value="1" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="36" value="1" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+        <KeyedProperty propertyKey="18">
+          <KeyFrameDouble frame="0" value="1" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="9" value="0.95" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="18" value="1" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="27" value="0.96" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="36" value="1" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+      </KeyedObject>
+    </LinearAnimation>
+    <LinearAnimation name="Water_Stop" id="0:31" duration="5" loopValue="oneShot">
+      <KeyedObject objectId="0:19">
+        <KeyedProperty propertyKey="16">
+          <KeyFrameDouble frame="0" value="1" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="2" value="0.55" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="5" value="0.08" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+        <KeyedProperty propertyKey="17">
+          <KeyFrameDouble frame="0" value="1" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="2" value="1" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="5" value="1" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+        <KeyedProperty propertyKey="18">
+          <KeyFrameDouble frame="0" value="1" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="2" value="0.52" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="5" value="0" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+      </KeyedObject>
+    </LinearAnimation>
+    <LinearAnimation name="Dry" id="0:32" duration="1" loopValue="oneShot">
+      <KeyedObject objectId="0:22">
+        <KeyedProperty propertyKey="18">
+          <KeyFrameDouble frame="0" value="0" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+      </KeyedObject>
+    </LinearAnimation>
+    <LinearAnimation name="Grounds_Wet" id="0:33" duration="18" loopValue="oneShot">
+      <KeyedObject objectId="0:22">
+        <KeyedProperty propertyKey="18">
+          <KeyFrameDouble frame="0" value="0" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="6" value="0.6" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="18" value="1" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+      </KeyedObject>
+    </LinearAnimation>
+    <LinearAnimation name="Flat" id="0:34" duration="1" loopValue="oneShot">
+      <KeyedObject objectId="0:20">
+        <KeyedProperty propertyKey="18">
+          <KeyFrameDouble frame="0" value="0" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+      </KeyedObject>
+    </LinearAnimation>
+    <LinearAnimation name="Blooming" id="0:35" duration="72" loopValue="loop">
+      <KeyedObject objectId="0:20">
+        <KeyedProperty propertyKey="14">
+          <KeyFrameDouble frame="0" value="129" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="18" value="128.5" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="42" value="128" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="60" value="127.5" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="72" value="129" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+        <KeyedProperty propertyKey="16">
+          <KeyFrameDouble frame="0" value="0.85" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="18" value="1" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="42" value="1.04" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="60" value="1" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="72" value="0.85" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+        <KeyedProperty propertyKey="17">
+          <KeyFrameDouble frame="0" value="0.8" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="18" value="1" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="42" value="1.12" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="60" value="1" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="72" value="0.8" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+        <KeyedProperty propertyKey="18">
+          <KeyFrameDouble frame="0" value="0" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="18" value="0.9" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="42" value="0.6" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="60" value="0" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="72" value="0" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+      </KeyedObject>
+    </LinearAnimation>
+    <LinearAnimation name="Hidden" id="0:36" duration="1" loopValue="oneShot">
+      <KeyedObject objectId="0:21">
+        <KeyedProperty propertyKey="18">
+          <KeyFrameDouble frame="0" value="0" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+      </KeyedObject>
+    </LinearAnimation>
+    <LinearAnimation name="Coffee_Drip" id="0:37" duration="57" loopValue="loop">
+      <KeyedObject objectId="0:21">
+        <KeyedProperty propertyKey="14">
+          <KeyFrameDouble frame="0" value="193" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="1" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="9" value="193" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="1" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="27" value="198" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="1" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="33" value="199" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="1" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="57" value="193" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+        <KeyedProperty propertyKey="16">
+          <KeyFrameDouble frame="0" value="0.65" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="1" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="9" value="1" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="1" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="27" value="0.8" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="1" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="33" value="0.9" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="1" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="57" value="0.65" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+        <KeyedProperty propertyKey="17">
+          <KeyFrameDouble frame="0" value="0.55" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="1" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="9" value="1" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="1" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="27" value="1.15" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="1" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="33" value="0.8" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="1" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="57" value="0.55" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+        <KeyedProperty propertyKey="18">
+          <KeyFrameDouble frame="0" value="0" interpolationType="linear">
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="9" value="1" interpolationType="linear">
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="27" value="1" interpolationType="linear">
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="33" value="0" interpolationType="linear">
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="57" value="0" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+      </KeyedObject>
+    </LinearAnimation>
+    <LinearAnimation name="Still" id="0:38" duration="1" loopValue="oneShot">
+      <KeyedObject objectId="0:24">
+        <KeyedProperty propertyKey="14">
+          <KeyFrameDouble frame="0" value="191" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+        <KeyedProperty propertyKey="18">
+          <KeyFrameDouble frame="0" value="1" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+      </KeyedObject>
+    </LinearAnimation>
+    <LinearAnimation name="Steam" id="0:39" duration="336" loopValue="loop">
+      <KeyedObject objectId="0:24">
+        <KeyedProperty propertyKey="14">
+          <KeyFrameDouble frame="0" value="191" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="168" value="187" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="336" value="191" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+        <KeyedProperty propertyKey="18">
+          <KeyFrameDouble frame="0" value="1" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="168" value="0.55" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="336" value="1" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+      </KeyedObject>
+    </LinearAnimation>
+    <LinearAnimation name="Quiet" id="0:40" duration="1" loopValue="oneShot">
+      <KeyedObject objectId="0:23">
+        <KeyedProperty propertyKey="16">
+          <KeyFrameDouble frame="0" value="1" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+        <KeyedProperty propertyKey="17">
+          <KeyFrameDouble frame="0" value="1" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+        <KeyedProperty propertyKey="18">
+          <KeyFrameDouble frame="0" value="0.65" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+      </KeyedObject>
+    </LinearAnimation>
+    <LinearAnimation name="Brew_Complete" id="0:41" duration="30" loopValue="oneShot">
+      <KeyedObject objectId="0:23">
+        <KeyedProperty propertyKey="16">
+          <KeyFrameDouble frame="0" value="1" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="12" value="1.025" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="30" value="1" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+        <KeyedProperty propertyKey="17">
+          <KeyFrameDouble frame="0" value="1" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="12" value="1.025" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="30" value="1" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+        <KeyedProperty propertyKey="18">
+          <KeyFrameDouble frame="0" value="0.65" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="12" value="1" interpolationType="cubic">
+            <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+          </KeyFrameDouble>
+          <KeyFrameDouble frame="30" value="0.65" interpolationType="linear">
+          </KeyFrameDouble>
+        </KeyedProperty>
+      </KeyedObject>
+    </LinearAnimation>
+  </Artboard>
+  <ViewModel name="BrewingVM" id="0:3" defaultInstanceId="0:4">
+    <ViewModelPropertyNumber name="water" id="0:10"/>
+    <ViewModelPropertyNumber name="seconds" id="0:11"/>
+    <ViewModelPropertyNumber name="stage" id="0:12"/>
+    <ViewModelPropertyBoolean name="pouring" id="0:13"/>
+    <ViewModelPropertyBoolean name="finished" id="0:14"/>
+    <ViewModelPropertyBoolean name="blooming" id="0:15"/>
+    <ViewModelPropertyBoolean name="drawdown" id="0:16"/>
+    <ViewModelPropertyBoolean name="paused" id="0:17"/>
+    <ViewModelInstance name="Default" id="0:4" exports="true">
+      <ViewModelInstanceNumber viewModelPropertyId="0:10" propertyValue="0"/>
+      <ViewModelInstanceNumber viewModelPropertyId="0:11" propertyValue="0"/>
+      <ViewModelInstanceNumber viewModelPropertyId="0:12" propertyValue="0"/>
+      <ViewModelInstanceBoolean viewModelPropertyId="0:13" propertyValue="false"/>
+      <ViewModelInstanceBoolean viewModelPropertyId="0:14" propertyValue="false"/>
+      <ViewModelInstanceBoolean viewModelPropertyId="0:15" propertyValue="true"/>
+      <ViewModelInstanceBoolean viewModelPropertyId="0:16" propertyValue="false"/>
+      <ViewModelInstanceBoolean viewModelPropertyId="0:17" propertyValue="true"/>
+    </ViewModelInstance>
+  </ViewModel>
+  <DataConverterRangeMapper id="0:5" name="Fill" minInput="0" maxInput="250" minOutput="0" maxOutput="1" clampLower="true" clampUpper="true"/>
+</Rive>

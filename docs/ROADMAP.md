@@ -20,13 +20,13 @@ Review [input timing](BREWING_SPEC.md), [feedback](SCORING_SPEC.md), the optiona
 
 Review the [source kit](../assets-source/rive/brewing/README.md), registered poses and [animation plan](RIVE_ANIMATION_SPEC.md). The static application still uses the original SVG.
 
-## Phase 4B — Proposed manual authoring
+## Phase 4B — Local animation production
 
-After approval, use the [editor guide](RIVE_EDITOR_GUIDE.md) to create, inspect and export BrewingStation. Keep the candidate outside public during review.
+[Editable RML and CLI export](RIVE_SPEC.md#phase-4b-local-export) available for review.
 
-## Phase 4C — Blocked on a real export and approval
+## Phase 4C — Awaiting approval
 
-Validate a genuine brewing.riv against [RIVE_SPEC.md](RIVE_SPEC.md). Resolve sizing and binding checks, compare the SVG baseline and measure device performance before enabling the animated renderer.
+Validate a genuine brewing.riv against [RIVE_SPEC.md](RIVE_SPEC.md). Resolve sizing and binding checks, compare the SVG baseline and measure device performance before release.
 
 Validate touch, safe areas, backgrounding, cold launch and performance on low-end Android. Test TalkBack and Indonesian copy on the existing V60 interface.
 

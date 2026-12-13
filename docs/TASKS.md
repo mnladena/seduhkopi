@@ -55,4 +55,8 @@
 - [x] Write [manual editor instructions](RIVE_EDITOR_GUIDE.md), [motion keys](RIVE_ANIMATION_SPEC.md), [state layers](RIVE_STATE_MACHINE.md), [asset audit](RIVE_ASSET_PREPARATION.md) and [binding contract](RIVE_SPEC.md).
 - [x] Astro check passed on 36 files with zero diagnostics. All 30 tests passed. Build produced one static page. All 25 dist files matched the pre-change hashes.
 - [x] Chrome offline SVG play reached 224.5 g and 98/100. Legacy 37 gold became 57 and one journal entry survived reload. Rapid touch cancellation, pause, tab visibility and browser Back passed. The offline cache contained no authoring files or Rive runtime payload.
-- [ ] Manual editor import, authoring, export and visual QA remain outstanding. No physical Android or TalkBack verification. Wait for review before further work. Phase 4C requires a genuine runtime export.
+## Phase 4B
+
+- [x] Author BrewingStation in RML and export public/rive/brewing.riv with the official CLI. Verify the source and inspect the graph.
+- [x] Fix hidden canvas sizing. Check offline Chrome pouring, touch cancellation, pause and backgrounding. See [pour screenshot](screenshots/phase4b-pour.png).
+- [ ] Review splash screen, completion timing, Android performance and TalkBack before release.
