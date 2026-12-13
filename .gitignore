@@ -6,3 +6,4 @@ android/.gradle/
 *.keystore
 .env*
 /brewing-preview.png
+/customer-preview.png

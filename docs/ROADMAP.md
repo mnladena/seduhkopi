@@ -28,7 +28,13 @@ Review the [source kit](../assets-source/rive/brewing/README.md), registered pos
 
 [Runtime](RIVE_RUNTIME_INTEGRATION.md) and [browser measurements](PERFORMANCE_BASELINE.md) cover the committed export, offline caching, SVG fallback and bounded finale.
 
-## Phase 5 proposal — Device validation
+## Phase 5 — Customer system ready for review
+
+Six original guests, deterministic V60 orders, serving, reactions and bounded progression. See [customer system](CUSTOMER_SYSTEM.md). Practice remains available separately.
+
+## Phase 6 proposal — Playtesting and device validation
+
+Playtest order clarity, review reaction thresholds against real play data and check the plan splash across renderer switches.
 
 Validate touch, safe areas, backgrounding, cold launch and performance on low-end Android. Test TalkBack and Indonesian copy on the existing V60 interface.
 

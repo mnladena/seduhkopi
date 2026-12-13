@@ -1,6 +1,13 @@
+import { deliver, type Delivery, type Shop } from "./customer";
 import { rewardFor } from "./brew";
 
-export type Entry = { id: string; score: number; water: number; at: number };
+export type Entry = {
+  delivery?: Delivery;
+  id: string;
+  score: number;
+  water: number;
+  at: number;
+};
 export function emptyJournal(epoch = 0) {
   return {
     version: 1 as const,
@@ -71,7 +78,11 @@ export function record(gold: number, j: Journal, e: Entry) {
 }
 
 // A reload can retry a pending write while its receipt still fits in the journal.
-export function recover(raw: string | null, j: Journal): Entry | null {
+export function recover(
+  raw: string | null,
+  j: Journal,
+  shop?: Shop,
+): Entry | null {
   if (!raw) return null;
   try {
     const p = JSON.parse(raw);
@@ -81,6 +92,12 @@ export function recover(raw: string | null, j: Journal): Entry | null {
       p.count > j.count ||
       j.count - p.count >= 20 ||
       !validEntry(p.entry)
+    )
+      return null;
+    if (p.entry.id.startsWith("v60-") && !p.entry.delivery) return null;
+    if (
+      p.entry.delivery &&
+      (!shop || deliver(shop, p.entry.delivery, p.entry.id, j.epoch) === shop)
     )
       return null;
     return j.recent.some((r) => r.id === p.entry.id) ? null : p.entry;

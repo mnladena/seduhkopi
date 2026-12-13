@@ -42,3 +42,10 @@ The source parts are editable derivatives of the local station. The web fallback
 ## Phase 4C runtime assets
 
 The [RML project](../assets-source/rive/brewing/authoring/scene.rml) produces [brewing.riv](../public/rive/brewing.riv), 31,631 bytes, SHA-256 eb97d0be150e6df92b472bb106a9ad580b0cb43fa849cb728fce7c6bd1a4d901. It retains the Phase 4B splash screen. The JS and WASM chunks come from the same locked canvas package. The SVG backup remains public/assets/station.svg. [Preview media](PERFORMANCE_BASELINE.md#verification-evidence) and authoring sources stay outside dist.
+
+## Customer assets
+
+- [Editable portraits and RML](../assets-source/rive/customer/) include ardi, nisa, budi, maya, raka and dimas. All are original 240 × 216 vector designs.
+- [Static SVGs](../public/assets/customers/) use the corresponding ID as filename. [Window](../public/assets/window.svg) is separate scenery.
+- [customer.riv](../public/rive/customer.riv) is a 39,075-byte local CLI export with the plan splash. SHA-256 8eecfdd3060f10c4ec1d8e9d39c464b7a5ae42f508c0b34d148f418356773712.
+- [Browser recording](screenshots/phase5-cast.webm) and [CLI preview](screenshots/phase5-maya.png) stay outside dist. See [authoring commands](CUSTOMER_RIVE_SPEC.md).

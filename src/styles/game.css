@@ -444,7 +444,10 @@ input[type="checkbox"]:checked::after {
   main:not(.simple) .station.active:not(.still):not(.complete) .drop {
     animation: drip 0.95s infinite ease-in;
   }
-  main:not(.simple) .station.active:not(.still):not(.complete) svg > path:last-child {
+  main:not(.simple)
+    .station.active:not(.still):not(.complete)
+    svg
+    > path:last-child {
     animation: steam 2.8s infinite alternate ease-in-out;
   }
 }
@@ -591,4 +594,83 @@ summary {
 .hud .prompt {
   min-height: 2.8em;
   align-items: center;
+}
+.home .shop {
+  width: min(100%, 49svh);
+  margin: var(--sm) auto;
+}
+.home .action,
+.counter .action {
+  margin-top: var(--sm);
+  min-height: 44px;
+}
+.home footer {
+  margin-top: var(--md);
+}
+.window {
+  position: relative;
+  overflow: hidden;
+  background: #ead5af url(/assets/window.svg) center/cover;
+  border-radius: var(--round) var(--round) 0 0;
+  border-bottom: 8px solid var(--roast);
+}
+.window img,
+.window canvas {
+  display: block;
+  margin: 0 auto -6px;
+  width: auto;
+  height: clamp(116px, 25svh, 208px);
+  aspect-ratio: 10/9;
+}
+.counter .panel {
+  border-radius: 0 0 var(--round) var(--round);
+}
+.counter h2 small {
+  font: var(--normal) var(--body);
+  color: var(--secondary);
+}
+.speech {
+  padding-block: var(--sm);
+  font-family: var(--display);
+  font-size: var(--large);
+}
+.speech p + p {
+  margin-top: 4px;
+}
+.ticket {
+  display: grid;
+  background: var(--page);
+  border-block: 1px dashed var(--roast);
+  padding: var(--sm);
+  gap: 2px;
+}
+.verdict {
+  color: var(--forest);
+  margin: var(--sm) 0;
+}
+@media (max-height: 650px) {
+  .home .shop {
+    width: 32svh;
+  }
+  .counter .panel {
+    padding: var(--md);
+  }
+  .counter .speech {
+    font-size: var(--normal);
+  }
+  .counter .pair {
+    gap: 6px;
+  }
+  .counter .action {
+    padding-inline: 6px;
+  }
+}
+@media (max-height: 650px) {
+  .window img,
+  .window canvas {
+    height: 116px;
+  }
+  .counter .pair .action {
+    font-size: var(--normal);
+  }
 }

@@ -20,3 +20,7 @@ The timer runs only with a visible active engine and no modal. Visibility and pa
 ## Android boundary
 
 A WebView forwarding history uses the same popstate handler. On Android the controller also listens for hardware Back when the native [Capacitor App plugin](https://capacitorjs.com/docs/v7/apis/app) is available. At Home that handler calls exitApp. This repository includes neither that plugin nor an Android shell. Confirm native integration and device behavior before release.
+
+## Coffee shop and journal
+
+Home also opens a dedicated Journal or the counter. The counter shares a single history entry with order preparation, brewing, service and reaction. Accept and remake reuse setup. Each guest is a state transition within the counter. Browser Back confirms an unserved accepted order and otherwise returns Home. See [ticket states](ORDER_SYSTEM.md).

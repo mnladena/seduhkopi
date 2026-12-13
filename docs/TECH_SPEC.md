@@ -74,3 +74,11 @@ All 25 output paths and SHA-256 hashes matched across clean Astro builds on this
 ## Phase 4C runtime
 
 See [renderer ownership and cache integrity](RIVE_RUNTIME_INTEGRATION.md), [CLI checks](RIVE_CLI_WORKFLOW.md) and [performance data](PERFORMANCE_BASELINE.md). The renderer consumes Session.visual. Completion starts storage immediately and ends the visual transition on a bounded timer. No domain, dependency or save schema changes.
+
+## Phase 5
+
+Pure TypeScript owns the customer catalog, deterministic tickets, legal transitions, evaluation and progression. Alpine drives screen changes and event handling. The existing Session still owns every brew. A shop order changes the commit point to Serve. [Persistence](SAVE_SCHEMA.md) uses one additional key without a database upgrade.
+
+Both typed contracts use the same abortable renderer and local @rive-app/canvas WASM. The counter mounts on its own canvas element after Alpine inserts it. Reuse that player across consecutive visitors. Release it before opening setup. The station is disposed before service. [CustomerVM details](CUSTOMER_RIVE_SPEC.md) cover the rig.
+
+The offline core includes the six small fallback portraits, counter scenery and bilingual dialogue chunk for first offline play. The worker hashes every .riv file and caches it only after a successful integrity-checked request. Warm both renderers online under the active worker for animated offline play. Invalid files retain SVG gameplay.

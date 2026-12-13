@@ -1,5 +1,5 @@
 <section class="journal">
-  <h2 x-text="t.journal"></h2>
+  <h2 tabindex="-1" id="journal-title" x-text="t.journal"></h2>
   <p x-show="!journal.count" x-text="t.empty"></p>
   <template x-if="journal.count">
     <div>
@@ -17,4 +17,19 @@
       </ol>
     </div>
   </template>
+</section>
+<section class="journal">
+  <h3 x-text="t.satisfaction"></h3>
+  <dl>
+    <dt x-text="t.encounters"></dt><dd x-text="shop.encounters"></dd>
+    <dt x-text="t.served"></dt><dd x-text="shop.served"></dd>
+    <dt x-text="t.orders"></dt><dd x-text="shop.served"></dd>
+    <dt x-text="t.average"></dt><dd x-text="shop.served?number(shop.sum/shop.served):'—'"></dd>
+    <dt x-text="t.best"></dt><dd x-text="shop.highest"></dd>
+    <dt x-text="t.satisfied"></dt><dd x-text="shop.satisfied"></dd>
+  </dl>
+  <p x-show="!shop.served" x-text="t.noOrders"></p>
+  <ol><template x-for="receipt in shop.recent" :key="receipt.visit">
+    <li x-text="customerName(receipt.customer)+' · V60 · '+receipt.satisfaction+'/100'"></li>
+  </template></ol>
 </section>

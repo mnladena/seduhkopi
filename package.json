@@ -5,6 +5,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "customer:check": "rive assets-source/rive/customer/authoring --verify && rive inspect assets-source/rive/customer/authoring",
+    "customer:build": "rive assets-source/rive/customer/authoring --publish=local --output-dir=../../../../public/rive",
+    "customer:preview": "rive assets-source/rive/customer/authoring --data=customer=3 --data=pose=4 --advance=10 --screenshot=customer-preview.png",
     "rive:check": "rive assets-source/rive/brewing/authoring --verify && rive inspect assets-source/rive/brewing/authoring",
     "rive:build": "rive assets-source/rive/brewing/authoring --publish=local --output-dir=../../../../public/rive",
     "rive:preview": "rive assets-source/rive/brewing/authoring --data=paused=false --data=water=125 --data=pouring=true --advance=21 --screenshot=brewing-preview.png",

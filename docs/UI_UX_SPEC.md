@@ -26,3 +26,9 @@ Pause stops water and simulation time. Back still asks before leaving. Cancel re
 Maintain visible keyboard focus, explicit units and names, 44 px minimum targets and text alongside color. Reduced motion removes transitions and press displacement. Measured contrast ratios are 10.58:1 for forest on panel, 6.87:1 for coffee on cream, 7.49:1 for success on panel, 7.94:1 for warning on panel and 5.25:1 for disabled text on its background.
 
 Check 320×568, 360×640, 390×844, 412×915, 768×1024 and 1440×900. Review [Home](screenshots/phase2-home-390.png), [recipe](screenshots/phase2-setup.png), [pour](screenshots/phase2-pour.png) and [result](screenshots/phase2-result.png). Browser emulation does not establish TalkBack or device compatibility.
+
+## Phase 5 coffee shop
+
+[Home](screenshots/phase5-home.png) offers Open coffee shop, Practice brewing, Recipe book, Brew journal and Settings. Each guest appears at the window with a localized request, difficulty and an order ticket. Display zero-margin targets without ±. Present acceptance and skip together. Keep controls reachable by keyboard and at least 44 CSS pixels high. The order receives focus on arrival, then Accept. Confirm before leaving an accepted order.
+
+The setup card repeats the order targets. Serve receives focus after brewing. The player can remake the cup before service. On a successful save, announce the reaction and show quality, accuracy, earned gold, missed checks and running averages. Focus Next customer. Low and reduced motion show the same text and static SVG. See [small mobile](screenshots/phase5-guest-320.png), [tablet](screenshots/phase5-guest-768.png), [desktop](screenshots/phase5-guest-1440.png) and [service](screenshots/phase5-serve.png).

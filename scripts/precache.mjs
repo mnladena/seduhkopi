@@ -13,11 +13,12 @@ const optional = {};
 for (const path of paths) {
   const content = await readFile(join("dist", path));
   hash.update(path).update(content);
-  if (path === "sw.js" || path === "index.html" || path === "rive/README.txt") continue;
+  if (path === "sw.js" || path === "index.html" || path === "rive/README.txt")
+    continue;
   if (
     path.endsWith(".wasm") ||
     path.startsWith("_astro/rive.") ||
-    path === "rive/brewing.riv"
+    path.endsWith(".riv")
   ) {
     optional["/" + path] =
       "sha256-" + createHash("sha256").update(content).digest("base64");
