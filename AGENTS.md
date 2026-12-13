@@ -1,0 +1,2 @@
+# Agent instructions
+Read all docs before changes. Keep Astro static, Alpine UI, pure TypeScript domain, local assets and Capacitor compatibility. No backend, Flame, Firebase or unnecessary dependencies. Never invent Rive binaries or APIs. Verify installed runtime types and official docs. Preserve fallback. Run npm run check, npm test and npm run build; report actual results. Work one milestone at a time and update TASKS.md. Do not commit secrets or signing keys. Test offline, touch cancellation and Android lifecycle.

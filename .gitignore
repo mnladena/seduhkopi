@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+android/.gradle/
+*.jks
+*.keystore
+.env*

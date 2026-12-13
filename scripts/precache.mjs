@@ -1,0 +1,2 @@
+import {readdir,readFile,writeFile} from 'node:fs/promises';
+const files=await readdir('dist',{recursive:true,withFileTypes:true});const paths=files.filter(f=>f.isFile()&&f.name!=='sw.js').map(f=>'/'+`${f.parentPath??f.path}/${f.name}`.replace(/^dist\//,'').replaceAll('\\','/'));const sw=await readFile('dist/sw.js','utf8');await writeFile('dist/sw.js',sw.replace("const CACHE='brew-v1'",`const CACHE='brew-${Date.now()}'`).replace(/const CORE=\[[^;]+\]/,`const CORE=${JSON.stringify(['/',...paths])}`));
