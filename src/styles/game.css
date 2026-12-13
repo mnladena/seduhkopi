@@ -407,3 +407,184 @@ input[type="checkbox"]:checked::after {
     margin-top: var(--md);
   }
 }
+
+.station svg {
+  display: block;
+  width: 100%;
+}
+.station.wet #grounds {
+  fill: #452518;
+  stroke: #d89450;
+  stroke-width: 3;
+}
+.drop {
+  position: absolute;
+  top: 63%;
+  left: 49.5%;
+  width: 1.4%;
+  height: 3%;
+  border-radius: 50%;
+  background: var(--coffee);
+}
+.station.draining .drop {
+  background: #b5612c;
+}
+@media (prefers-reduced-motion: no-preference) {
+  main:not(.simple) .station.active:not(.still) #tilt {
+    transform-origin: 4px 14px;
+    transition: transform 0.18s ease-out;
+  }
+  main:not(.simple) .station.pouring #tilt {
+    transform: rotate(-6deg);
+  }
+  main:not(.simple) .station.active:not(.still) .drop {
+    animation: drip 0.95s infinite ease-in;
+  }
+  main:not(.simple) .station.active:not(.still) svg > path:last-child {
+    animation: steam 2.8s infinite alternate ease-in-out;
+  }
+}
+@keyframes drip {
+  to {
+    transform: translateY(180%);
+    opacity: 0.15;
+  }
+}
+@keyframes steam {
+  to {
+    transform: translateY(-4px);
+    opacity: 0.55;
+  }
+}
+.panel small,
+.tip,
+.summary,
+.lesson,
+.evaluation p {
+  font-size: var(--small);
+  color: var(--secondary);
+}
+.panel small {
+  display: block;
+}
+.summary,
+.tip,
+.lesson {
+  background: var(--page);
+  padding: var(--sm) var(--md);
+  border-radius: var(--radius);
+  margin: var(--sm) 0;
+}
+.summary,
+.lesson,
+.evaluation {
+  text-align: center;
+}
+.subline,
+.evaluation dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--xs);
+  font-size: var(--small);
+  margin-top: var(--md);
+}
+.subline span:last-child {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.hud progress {
+  margin-top: var(--xs);
+  height: 10px;
+}
+.hud progress:last-of-type {
+  accent-color: var(--coffee);
+}
+.hud .pair button {
+  padding-inline: var(--xs);
+}
+#pause {
+  width: 32%;
+  min-width: 82px;
+}
+.lesson button,
+.tutorial,
+summary {
+  background: none;
+  color: var(--secondary);
+  font-weight: bold;
+  text-decoration: underline;
+  min-height: var(--target);
+  cursor: pointer;
+  line-height: 1.3;
+}
+.tutorial,
+summary {
+  display: block;
+  margin: auto;
+  padding: var(--md);
+}
+.journal {
+  margin-top: var(--xl);
+  padding-top: var(--lg);
+  border-top: var(--edge);
+}
+.journal dl {
+  display: grid;
+  grid-template-columns: auto auto;
+}
+.journal dd {
+  text-align: right;
+  font-weight: bold;
+}
+.journal ol {
+  padding-left: var(--xl);
+  line-height: 1.9;
+}
+.evaluation p {
+  margin-top: var(--sm);
+}
+.evaluation .reward {
+  color: var(--success);
+  font-size: var(--normal);
+}
+.evaluation .action {
+  margin-top: var(--sm);
+}
+.station:not(.active) {
+  width: min(100%, 34vh);
+  margin: auto;
+}
+@media (max-height: 740px) {
+  .station.active {
+    width: min(100%, 40vh);
+  }
+  .station:not(.active) {
+    width: min(100%, 26vh);
+  }
+  .subline {
+    margin-top: var(--sm);
+  }
+  .stage {
+    font-size: 1.25rem;
+  }
+  .lesson {
+    margin: var(--sm) 0 0;
+    padding: var(--xs);
+  }
+}
+
+@media (max-height: 600px) {
+  .station.active {
+    width: min(100%, 30vh);
+  }
+  .lesson {
+    font-size: 0.8125rem;
+  }
+  .hud .pair button {
+    font-size: var(--normal);
+  }
+}
+.hud .prompt {
+  min-height: 2.8em;
+  align-items: center;
+}

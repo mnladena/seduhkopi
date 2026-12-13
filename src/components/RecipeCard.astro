@@ -1,17 +1,23 @@
 ---
 import GameButton from './GameButton.astro';
+import {goal} from '../game/brew';
 import GamePanel from './GamePanel.astro';
 ---
 <GamePanel>
-  <h2><img src="/assets/bean.svg" width="24" height="24" alt=""/> V60</h2>
+  <h2><img src="/assets/bean.svg" width="24" height="24" alt=""/> V60 · {goal.water} g</h2>
+  <p class="summary" x-text="summary()"></p>
   <label for="dose"><span x-text="t.dose"></span><output for="dose" x-text="dose+' g'"></output></label>
-  <input id="dose" type="range" min="10" max="25" x-model.number="dose" :aria-valuetext="dose+' g'"/>
+  <small id="dose-help" x-text="t.doseHelp"></small>
+  <input aria-describedby="dose-help" id="dose" type="range" min="10" max="25" x-model.number="dose" :aria-valuetext="dose+' g'"/>
   <label for="temperature"><span x-text="t.temperature"></span><output for="temperature" x-text="temperature+' °C'"></output></label>
-  <input id="temperature" type="range" min="80" max="100" x-model.number="temperature" :aria-valuetext="temperature+' °C'"/>
-  <label class="grind"><span x-text="t.grind"></span>
+  <small id="heat-help" x-text="t.heatHelp"></small>
+  <input aria-describedby="heat-help" id="temperature" type="range" min="80" max="100" x-model.number="temperature" :aria-valuetext="temperature+' °C'"/>
+  <label class="grind"><span><span x-text="t.grind"></span><small x-text="t.grindHelp"></small></span>
     <select x-model="grind">
       <option value="fine" x-text="t.fine"></option><option value="medium" x-text="t.medium"></option><option value="coarse" x-text="t.coarse"></option>
     </select>
   </label>
-  <GameButton id="start" @click="start()" :disabled="!ready" x-text="ready?t.start:t.loading"/>
+  <p class="tip" x-text="guided?t.prep:tip"></p>
+  <GameButton id="start" @click="start()" :disabled="!ready||unsaved" x-text="ready?t.start:t.loading"/>
+  <button class="tutorial" x-show="first||guided" @click="guided?tutorial():guided=true;focus('start')" x-text="guided?t.skip:t.tutorial"></button>
 </GamePanel>

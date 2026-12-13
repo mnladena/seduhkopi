@@ -1,0 +1,29 @@
+---
+import GameButton from './GameButton.astro';
+import ProgressBar from './ProgressBar.astro';
+import {duration,goal} from '../game/brew';
+---
+<div class="hud">
+  <div class="subline">
+    <span>{goal.water} g · <span x-text="temperature+' °C'"></span></span>
+    <span x-text="t.total+' '+clock(duration)"></span>
+  </div>
+  <ProgressBar label="t.total" max={duration} value="seconds"/>
+  <div class="subline prompt">
+    <span x-text="instruction"></span>
+    <span x-text="(stage%2 && stage!==7?t.next+' ':'')+clock(until)"></span>
+  </div>
+  <ProgressBar label="t.phase" max={1} value="stageProgress"/>
+  <div class="pair">
+    <GameButton id="pour" class="pour" :aria-pressed="pouring" :disabled="paused"
+      @pointerdown.prevent="hold($event)" @pointerup="release($event)"
+      @pointercancel="release($event)" @lostpointercapture="release($event)"
+      @contextmenu.prevent="release()" @blur.window="release()" @keydown.space.prevent="hold($event)"
+      @keyup.space.window="release($event)" @blur="release()" x-text="t.hold"/>
+    <GameButton id="pause" class="light" @click="togglePause()" x-text="paused?t.resume:t.pause"/>
+  </div>
+  <div x-show="guided" class="lesson">
+    <p x-text="lesson"></p>
+    <button @click="tutorial();focus('pour')" x-text="t.skip"></button>
+  </div>
+</div>

@@ -1,3 +1,4 @@
+import type { Session } from "./play";
 import type { Rive } from "@rive-app/canvas";
 // Optional adapter: only load runtime when a real asset exists.
 export async function mountRive(canvas: HTMLCanvasElement) {
@@ -32,4 +33,18 @@ export async function mountRive(canvas: HTMLCanvasElement) {
       },
     });
   });
+}
+
+export function updateStation(instance: Rive, state: Session["visual"]) {
+  const vm = instance.viewModelInstance;
+  if (!vm) return;
+  for (const [key, value] of Object.entries(state)) {
+    if (typeof value === "number") {
+      const field = vm.number(key);
+      if (field) field.value = value;
+    } else {
+      const field = vm.boolean(key);
+      if (field) field.value = value;
+    }
+  }
 }

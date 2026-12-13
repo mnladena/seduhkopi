@@ -10,8 +10,16 @@ Keep the station above one task panel, centered at a maximum width of 440 px. On
 
 1. Configure dose, temperature and grind. The guide opens a native modal before or after a brew. Escape closes it. Hide the guide during timed play.
 2. Start moves focus to Hold to pour. Hold Space or the primary pointer. Release, cancellation, lost capture, blur and page hiding end the pour. Tab hiding pauses simulated time.
-3. Read the stage prompt, grams and seconds. The progress bar tracks the 225 g target. Keep changing measurements outside live announcements.
+3. Read the stage prompt, grams and seconds. The first bar tracks total time, the second tracks the current stage. The scale shows cumulative water against the fixed 225 g goal. Keep changing measurements outside live announcements.
 4. Show quality and earned gold. Retry repeats the same recipe. Edit recipe returns to setup. Return Home keeps the balance.
+
+## Phase 3 feedback
+
+[Preparation](screenshots/phase3-setup.png) shows the planned ratio, temperature, grind and parameter help. The first-time guide is optional. [During brewing](screenshots/phase3-pour.png), show the cumulative target in the stage heading and the next action above the stage bar. The right-hand time marks the end of that stage. Use a digital minutes:seconds timer.
+
+Pause stops water and simulation time. Back still asks before leaving. Cancel returns focus to Resume if paused, otherwise to Hold to pour. Announce stage changes and completion in the status region. Timer, scale and progress values stay outside live regions. Keep essential instructions in text even when all motion is disabled.
+
+[Evaluation](screenshots/phase3-score.png) shows actual measurements and expandable point deductions. [Journal](screenshots/phase3-journal.png) is below the recipe and guide replay action. Long content scrolls vertically on short phones.
 
 ## Accessibility checks
 

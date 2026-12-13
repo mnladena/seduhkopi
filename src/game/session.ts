@@ -27,3 +27,8 @@ export function backAction(screen: Screen, dialogOpen: boolean) {
   if (screen === "brewing") return "confirm";
   return screen === "home" ? "exit" : "home";
 }
+
+export const tutorialKey = "seduh-kopi.tutorial.v1";
+export function tutorialSeen(raw: string | null) {
+  return raw === "done" || raw === "skipped";
+}

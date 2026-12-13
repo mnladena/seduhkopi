@@ -1,0 +1,20 @@
+<section class="journal">
+  <h2 x-text="t.journal"></h2>
+  <p x-show="!journal.count" x-text="t.empty"></p>
+  <template x-if="journal.count">
+    <div>
+      <dl>
+        <dt x-text="t.total"></dt><dd x-text="journal.count"></dd>
+        <dt x-text="t.best"></dt><dd x-text="journal.best"></dd>
+        <dt x-text="t.average"></dt><dd x-text="number(journal.sum/journal.count)"></dd>
+        <dt x-text="t.perfect"></dt><dd x-text="journal.perfect"></dd>
+      </dl>
+      <h3 x-text="t.recent"></h3>
+      <ol>
+        <template x-for="entry in journal.recent" :key="entry.id">
+          <li x-text="new Date(entry.at).toLocaleDateString(settings.locale)+' · '+number(entry.water)+' g · '+entry.score+'/100'"></li>
+        </template>
+      </ol>
+    </div>
+  </template>
+</section>

@@ -1,7 +1,17 @@
 import Alpine from "alpinejs";
-import { Brew, windows, targets, standard, goal } from "./brew";
-import { balance } from "./storage";
-import { mountRive } from "./rive";
+import {
+  duration,
+  boundaries,
+  targets,
+  standard,
+  goal,
+  rewardFor,
+} from "./brew";
+import { progress } from "./storage";
+import { emptyJournal, recover, type Entry } from "./journal";
+import { Session, advice, cue } from "./play";
+import { tutorialKey, tutorialSeen } from "./session";
+import { mountRive, updateStation } from "./rive";
 import {
   Capacitor,
   registerPlugin,
@@ -11,9 +21,11 @@ import { messages, type Key } from "./locale";
 import { backAction, readSettings, settingsKey, type Screen } from "./session";
 
 Alpine.data("brewing", () => {
-  let engine: Brew | null = null;
+  let engine: Session | null = null;
   let timer: ReturnType<typeof setInterval> | undefined;
-  let last = 0;
+  let pointer: number | "key" | null = null;
+  const pendingKey = "seduh-kopi.pending.v1";
+  let pending: Entry | null = null;
   let rive: Awaited<ReturnType<typeof mountRive>> = null;
   let listener: Promise<PluginListenerHandle> | undefined;
   let returnFocus = "setup";
@@ -31,6 +43,16 @@ Alpine.data("brewing", () => {
     settings: readSettings(null),
     systemReduced: motion.matches,
     gold: 0,
+    journal: emptyJournal(),
+    best: false,
+    unsaved: false,
+    duration,
+    hidden: false,
+    guided: false,
+    first: true,
+    paused: false,
+    adviceKey: "precise" as Key,
+    losses: {} as Record<string, number>,
     ready: false,
     water: 0,
     seconds: 0,
@@ -57,17 +79,87 @@ Alpine.data("brewing", () => {
       return this.screen === "result";
     },
     get hint(): string {
-      if (this.finished) return this.t.complete;
-      if (this.stage < 0) return this.stage === -2 ? this.t.drain : this.t.rest;
+      if (this.paused) return this.t.paused;
+      if (this.finished || this.stage === 8) return this.t.complete;
+      if (this.stage === 7) return this.t.draining;
+      if (this.stage % 2) return this.t.waiting;
       return (
-        (this.stage === 0 ? this.t.bloom : this.t.pour) +
-        " " +
-        targets[this.stage].water +
+        (this.stage ? this.t.pouring + " " + this.stage / 2 : this.t.blooming) +
+        " · " +
+        targets[this.stage / 2].water +
         " g"
       );
     },
+    get instruction(): string {
+      if (this.paused)
+        return this.stage === 7
+          ? this.t.draining
+          : this.stage % 2
+            ? this.t.waiting
+            : this.t.pour + " " + targets[this.stage / 2].water + " g";
+      return this.t[cue(this.stage, this.water, this.pouring)];
+    },
+    get lesson(): string {
+      return this.stage === 0
+        ? this.t.guideBloom
+        : this.stage === 7
+          ? this.t.guideDrain
+          : this.stage % 2
+            ? this.t.guideRest
+            : this.t.guidePour;
+    },
+    get stageProgress(): number {
+      const from = boundaries[this.stage];
+      return this.stage === 8
+        ? 1
+        : (this.seconds - from) / (boundaries[this.stage + 1] - from);
+    },
+    get until(): number {
+      return boundaries[this.stage + 1] ?? 0;
+    },
+    clock(seconds: number) {
+      return (
+        Math.floor(seconds / 60) +
+        ":" +
+        String(Math.floor(seconds % 60)).padStart(2, "0")
+      );
+    },
+    number(value: number) {
+      return formatter.format(value);
+    },
     grams() {
-      return formatter.format(this.water) + " g";
+      return this.number(this.water) + " g";
+    },
+    summary(water = goal.water) {
+      return (
+        this.dose +
+        " g · " +
+        this.temperature +
+        " °C · " +
+        this.t[this.grind] +
+        " · " +
+        this.t.ratio +
+        " 1:" +
+        this.number(water / this.dose)
+      );
+    },
+    get tip(): string {
+      return this.dose !== standard.dose
+        ? this.t.doseTip
+        : this.temperature !== standard.temperature
+          ? this.t.heatTip
+          : this.grind !== standard.grind
+            ? this.t.grindTip
+            : this.t.instructions;
+    },
+    tutorial(done = false) {
+      this.first = false;
+      this.guided = false;
+      try {
+        localStorage.setItem(tutorialKey, done ? "done" : "skipped");
+      } catch {
+        this.message = "prefs";
+      }
     },
     language() {
       document.documentElement.lang = this.settings.locale;
@@ -78,6 +170,7 @@ Alpine.data("brewing", () => {
     },
     async init() {
       try {
+        this.first = !tutorialSeen(localStorage.getItem(tutorialKey));
         this.settings = readSettings(localStorage.getItem(settingsKey));
       } catch {
         this.message = "prefs";
@@ -126,11 +219,22 @@ Alpine.data("brewing", () => {
         });
       }
       try {
-        this.gold = await balance();
+        const data = await progress();
+        this.gold = data.gold;
+        this.journal = data.journal;
+        if (data.invalid) this.message = "storage";
+        else {
+          try {
+            pending = recover(sessionStorage.getItem(pendingKey), data.journal);
+          } catch {
+            this.message = "prefs";
+          }
+        }
       } catch {
         this.message = "storage";
       }
       this.ready = true;
+      if (pending) await this.save();
     },
     focus(id: string) {
       this.$nextTick(() => document.getElementById(id)?.focus());
@@ -141,6 +245,7 @@ Alpine.data("brewing", () => {
         returnFocus = screen;
         history.pushState({ seduh: true }, "");
       }
+      this.guided = false;
       this.screen = screen;
       this.focus(screen === "setup" ? "dose" : screen + "-title");
     },
@@ -160,8 +265,9 @@ Alpine.data("brewing", () => {
     ask(kind: "guide" | "abandon" | "reset") {
       this.modal = kind;
       this.sync();
+      if (!this.modal) return;
       this.$nextTick(() => {
-        (this.$refs.dialog as HTMLDialogElement).showModal();
+        if (this.modal) (this.$refs.dialog as HTMLDialogElement).showModal();
       });
     },
     dismiss() {
@@ -169,8 +275,9 @@ Alpine.data("brewing", () => {
       (this.$refs.dialog as HTMLDialogElement).close();
       this.modal = "";
       this.sync();
-      if (this.running) this.focus("pour");
-      else if (previous === "guide" || previous === "reset") this.focus(previous);
+      if (this.running) this.focus(this.paused ? "pause" : "pour");
+      else if (previous === "guide" || previous === "reset")
+        this.focus(previous);
     },
     async confirm() {
       const kind = this.modal;
@@ -183,7 +290,16 @@ Alpine.data("brewing", () => {
       if (kind === "reset") {
         this.ready = false;
         try {
-          this.gold = await balance("reset");
+          const data = await progress("reset");
+          this.gold = 0;
+          this.journal = data.journal;
+          pending = null;
+          try {
+            sessionStorage.removeItem(pendingKey);
+          } catch {
+            this.message = "prefs";
+          }
+          this.unsaved = false;
           this.message = "cleared";
         } catch {
           this.message = "failed";
@@ -193,8 +309,13 @@ Alpine.data("brewing", () => {
       }
     },
     start() {
-      if (!this.ready || !(this.screen === "setup" || this.finished)) return;
-      engine = new Brew({
+      if (pending || !this.ready || !(this.screen === "setup" || this.finished))
+        return;
+      this.paused = false;
+      this.best = false;
+      if (this.finished) this.guided = false;
+      if (this.first && !this.guided) this.tutorial();
+      engine = new Session({
         dose: this.dose,
         temperature: this.temperature,
         grind: this.grind,
@@ -216,7 +337,10 @@ Alpine.data("brewing", () => {
             }
             rive = result;
             this.riveReady = !!result;
-            if (document.hidden || this.modal) rive?.pause();
+            if (rive && engine) {
+              updateStation(rive, engine.visual);
+              if (engine.paused) rive.pause();
+            }
             this.$nextTick(() => rive?.resizeDrawingSurfaceToCanvas());
           })
           .catch(() => {
@@ -225,79 +349,131 @@ Alpine.data("brewing", () => {
       }
     },
     sync(inactive = false) {
-      this.release();
+      this.hidden = inactive || document.hidden;
+      pointer = null;
       clearInterval(timer);
+      if (!engine) return;
+      const paused = !!(
+        inactive ||
+        document.hidden ||
+        this.modal ||
+        this.paused
+      );
+      this.tick(false, paused);
+      if (!engine) return;
       if (this.simple) {
         rive?.cleanup();
         rive = null;
         this.riveReady = false;
       }
-      if (!engine || inactive || document.hidden || this.modal) {
+      if (paused) {
         rive?.pause();
         return;
       }
       rive?.play();
-      last = performance.now();
       timer = setInterval(() => this.tick(), 100);
     },
-    tick() {
-      if (!engine || document.hidden || this.modal) return;
-      const now = performance.now();
-      engine.pouring = this.pouring;
-      engine.tick(Math.min(0.25, (now - last) / 1000) * 3);
-      last = now;
+    togglePause() {
+      this.paused = !this.paused;
+      this.sync();
+      if (!this.paused) this.focus("pour");
+    },
+    tick(pouring = engine?.pouring, paused = engine?.paused) {
+      if (!engine) return;
+      engine.advance(performance.now(), pouring, paused);
       this.water = engine.water;
       this.seconds = engine.seconds;
-      this.stage =
-        this.seconds >= goal.time
-          ? -2
-          : windows.findIndex(
-              ([a, b]) => this.seconds >= a && this.seconds < b,
-            );
-      const vm = rive?.viewModelInstance;
-      const w = vm?.number("water");
-      if (w) w.value = this.water;
-      const s = vm?.number("seconds");
-      if (s) s.value = this.seconds;
-      const p = vm?.boolean("pouring");
-      if (p) p.value = engine.pouring;
-      const f = vm?.boolean("finished");
-      if (f) f.value = engine.finished;
+      this.pouring = engine.pouring;
+      this.stage = engine.visual.stage;
+      if (rive) updateStation(rive, engine.visual);
       if (!engine.finished) return;
       this.score = engine.score();
-      this.reward = Math.round(this.score / 5);
+      this.reward = rewardFor(this.score);
+      this.losses = engine.penalties();
+      this.adviceKey = advice(engine);
       this.stop();
+      if (this.modal) this.dismiss();
+      if (this.guided) this.tutorial(true);
       this.screen = "result";
+      const at = Date.now();
+      pending = {
+        id: at + "-" + crypto.getRandomValues(new Uint32Array(2)).join("-"),
+        at,
+        score: this.score,
+        water: this.water,
+      };
+      try {
+        sessionStorage.setItem(
+          pendingKey,
+          JSON.stringify({
+            entry: pending,
+            epoch: this.journal.epoch,
+            count: this.journal.count,
+          }),
+        );
+      } catch {
+        this.message = "prefs";
+      }
+      void this.save();
+    },
+    async save() {
+      if (!pending || !this.ready) return;
       this.ready = false;
-      void balance(this.reward)
-        .then((total) => {
-          this.gold = total;
-        })
-        .catch(() => {
-          this.gold += this.reward;
-          this.message = "failed";
-        })
-        .finally(() => {
-          this.ready = true;
-          if (this.finished) this.focus("again");
-        });
+      try {
+        const data = await progress(pending);
+        this.gold = data.gold;
+        this.journal = data.journal;
+        this.best = data.best;
+        pending = null;
+        try {
+          sessionStorage.removeItem(pendingKey);
+        } catch {
+          this.message = "prefs";
+        }
+        this.unsaved = false;
+        if (this.message === "failed") this.message = "";
+      } catch {
+        this.unsaved = true;
+        this.message = "failed";
+      }
+      this.ready = true;
+      if (this.finished) this.focus(this.unsaved ? "save" : "again");
     },
     stop() {
       engine = null;
+      pointer = null;
+      this.pouring = false;
+      this.paused = false;
       clearInterval(timer);
-      this.release();
       window.removeEventListener("beforeunload", warn);
       rive?.cleanup();
       rive = null;
       this.riveReady = false;
     },
-    hold(e: PointerEvent) {
-      if (!this.running || this.modal || !e.isPrimary || e.button !== 0) return;
-      (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-      this.pouring = true;
+    hold(e: PointerEvent | KeyboardEvent) {
+      if (!engine || engine.paused || pointer !== null || this.modal) return;
+      if ("pointerId" in e) {
+        if (!e.isPrimary || e.button !== 0) return;
+        try {
+          (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+        } catch {
+          return;
+        }
+        pointer = e.pointerId;
+      } else {
+        if (e.repeat) return;
+        pointer = "key";
+      }
+      this.tick(true);
     },
-    release() {
-      this.pouring = false;
+    release(e?: PointerEvent | KeyboardEvent) {
+      if (
+        pointer === null ||
+        (e && pointer !== ("pointerId" in e ? e.pointerId : "key"))
+      )
+        return;
+      pointer = null;
+      this.tick(false);
     },
     destroy() {
       this.stop();

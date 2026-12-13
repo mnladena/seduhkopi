@@ -17,7 +17,11 @@ npm run preview
 
 Use `npm run dev` for development. Serve the production build at the origin root over localhost or HTTPS. Wait for service worker control, disconnect and reload. Development does not install the worker.
 
-Choose Start brewing to set up the V60. Start with 15 g, 93 °C and medium grind. Hold the pour button or focus it and hold Space. Release at 45, 105, 165 and 225 g during the indicated windows. Time runs at 3×. At 165 simulated seconds, check quality and gold, then brew again. Retry uses the current recipe. Edit recipe returns to setup. IndexedDB stores gold and localStorage stores preferences. Reset progress asks before clearing gold.
+Choose Start brewing to set up the V60. Start with 15 g, 93 °C and medium grind. Hold the pour button or focus it and hold Space. Release at 45, 105, 165 and 225 g during the indicated windows. Time runs at 3×. At 165 simulated seconds, check quality and gold, then brew again. Retry uses the current recipe. Edit recipe returns to setup. IndexedDB stores gold and localStorage stores preferences. Reset progress asks before clearing gold and journal records.
+
+Choose Guided brew during first setup or replay it from Recipe book. Hold to pour and release at the displayed weight. Pause freezes the clock. Open Point deductions after a brew to see how the score was calculated. Recipe book also contains your Brew journal, with lifetime statistics and the last 20 completed sessions.
+
+See the [brewing rules](docs/BREWING_SPEC.md), [score calculation](docs/SCORING_SPEC.md), [tutorial](docs/TUTORIAL_SPEC.md) and [save format](docs/SAVE_SCHEMA.md).
 
 See [navigation](docs/NAVIGATION_SPEC.md), [localization](docs/LOCALIZATION.md) and the [Home screen](docs/screenshots/phase2-home-390.png).
 

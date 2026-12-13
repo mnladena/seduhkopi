@@ -6,14 +6,17 @@ import GameHeader from '../components/GameHeader.astro';
 import GameModal from '../components/GameModal.astro';
 import GamePanel from '../components/GamePanel.astro';
 import StatDisplay from '../components/StatDisplay.astro';
-import ProgressBar from '../components/ProgressBar.astro';
+import Hud from '../components/Hud.astro';
+import Result from '../components/Result.astro';
+import Journal from '../components/Journal.astro';
+import {readFileSync} from 'node:fs';
 import StageIndicator from '../components/StageIndicator.astro';
 import GameToast from '../components/GameToast.astro';
 import RecipeCard from '../components/RecipeCard.astro';
 import Home from '../components/Home.astro';
 import Settings from '../components/Settings.astro';
 import RecipeBook from '../components/RecipeBook.astro';
-import {goal} from '../game/brew';
+const station = readFileSync('public/assets/station.svg','utf8');
 const hasRive = existsSync('public/rive/brewing.riv');
 ---
 <html lang="id-ID">
@@ -31,11 +34,16 @@ const hasRive = existsSync('public/rive/brewing.riv');
   <GameHeader/>
   <template x-if="screen==='home'"><Home/></template>
   <template x-if="screen==='settings'"><Settings/></template>
-  <template x-if="screen==='book'"><GamePanel><RecipeBook/></GamePanel></template>
+  <template x-if="screen==='book'"><GamePanel>
+    <RecipeBook/>
+    <GameButton id="replay" @click="open('setup');guided=true" x-text="t.tutorial"/>
+    <Journal/>
+  </GamePanel></template>
   <template x-if="screen==='setup'||running||finished">
-    <div class="station">
-      <img src="/assets/station.svg" :alt="t.station" x-show="!riveReady"/>
-      <canvas data-rive={hasRive ? "yes" : "no"} x-ref="canvas" width="360" height="260" x-show="riveReady"></canvas>
+    <div class="station" :class="{active:running, wet:water>0 && screen!=='setup', pouring, draining:stage===7, still:paused||modal||hidden}">
+      <div role="img" :aria-label="t.station" x-show="!riveReady" set:html={station}></div>
+      <canvas data-rive={hasRive ? "yes" : "no"} :aria-label="t.station" x-ref="canvas" width="360" height="260" x-show="riveReady"></canvas>
+      <div class="drop" x-show="running && water>0 && !riveReady"></div>
       <div class="stream" x-show="pouring && !riveReady"></div>
     </div>
   </template>
@@ -44,24 +52,12 @@ const hasRive = existsSync('public/rive/brewing.riv');
     <StageIndicator/>
     <div class="metrics">
       <StatDisplay label="t.water" value="grams()"/>
-      <StatDisplay label="t.time" value="Math.floor(seconds)+' '+t.unit"/>
+      <StatDisplay label="t.time" value="clock(seconds)"/>
     </div>
-    <ProgressBar label={`t.water+' / ${goal.water} g'`} max={goal.water} value="water"/>
-    <GameButton x-show="running" id="pour" class="pour" :aria-pressed="pouring"
-      @pointerdown.prevent="hold($event)" @pointerup="$event.isPrimary && release()"
-      @pointercancel="$event.isPrimary && release()" @lostpointercapture="$event.isPrimary && release()"
-      @blur.window="release()" @keydown.space.prevent="!$event.repeat && (pouring=true)"
-      @keyup.space.prevent="release()" @blur="release()" x-text="t.hold"/>
-    <div x-show="finished" aria-live="polite">
-      <h2 x-text="t.quality+' '+score+'/100'"></h2>
-      <p class="reward" x-text="'+'+reward+' '+t.gold"></p>
-      <GameButton id="again" :disabled="!ready" @click="start()" x-text="t.retry"/>
-      <div class="pair">
-        <GameButton class="light" @click="open('setup')" x-text="t.change"/>
-        <GameButton class="light" @click="back()" x-text="t.home"/>
-      </div>
-    </div>
+    <template x-if="running"><Hud/></template>
+    <template x-if="finished"><Result/></template>
   </GamePanel>
+  <GameButton x-show="unsaved" id="save" :disabled="!ready" @click="save()" x-text="t.saveAgain"/>
   <GameToast/>
   <GameModal/>
 </GameShell>

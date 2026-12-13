@@ -34,4 +34,15 @@
 - [x] Check both languages, document language, offline reload, preferences, OS reduced motion, touch cancellation, Space, hidden-tab pause and resume in Chrome.
 - [x] Verify browser Back, cancellation and confirmation of abandonment and reset, guide dismissal, keyboard focus, recipe retention and accessible control names in the Chrome accessibility tree.
 - [x] Finish an offline brew, retry, abandon and reload. In a second run, seed 37 gold in the legacy store, finish with 224.2 g at 165 s, score 93/100 and receive 19 gold. Return Home and reload with 56 gold. Confirm reset to zero with language retained.
-- [ ] Review Phase 2 before starting Phase 3. Android Back, TalkBack and hardware performance remain unverified.
+- [x] Phase 2 completed. Android Back, TalkBack and hardware performance remain unverified.
+
+## Phase 3 — V60 gameplay polish
+
+- [x] Audit interval sampling and advance time on input changes. Preserve scoring and reward formulas.
+- [x] Add localized recipe help, live stage prompts, pause, guided replay, point deductions and records. Prepare the visual contract without a binary.
+- [x] Run Astro checks on 36 files without diagnostics, pass 30 tests including the original 15 and build the static page.
+- [x] Check the paused HUD at 320×568, 360×640, 390×844, 412×915, 768×1024 and 1440×900 in Chrome. Review screenshots with the phase3- prefix.
+- [x] Verify keyboard, visible focus, accessibility names, rapid mouse clicks, touch cancellation, paused Back, hidden tab, reduced motion, low graphics, SVG, guide skip and replay.
+- [x] Play offline in Indonesian with guidance, reaching 225.9 g, 98/100 and 20 gold. Verify a legacy 37 gold becomes 57. Complete an unguided English brew at 3.3 g and 0/100.
+- [x] Abort the second IndexedDB write transaction in the test browser. Check retry visibility, reload recovery, repeated receipt, two entries, best 98, average 49, unchanged balance and confirmed reset.
+- [ ] Review Phase 3 before beginning Phase 4. Physical Android, TalkBack and a real Rive export remain open.

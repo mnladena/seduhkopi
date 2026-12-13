@@ -1,3 +1,4 @@
+import { emptyJournal, readJournal, record, type Entry } from "./journal";
 // Keep the original database key so existing players retain their gold.
 const open = () =>
   new Promise<IDBDatabase>((resolve, reject) => {
@@ -14,29 +15,50 @@ export function validGold(value: unknown): number {
 }
 
 // Read and apply each reward in one transaction, including across tabs.
-export async function balance(change?: number | "reset"): Promise<number> {
+export async function progress(change?: Entry | "reset") {
   const db = await open();
   try {
-    return await new Promise<number>((resolve, reject) => {
-      const tx = db.transaction(
-        "save",
-        change === undefined ? "readonly" : "readwrite",
-      );
-      const store = tx.objectStore("save");
-      const request = store.get("gold");
-      let gold = 0;
-      request.onsuccess = () => {
-        gold =
-          change === "reset" ? 0 : validGold(request.result) + (change ?? 0);
-        if (!Number.isSafeInteger(gold)) {
-          tx.abort();
-          return;
-        }
-        if (change !== undefined) store.put(gold, "gold");
-      };
-      tx.oncomplete = () => resolve(gold);
-      tx.onabort = () => reject(tx.error);
-    });
+    return await new Promise<ReturnType<typeof record> & { invalid?: boolean }>(
+      (resolve, reject) => {
+        const tx = db.transaction("save", change ? "readwrite" : "readonly");
+        const store = tx.objectStore("save");
+        const goldRequest = store.get("gold");
+        const history = store.get("journal");
+        let result: ReturnType<typeof record> & { invalid?: boolean };
+        history.onsuccess = () => {
+          const gold = validGold(goldRequest.result);
+          try {
+            if (change === "reset")
+              result = {
+                gold: 0,
+                journal: emptyJournal(Date.now()),
+                best: false,
+              };
+            else {
+              const journal = readJournal(history.result);
+              result = change
+                ? record(gold, journal, change)
+                : { gold, journal, best: false };
+            }
+            if (change) {
+              store.put(result.gold, "gold");
+              store.put(result.journal, "journal");
+            }
+          } catch {
+            if (change) tx.abort();
+            else
+              result = {
+                gold,
+                journal: emptyJournal(),
+                best: false,
+                invalid: true,
+              };
+          }
+        };
+        tx.oncomplete = () => resolve(result);
+        tx.onabort = () => reject(tx.error);
+      },
+    );
   } finally {
     db.close();
   }
