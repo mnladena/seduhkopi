@@ -3,7 +3,8 @@ import GoldCounter from './GoldCounter.astro';
 import IconButton from './IconButton.astro';
 ---
 <header>
+  <IconButton x-show="screen!=='home'" icon="back" label="back" @click="back()" />
   <h1><img src="/assets/logo.svg" alt="seduh kopi."/></h1>
   <GoldCounter />
-  <IconButton icon="help" label="Brew guide" aria-haspopup="dialog" @click="$refs.guide.showModal()" :disabled="running" />
+  <IconButton x-show="screen==='setup'||finished" id="guide" icon="help" label="book" aria-haspopup="dialog" @click="ask('guide')" />
 </header>

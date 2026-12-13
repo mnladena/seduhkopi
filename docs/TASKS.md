@@ -24,4 +24,14 @@
 - [x] Record bundle comparison in TECH_SPEC.md and capture screenshots under screenshots/.
 - [x] Verify setup at 320×568, 360×640, 390×844, 412×915, 768×1024 and 1440×900 in Chrome. All visible setup controls met 44 px and no horizontal overflow occurred.
 - [x] At 390×844 check guide, reduced motion, offline SVG reload, touch cancellation, Space, focus transfer and tab pause/resume. Finish offline at 225.1 g in 165 s, quality 93/100. Replay and verify 19 gold after reload.
-- [ ] Review Phase 1 before approving Phase 2. Physical Android checks remain open.
+- [x] Phase 1 completed. Physical Android checks remain open.
+
+## Phase 2 — Home and navigation
+
+- [x] Build six screens, a local shop illustration, bilingual controls and persisted preferences. Preserve V60 formulas and the original IndexedDB store.
+- [x] Run Astro checks, Vitest and the static build. See TECH_SPEC.md for the rebuilt baseline and Phase 2 sizes.
+- [x] Verify Home at 320×568, 360×640, 390×844, 412×915, 768×1024 and 1440×900. Check book, settings and setup at 320 and 390 px. Store review captures in screenshots/phase2-*.png.
+- [x] Check both languages, document language, offline reload, preferences, OS reduced motion, touch cancellation, Space, hidden-tab pause and resume in Chrome.
+- [x] Verify browser Back, cancellation and confirmation of abandonment and reset, guide dismissal, keyboard focus, recipe retention and accessible control names in the Chrome accessibility tree.
+- [x] Finish an offline brew, retry, abandon and reload. In a second run, seed 37 gold in the legacy store, finish with 224.2 g at 165 s, score 93/100 and receive 19 gold. Return Home and reload with 56 gold. Confirm reset to zero with language retained.
+- [ ] Review Phase 2 before starting Phase 3. Android Back, TalkBack and hardware performance remain unverified.

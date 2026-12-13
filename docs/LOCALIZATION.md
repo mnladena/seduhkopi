@@ -1,0 +1,9 @@
+# Indonesian and English
+
+New profiles use id-ID. Home and Settings share Language.astro. Both controls update document.documentElement.lang and the interface immediately. The brand stays “seduh kopi.” and the tagline stays “Every brew tells a story.” with English language markup.
+
+The Indonesian dictionary in src/game/locale.ts defines Key. English must satisfy Record<Key, string>. Add both translations together. Use t.key in Alpine bindings, including alt text, dialog descriptions, status messages and accessible names. Template expressions are evaluated at runtime, so check both languages in a browser. Keep recipe numbers in the domain. The controller caches an Intl.NumberFormat for measured grams.
+
+Preferences use localStorage key seduh-kopi.settings.v1 with locale, reduced and quality. Missing, malformed and unsupported fields fall back to id-ID, false and auto. Read errors leave the screen usable. A localized status reports failed writes. Progress reset preserves these preferences.
+
+Verify by switching languages twice, reloading offline and checking the document language, decimal separator, stage prompts, coin label, confirmations and errors. Native browser prompts follow the host language.

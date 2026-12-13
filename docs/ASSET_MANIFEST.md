@@ -1,6 +1,6 @@
 # Local assets
 
-Original Phase 1 SVG artwork lives in public/assets. Use /assets/ followed by the filename. All SVGs use scalable view boxes with local fills and strokes.
+Original Phase 1 and 2 SVG artwork lives in public/assets. Use /assets/ followed by the filename. All SVGs use scalable view boxes with local fills and strokes.
 
 | File | Use |
 | --- | --- |
@@ -14,8 +14,11 @@ Original Phase 1 SVG artwork lives in public/assets. Use /assets/ followed by th
 | cup.svg | Terracotta cup with painted band |
 | scale.svg | Digital scale |
 | back.svg, help.svg, close.svg | Navigation and guide controls |
+| shop.svg | 480 × 320 Home illustration with tiled roof, striped awning, coffee counter and potted plants |
 | station.svg | 480 × 300 self-contained fallback scene |
 
 The station embeds geometry from the individual objects to avoid external references inside image elements. Keep both versions aligned during edits. Named groups include window, plant, cloth, scale, server, dripper, kettle and cup. The CSS stream sits above the image. Keep the spout and grounds aligned at half width.
 
 Retain existing icon-192.png and icon-512.png for PWA installation. No external art, font files or Rive binary added. See [Rive contract](RIVE_SPEC.md) before exporting animation.
+
+The shop uses internal SVG definitions for roof tiles, plants and stools. The existing wordmark and coin remain in the header. Phase 2 review images use the phase2- prefix under docs/screenshots and stay outside the production bundle.

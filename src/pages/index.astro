@@ -10,9 +10,13 @@ import ProgressBar from '../components/ProgressBar.astro';
 import StageIndicator from '../components/StageIndicator.astro';
 import GameToast from '../components/GameToast.astro';
 import RecipeCard from '../components/RecipeCard.astro';
+import Home from '../components/Home.astro';
+import Settings from '../components/Settings.astro';
+import RecipeBook from '../components/RecipeBook.astro';
+import {goal} from '../game/brew';
 const hasRive = existsSync('public/rive/brewing.riv');
 ---
-<html lang="en">
+<html lang="id-ID">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
@@ -25,37 +29,41 @@ const hasRive = existsSync('public/rive/brewing.riv');
 <body>
 <GameShell>
   <GameHeader/>
-  <div class="station">
-    <img src="/assets/station.svg" alt="A V60 and gooseneck kettle overlooking terraced hills at sunrise" x-show="!riveReady"/>
-    <canvas data-rive={hasRive ? "yes" : "no"} x-ref="canvas" width="360" height="260" x-show="riveReady"></canvas>
-    <div class="stream" x-show="pouring && !riveReady"></div>
-  </div>
-  <RecipeCard/>
+  <template x-if="screen==='home'"><Home/></template>
+  <template x-if="screen==='settings'"><Settings/></template>
+  <template x-if="screen==='book'"><GamePanel><RecipeBook/></GamePanel></template>
+  <template x-if="screen==='setup'||running||finished">
+    <div class="station">
+      <img src="/assets/station.svg" :alt="t.station" x-show="!riveReady"/>
+      <canvas data-rive={hasRive ? "yes" : "no"} x-ref="canvas" width="360" height="260" x-show="riveReady"></canvas>
+      <div class="stream" x-show="pouring && !riveReady"></div>
+    </div>
+  </template>
+  <template x-if="screen==='setup'"><RecipeCard/></template>
   <GamePanel x-show="running || finished">
     <StageIndicator/>
     <div class="metrics">
-      <StatDisplay label="Water" value="water.toFixed(1)+' g'"/>
-      <StatDisplay label="Time" value="Math.floor(seconds)+' s'"/>
+      <StatDisplay label="t.water" value="grams()"/>
+      <StatDisplay label="t.time" value="Math.floor(seconds)+' '+t.unit"/>
     </div>
-    <ProgressBar label="Water toward 225 grams" max="225" value="water"/>
-    <GameButton x-show="running" x-ref="pour" class="pour" :aria-pressed="pouring"
+    <ProgressBar label={`t.water+' / ${goal.water} g'`} max={goal.water} value="water"/>
+    <GameButton x-show="running" id="pour" class="pour" :aria-pressed="pouring"
       @pointerdown.prevent="hold($event)" @pointerup="$event.isPrimary && release()"
       @pointercancel="$event.isPrimary && release()" @lostpointercapture="$event.isPrimary && release()"
       @blur.window="release()" @keydown.space.prevent="!$event.repeat && (pouring=true)"
-      @keyup.space.prevent="release()" @blur="release()">Hold to pour</GameButton>
+      @keyup.space.prevent="release()" @blur="release()" x-text="t.hold"/>
     <div x-show="finished" aria-live="polite">
-      <h2 x-text="'Quality: '+score+'/100'"></h2>
-      <GameButton x-ref="again" @click="reset()">Brew again</GameButton>
+      <h2 x-text="t.quality+' '+score+'/100'"></h2>
+      <p class="reward" x-text="'+'+reward+' '+t.gold"></p>
+      <GameButton id="again" :disabled="!ready" @click="start()" x-text="t.retry"/>
+      <div class="pair">
+        <GameButton class="light" @click="open('setup')" x-text="t.change"/>
+        <GameButton class="light" @click="back()" x-text="t.home"/>
+      </div>
     </div>
   </GamePanel>
   <GameToast/>
-  <footer>Every brew tells a story.</footer>
-  <GameModal title="Brew guide">
-    <p>Try 15 g of medium-ground coffee at 93 °C. The clock runs at 3× speed.</p>
-    <p>Hold the pour button or hold Space while focused. Release at each target and rest between pours.</p>
-    <ul><li>0–10 s · 45 g</li><li>40–55 s · 105 g</li><li>70–85 s · 165 g</li><li>100–115 s · 225 g</li></ul>
-    <p>Let the coffee drain until 165 s.</p>
-  </GameModal>
+  <GameModal/>
 </GameShell>
 <script>import "../game/brewing";</script>
 </body>

@@ -1,7 +1,8 @@
 ---
-interface Props { icon: 'help' | 'close' | 'back'; label:string; [key:string]:unknown }
+import type { Key } from '../game/locale';
+interface Props { icon: 'help' | 'close' | 'back'; label:Key; [key:string]:unknown }
 const {icon,label,...attrs}=Astro.props;
 ---
-<button type="button" class="icon" aria-label={label} {...attrs}>
+<button type="button" class="icon" :aria-label={`t.${label}`} {...attrs}>
   <img src={`/assets/${icon}.svg`} width="24" height="24" alt=""/>
 </button>

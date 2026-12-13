@@ -15,11 +15,13 @@ Import components from src/components. GameShell owns the single Alpine brewing 
 | GamePanel | Wrap related controls. Pass Alpine visibility attributes through to the section. |
 | RecipeCard | Includes the recipe inputs and loading-aware start action. |
 | GameButton | Supply slot text or x-text, event attributes and native disabled state. Use aria-pressed for a held action. |
-| IconButton | Pass icon (help, back or close), label and a click handler. |
-| GameModal | Supply title and body slot. One native guide dialog per shell, opened with $refs.guide.showModal(). |
+| IconButton | Pass icon (help, back or close), a translation key for label and a click handler. |
+| GameModal | Use one native dialog per shell. Call ask with guide, reset or abandon. |
 | StatDisplay | Supply label and a trusted Alpine expression string as value. |
 | ProgressBar | Pass label, max and a trusted Alpine expression string as value. |
 | StageIndicator | Announces hint changes and completion. |
 | GameToast | Shows storage messages in a status region. |
+
+Home, Settings and RecipeBook mount through Alpine templates. Language shares one preference between screens. Use .pair for side-by-side secondary actions, .light for secondary buttons and .danger for destructive actions. Keep a separate confirmation step for destructive actions. The .simple class suppresses movement and shadows. Use translated label expressions for StatDisplay and ProgressBar.
 
 No component adds a separate JavaScript runtime. Use native range, select, progress and dialog behavior.
