@@ -1,0 +1,9 @@
+---
+import GoldCounter from './GoldCounter.astro';
+import IconButton from './IconButton.astro';
+---
+<header>
+  <h1><img src="/assets/logo.svg" alt="seduh kopi."/></h1>
+  <GoldCounter />
+  <IconButton icon="help" label="Brew guide" aria-haspopup="dialog" @click="$refs.guide.showModal()" :disabled="running" />
+</header>

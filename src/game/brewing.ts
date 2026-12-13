@@ -63,6 +63,7 @@ Alpine.data("brewing", () => {
         grind: this.grind,
       });
       this.running = true;
+      this.$nextTick(() => this.$refs.pour.focus());
       last = performance.now();
       timer = setInterval(() => {
         const now = performance.now();
@@ -91,6 +92,7 @@ Alpine.data("brewing", () => {
           clearInterval(timer);
           this.running = false;
           this.finished = true;
+          this.$nextTick(() => this.$refs.again.focus());
           this.pouring = false;
           this.score = engine.score();
           this.gold += Math.round(this.score / 5);
@@ -110,6 +112,7 @@ Alpine.data("brewing", () => {
     },
     reset() {
       this.finished = false;
+      this.$nextTick(() => this.$refs.start.focus());
       this.water = 0;
       this.seconds = 0;
       this.hint = "Bloom: 45 g by 10 s";

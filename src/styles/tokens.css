@@ -1,0 +1,50 @@
+:root {
+  --cream: #f5efe6;
+  --latte: #d9c3a5;
+  --roast: #a47856;
+  --coffee: #694b3c;
+  --forest: #343f35;
+  --sage: #a5b49a;
+  --page: var(--cream);
+  --surface: #fffaf0;
+  --text: var(--forest);
+  --secondary: var(--coffee);
+  --button: var(--forest);
+  --on-button: var(--surface);
+  --pressed: #233127;
+  --success: #365a40;
+  --warning: #833816;
+  --disabled: #e7decd;
+  --disabled-text: #62574f;
+  --display: Georgia, "Times New Roman", serif;
+  --body: system-ui, sans-serif;
+  --small: 0.875rem;
+  --normal: 1rem;
+  --large: 1.125rem;
+  --title: 1.5rem;
+  --metric: 1.75rem;
+  --xs: 4px;
+  --sm: 8px;
+  --md: 12px;
+  --lg: 16px;
+  --xl: 24px;
+  --radius: 14px;
+  --round: 24px;
+  --pill: 99px;
+  --edge: 1px solid var(--latte);
+  --shadow: 0 4px 0 #694b3c17;
+  --lift: 0 4px 0 #202a22;
+  --quick: 120ms;
+  --ease: ease-out;
+  --overlay: 1;
+  --target: 48px;
+  --top: env(safe-area-inset-top, 0px);
+  --bottom: env(safe-area-inset-bottom, 0px);
+  --left: env(safe-area-inset-left, 0px);
+  --right: env(safe-area-inset-right, 0px);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --quick: 0s;
+  }
+}

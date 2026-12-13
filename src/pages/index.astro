@@ -1,11 +1,62 @@
 ---
 import { existsSync } from 'node:fs';
+import GameShell from '../components/GameShell.astro';
+import GameButton from '../components/GameButton.astro';
+import GameHeader from '../components/GameHeader.astro';
+import GameModal from '../components/GameModal.astro';
+import GamePanel from '../components/GamePanel.astro';
+import StatDisplay from '../components/StatDisplay.astro';
+import ProgressBar from '../components/ProgressBar.astro';
+import StageIndicator from '../components/StageIndicator.astro';
+import GameToast from '../components/GameToast.astro';
+import RecipeCard from '../components/RecipeCard.astro';
 const hasRive = existsSync('public/rive/brewing.riv');
 ---
-<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/><meta name="theme-color" content="#343f35"/><link rel="manifest" href="/manifest.webmanifest"/><meta name="description" content="Every brew tells a story. Brew a V60 in Seduh Kopi, a cozy coffee shop simulator."/><link rel="icon" href="/assets/icon-192.png"/><title>Seduh Kopi</title></head><body>
-<main x-data="brewing" x-cloak><header><h1>seduh kopi.</h1><small>Every brew tells a story.</small><p>Gold: <span x-text="gold"></span></p></header>
-<section class="station"><img src="/assets/station.svg" alt="V60 dripper, kettle and coffee server" x-show="!riveReady"/><canvas data-rive={hasRive ? "yes" : "no"} x-ref="canvas" width="360" height="260" x-show="riveReady"></canvas><div class="stream" x-show="pouring && !riveReady"></div></section>
-<section x-show="!running && !finished"><label>Dose <output x-text="dose+' g'"></output><input type="range" min="10" max="25" x-model.number="dose"/></label><label>Temperature <output x-text="temperature+' °C'"></output><input type="range" min="80" max="100" x-model.number="temperature"/></label><label>Grind<select x-model="grind"><option>fine</option><option>medium</option><option>coarse</option></select></label><button @click="start" :disabled="!ready">Start brewing</button></section>
-<section x-show="running || finished"><div class="metrics"><div>Water<strong x-text="water.toFixed(1)+' g'"></strong></div><div>Time<strong x-text="Math.floor(seconds)+' s'"></strong></div></div><progress max="225" :value="water"></progress><p x-text="hint"></p><button x-show="running" class="pour" @pointerdown.prevent="hold($event)" @pointerup="$event.isPrimary && release()" @pointercancel="$event.isPrimary && release()" @lostpointercapture="$event.isPrimary && release()" @blur.window="release" @keydown.space.prevent="!$event.repeat && (pouring=true)" @keyup.space.prevent="release()" @blur="release">Hold to pour</button><div x-show="finished" aria-live="polite"><h2 x-text="'Quality: '+score+'/100'"></h2><button @click="reset">Brew again</button></div></section><p role="status" x-text="message"></p></main>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#343f35"/>
+  <link rel="manifest" href="/manifest.webmanifest"/>
+  <meta name="description" content="Every brew tells a story. Brew a V60 in Seduh Kopi, a cozy coffee shop simulator."/>
+  <link rel="icon" href="/assets/mark.svg"/>
+  <title>Seduh Kopi</title>
+</head>
+<body>
+<GameShell>
+  <GameHeader/>
+  <div class="station">
+    <img src="/assets/station.svg" alt="A V60 and gooseneck kettle overlooking terraced hills at sunrise" x-show="!riveReady"/>
+    <canvas data-rive={hasRive ? "yes" : "no"} x-ref="canvas" width="360" height="260" x-show="riveReady"></canvas>
+    <div class="stream" x-show="pouring && !riveReady"></div>
+  </div>
+  <RecipeCard/>
+  <GamePanel x-show="running || finished">
+    <StageIndicator/>
+    <div class="metrics">
+      <StatDisplay label="Water" value="water.toFixed(1)+' g'"/>
+      <StatDisplay label="Time" value="Math.floor(seconds)+' s'"/>
+    </div>
+    <ProgressBar label="Water toward 225 grams" max="225" value="water"/>
+    <GameButton x-show="running" x-ref="pour" class="pour" :aria-pressed="pouring"
+      @pointerdown.prevent="hold($event)" @pointerup="$event.isPrimary && release()"
+      @pointercancel="$event.isPrimary && release()" @lostpointercapture="$event.isPrimary && release()"
+      @blur.window="release()" @keydown.space.prevent="!$event.repeat && (pouring=true)"
+      @keyup.space.prevent="release()" @blur="release()">Hold to pour</GameButton>
+    <div x-show="finished" aria-live="polite">
+      <h2 x-text="'Quality: '+score+'/100'"></h2>
+      <GameButton x-ref="again" @click="reset()">Brew again</GameButton>
+    </div>
+  </GamePanel>
+  <GameToast/>
+  <footer>Every brew tells a story.</footer>
+  <GameModal title="Brew guide">
+    <p>Try 15 g of medium-ground coffee at 93 °C. The clock runs at 3× speed.</p>
+    <p>Hold the pour button or hold Space while focused. Release at each target and rest between pours.</p>
+    <ul><li>0–10 s · 45 g</li><li>40–55 s · 105 g</li><li>70–85 s · 165 g</li><li>100–115 s · 225 g</li></ul>
+    <p>Let the coffee drain until 165 s.</p>
+  </GameModal>
+</GameShell>
 <script>import "../game/brewing";</script>
-<style is:global>*{box-sizing:border-box} [x-cloak]{display:none!important}body{margin:0;background:#f5efe6;color:#343f35;font:16px system-ui,sans-serif}main{max-width:480px;margin:auto;padding: max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}h1{font-family:Georgia,serif;margin:8px 0}header small{font-size:1rem}input,select{min-height:48px;margin-inline:0}.station{max-width:48vh;margin-inline:auto}header p{margin:6px 0}@media(max-height:680px){.station{max-width:30vh}section.station{margin-block:8px}h1{margin:0}}.station{position:relative;background:#e7dccb;border-radius:24px;overflow:hidden}.station img,.station canvas{width:100%;display:block}.stream{position:absolute;left:50%;top:10%;height:21%;width:4px;background:#8ab8bb;border-radius:4px}section{margin:16px 0}label{display:block;margin:8px 0}output{float:right}input,select,progress{width:100%;accent-color:#687d60}button,select{font:inherit;padding:12px;border-radius:12px;border:1px solid #687d60}button{width:100%;background:#343f35;color:white;min-height:48px}button:disabled{opacity:.5}.pour{touch-action:none;-webkit-user-select:none;user-select:none}.metrics{display:flex;justify-content:space-between}.metrics strong{display:block;font-size:28px}</style></body></html>
+</body>
+</html>
