@@ -1,3 +1,14 @@
+import { migrate } from "./migration";
+import {
+  transact,
+  starter,
+  transactionId,
+  movement,
+  type Economy,
+  type Action,
+} from "./economy";
+import { resume } from "./active";
+import { orderFor, evaluate } from "./customer";
 import { deliver, emptyShop, readShop, type Shop } from "./customer";
 import { emptyJournal, readJournal, record, type Entry } from "./journal";
 // Keep the original database key so existing players retain their gold.
@@ -38,57 +49,121 @@ export function applyChange(
   const { id, at, score, water } = change;
   return { ...record(gold, journal, { id, at, score, water }), shop: next };
 }
+export type Save = Progress & { economy: Economy };
+export type Command = Entry | "reset" | "visit" | Action;
+export function update(data: Save, change?: Command): Save {
+  const { journal, shop, gold, economy: e } = data;
+  if (!change) return data;
+  if (change === "reset") {
+    const epoch = Math.max(Date.now(), journal.epoch + 1);
+    return {
+      gold: 0,
+      best: false,
+      shop: emptyShop(),
+      journal: emptyJournal(epoch),
+      economy: starter(epoch),
+    };
+  }
+  if (change !== "visit" && "kind" in change) {
+    if (
+      change.kind === "accept" &&
+      shop.recent.some((r) => r.visit === change.visit)
+    )
+      throw Error("Already served");
+    return {
+      ...data,
+      ...transact(e, gold, shop.served, shop.encounters, journal.epoch, change),
+    };
+  }
+  if (change === "visit" && e.active) throw Error("Order in progress");
+  if (change !== "visit" && change.delivery) {
+    if (shop.recent.some((r) => r.visit === change.delivery?.visit))
+      return data;
+    if (change.attempt || e.active) {
+      const a = e.active;
+      if (!a?.cup || a.id !== change.id || a.attempt !== change.attempt)
+        throw Error("Wrong attempt");
+      const brew = resume(a);
+      const result = evaluate(orderFor(a.visit, journal.epoch), {
+        ...a.recipe,
+        water: brew.water,
+        score: brew.score(),
+      });
+      if (
+        !brew.finished ||
+        brew.score() !== change.score ||
+        brew.water !== change.water ||
+        result.satisfaction !== change.delivery.satisfaction
+      )
+        throw Error("Invalid service");
+    }
+  }
+  const next = applyChange(gold, journal, shop, change);
+  if (change === "visit" || next.journal === journal)
+    return { ...next, economy: e };
+  const economy = movement(
+    { ...e, active: change.delivery ? null : e.active },
+    {
+      kind: "income",
+      id: transactionId(journal.epoch, e),
+      bean: change.delivery ? (e.active?.bean ?? null) : null,
+      grams: 0,
+      gold: next.gold - gold,
+    },
+  );
+  return { ...next, economy };
+}
 // Read and apply each reward in one transaction, including across tabs.
-export async function progress(change?: Entry | "reset" | "visit") {
+export async function progress(change?: Command) {
   const db = await open();
   try {
-    return await new Promise<Progress>((resolve, reject) => {
-      const tx = db.transaction("save", change ? "readwrite" : "readonly");
+    return await new Promise<Save>((resolve, reject) => {
+      const tx = db.transaction("save", "readwrite");
       const store = tx.objectStore("save");
-      const goldRequest = store.get("gold");
-      const shop = store.get("customers");
-      const history = store.get("journal");
-      let result: Progress;
-      history.onsuccess = () => {
-        const gold = validGold(goldRequest.result);
+      const gold = store.get("gold"),
+        history = store.get("journal"),
+        guests = store.get("customers"),
+        ledger = store.get("economy");
+      let result: Save;
+      ledger.onsuccess = () => {
         try {
-          if (change === "reset")
-            result = {
-              gold: 0,
-              journal: emptyJournal(Date.now()),
-              shop: emptyShop(),
+          const journal =
+            change === "reset"
+              ? emptyJournal(
+                  Number.isSafeInteger(history.result?.epoch)
+                    ? history.result.epoch
+                    : 0,
+                )
+              : readJournal(history.result);
+          const shop =
+            change === "reset" ? emptyShop() : readShop(guests.result);
+          const economy = migrate(
+            change === "reset" ? undefined : ledger.result,
+            journal.epoch,
+            shop.encounters,
+          );
+          result = update(
+            {
+              gold: validGold(gold.result),
+              journal,
+              shop,
+              economy,
               best: false,
-            };
-          else {
-            result = applyChange(
-              gold,
-              readJournal(history.result),
-              readShop(shop.result),
-              change,
-            );
-          }
-          if (change === "visit") store.put(result.shop, "customers");
-          else if (change) {
-            store.put(result.shop, "customers");
+            },
+            change,
+          );
+          if (result.economy !== economy || ledger.result === undefined)
+            store.put(result.economy, "economy");
+          if (change === "reset" || result.gold !== validGold(gold.result))
             store.put(result.gold, "gold");
-            store.put(result.journal, "journal");
+          if (result.shop !== shop) store.put(result.shop, "customers");
+          if (result.journal !== journal) store.put(result.journal, "journal");
+        } catch (error) {
+          try {
+            tx.abort();
+          } catch {
+            reject(error);
           }
-        } catch {
-          if (change) {
-            // The browser may already have aborted a failed request.
-            try {
-              tx.abort();
-            } catch (error) {
-              reject(error);
-            }
-          } else
-            result = {
-              gold,
-              journal: emptyJournal(),
-              shop: emptyShop(),
-              best: false,
-              invalid: true,
-            };
         }
       };
       tx.oncomplete = () => resolve(result);

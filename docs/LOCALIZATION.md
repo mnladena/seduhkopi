@@ -13,3 +13,7 @@ Verify by switching languages twice, reloading offline and checking the document
 ## Customers
 
 [Dialogue](../src/game/dialogue.ts) requires both locales and all six stable IDs. Each tuple contains introduction, request, positive, neutral and negative lines. Keep proper names unchanged. Use the existing typed messages for actions, difficulty, feedback, missing checks, empty history and abandonment. Reuse localized recipe units, decimal formatting and storage errors. The portrait's accessible label is the customer's name. Dialogue is text outside the canvas.
+
+## Market and recovery
+
+Both locale dictionaries cover product descriptions, locks, dose warnings, purchase confirmations, history, errors and recovery. Product IDs double as typed description keys. Proper names retain their spelling. Amounts use the selected locale. Images repeat adjacent text and have empty alt attributes. Purchase button labels include the product and price.

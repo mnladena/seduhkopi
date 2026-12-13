@@ -1,0 +1,15 @@
+---
+import GameButton from './GameButton.astro'
+---
+<div class="picker">
+  <label for="bean"><img src="/assets/beans/selected.svg" width="22" alt=""/><span x-text="t.bean"></span></label>
+  <select id="bean" x-model="choice" @change="$nextTick(()=>saveDraft())" :disabled="!ready">
+    <template x-for="b in beans.filter(b=>unlocked(b.id,shop.served))" :key="b.id">
+      <option :value="b.id" :selected="choice===b.id" x-text="b.name+' · '+amount(economy.stock[b.id])+' g'"></option>
+    </template>
+  </select>
+  <small x-text="t.useDose+' '+dose+' g'"></small>
+  <p role="status" class="warning" x-text="!canBrew?t.shortStock:economy.stock[choice]<=rules.low?t.lowStock:''"></p>
+  <template x-if="eligible"><div><small x-text="t.aidText"></small><GameButton class="light" @click="restock()" x-text="t.relief"/></div></template>
+  <GameButton class="light" x-show="!canBrew" @click="park()" x-text="t.park"/>
+</div>

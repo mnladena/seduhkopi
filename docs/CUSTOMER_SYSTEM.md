@@ -13,3 +13,7 @@ Open Coffee Shop to meet the next guest. Read their request, accept or skip, the
 One served customer represents one completed order. The journal reports both labels from the same counter. Satisfaction of at least 80 counts as satisfied. Average is lifetime sum divided by completed orders, shown to one decimal place. The journal retains the latest 20 customer receipts independently of the latest 20 brews. Skipping or abandoning increments only visits.
 
 [Character design](CUSTOMER_DESIGN.md) · [Tickets](ORDER_SYSTEM.md) · [Evaluation](CUSTOMER_SATISFACTION.md)
+
+## Stock and tickets
+
+Only serving advances the collection. Tickets never require specific beans. An accepted ticket blocks another visit until service or confirmed abandonment. A parked ticket permits Practice. See [stock rules](INVENTORY_SYSTEM.md).

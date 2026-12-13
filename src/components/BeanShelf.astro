@@ -1,0 +1,63 @@
+---
+import GamePanel from './GamePanel.astro'
+import GameButton from './GameButton.astro'
+---
+<section class="shelf">
+  <GamePanel>
+    <h2 tabindex="-1" :id="screen+'-title'" x-text="t[screen]"></h2>
+    <div class="shelf-line">
+      <span x-text="t.collection+' · '+beans.filter(b=>unlocked(b.id,shop.served)).length+'/'+beans.length"></span>
+      <span x-text="t.totalStock+' '+amount(Object.values(economy.stock).reduce((a,b)=>a+b,0))+' g'"></span>
+    </div>
+    <template x-if="nextBean">
+      <p class="next-bean" x-text="nextBean.name+' · '+t.served+' '+shop.served+'/'+nextBean.unlock"></p>
+    </template>
+    <small x-text="screen==='market'?t.illustration:t.practiceFree"></small>
+    <template x-if="eligible">
+      <div class="ticket"><span x-text="t.aidText"></span>
+      <GameButton class="light" id="aid" :disabled="!ready" @click="restock()" x-text="t.relief"/></div>
+    </template>
+    <div class="feedback" role="status" x-show="message">
+      <img x-show="message==='bought'||message==='relief'" src="/assets/beans/confirm.svg" width="24" alt=""/>
+      <span x-text="message?t[message]:''"></span>
+    </div>
+  </GamePanel>
+  <template x-for="b in beans" :key="b.id">
+    <article class="pack panel" :class="{sealed:!unlocked(b.id,shop.served)}">
+      <img class="bag" :src="'/assets/beans/'+b.id+'.svg'" alt="" width="88" height="116"/>
+      <div>
+        <h3 x-text="b.name"></h3>
+        <p x-show="screen==='market'" x-text="t[b.id]"></p>
+        <strong x-text="t.stock+' '+amount(economy.stock[b.id])+' g'"></strong>
+        <small x-show="screen==='inventory'" x-text="remaining(economy.stock[b.id],15)+' '+t.remaining"></small>
+        <small x-show="screen==='market'" x-text="rules.pack+' g · '+b.price+' '+t.gold"></small>
+      </div>
+      <template x-if="!unlocked(b.id,shop.served)">
+        <div class="shelf-line full"><img src="/assets/beans/lock.svg" alt="" width="22"/><span x-text="t.locked+' '+b.unlock+' '+t.people"></span></div>
+      </template>
+      <template x-if="unlocked(b.id,shop.served)&&(screen==='market'||economy.stock[b.id]<=rules.low)">
+        <div class="full">
+          <small class="warning" x-show="economy.stock[b.id]<=rules.low">
+            <img src="/assets/beans/low.svg" width="20" alt=""/>
+            <span x-text="economy.stock[b.id]?t.lowStock:t.soldOut"></span>
+          </small>
+          <button class="action" x-show="screen==='market'" :id="'buy-'+b.id" :disabled="!storageOK||!ready||gold<b.price"
+            :aria-label="t.buy+' '+b.name+' · '+b.price+' '+t.gold" @click="buy(b.id)"
+            x-text="gold<b.price?t.shortGold:t.buy+' · '+b.price+' '+t.gold"></button>
+        </div>
+      </template>
+    </article>
+  </template>
+  <GamePanel>
+    <details class="ledger">
+      <summary x-text="t.ledger"></summary>
+      <small x-text="t.spending+' '+amount(-economy.events.filter(e=>e.kind==='bought').reduce((n,e)=>n+e.gold,0))+' · '+t.revenue+' '+amount(economy.events.reduce((n,e)=>n+Math.max(0,e.gold),0))+' '+t.gold"></small>
+      <ol>
+        <template x-for="event in economy.events" :key="event.id">
+          <li x-text="t[event.kind]+(event.bean?' · '+product(event.bean).name:'')+(event.grams?' · '+amount(event.grams)+' g':'')+(event.gold||!event.grams?' · '+amount(event.gold)+' '+t.gold:'')"></li>
+        </template>
+      </ol>
+    </details>
+    <GameButton class="light" @click="back()" x-text="t.home"/>
+  </GamePanel>
+</section>

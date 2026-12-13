@@ -1,0 +1,20 @@
+---
+import GamePanel from './GamePanel.astro'
+import GameButton from './GameButton.astro'
+
+---
+<GamePanel>
+  <h2 tabindex="-1" id="recovery-title" x-text="t.seeOrder"></h2>
+  <div class="recovery">
+    <img :src="'/assets/beans/'+current.bean+'.svg'" width="86" alt=""/>
+    <div>
+      <b x-text="savedName+' · V60'"></b>
+      <p x-text="product(current.bean).name"></p>
+      <p x-text="current.recipe.dose+' g · '+current.recipe.temperature+' °C · '+t[current.recipe.grind]"></p>
+      <p x-show="current.cup" x-text="current.cup?clock(current.cup.seconds)+' · '+number(current.cup.water)+' g':''"></p>
+    </div>
+  </div>
+  <p x-text="current.cup?(current.cup.seconds===duration?t.unserved:t.paid):t.reserved"></p>
+  <GameButton id="recover" @click="recoverOrder()" :disabled="!ready||unsaved" x-text="t.recoverOrder"/>
+  <GameButton class="light" @click="back()" x-text="t.home"/>
+</GamePanel>

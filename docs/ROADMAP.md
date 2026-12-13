@@ -32,7 +32,13 @@ Review the [source kit](../assets-source/rive/brewing/README.md), registered pos
 
 Six original guests, deterministic V60 orders, serving, reactions and bounded progression. See [customer system](CUSTOMER_SYSTEM.md). Practice remains available separately.
 
-## Phase 6 proposal — Playtesting and device validation
+## Phase 6 — Economy and inventory
+
+Six products, stock, atomic purchases and brewing receipts, offline ticket recovery and [economy simulations](ECONOMY_BALANCING.md). Awaiting review.
+
+## Phase 7 proposal — Playtesting and device validation
+
+Observe low-stock recovery, Practice income and the appeal of more expensive beans before adjusting any rules.
 
 Playtest order clarity, review reaction thresholds against real play data and check the plan splash across renderer switches.
 

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="158" viewBox="0 0 120 158">
+<g stroke="#49352c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<g id="pouch">
+<path fill="#597788" d="M18 7H102L100 33L111 140Q111 151 101 151H19Q9 151 9 140L20 33Z"/>
+<path d="M20 33H100M19 15H101M12 140L23 130H98L109 140" fill="none"/>
+<path d="M22 43H98L101 119H19Z" fill="#fff0cf"/>
+</g>
+<g id="illustration">
+<path d="M60 101Q25 98 33 73Q53 73 60 101Q90 102 91 71Q68 75 60 101" fill="#789578"/>
+<ellipse cx="60" cy="60" rx="8" ry="14" transform="rotate(0 60 73)" fill="#fffaf1"/>
+<ellipse cx="60" cy="60" rx="8" ry="14" transform="rotate(72 60 73)" fill="#fffaf1"/>
+<ellipse cx="60" cy="60" rx="8" ry="14" transform="rotate(144 60 73)" fill="#fffaf1"/>
+<ellipse cx="60" cy="60" rx="8" ry="14" transform="rotate(216 60 73)" fill="#fffaf1"/>
+<ellipse cx="60" cy="60" rx="8" ry="14" transform="rotate(288 60 73)" fill="#fffaf1"/>
+<circle cx="60" cy="73" r="7" fill="#edb859"/>
+</g>
+<g id="seal">
+<ellipse cx="60" cy="24" rx="8" ry="5" fill="#fff0cf"/>
+<path d="M54 26Q59 28 65 21" fill="none"/>
+<path d="M35 109H85M46 113H74" stroke="#597788"/>
+<path d="M33 141H86" stroke="#e5ac52"/>
+</g>
+</g>
+</svg>

@@ -7,7 +7,10 @@ export type Screen =
   | "settings"
   | "book"
   | "counter"
-  | "journal";
+  | "journal"
+  | "inventory"
+  | "market"
+  | "recovery";
 export type Settings = {
   locale: Locale;
   reduced: boolean;
