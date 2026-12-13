@@ -4,7 +4,7 @@ import RecipeBook from './RecipeBook.astro';
 ---
 <dialog x-ref="dialog" :aria-label="modal==='guide'?t.book:modal==='reset'?t.reset:t.abandon" :aria-describedby="modal==='guide'?null:'question'" @cancel.prevent="dismiss()">
   <template x-if="modal==='guide'"><RecipeBook/></template>
-  <p id="question" x-show="modal!=='guide'" x-text="modal==='reset'?t.erase:t.leave"></p>
+  <p id="question" x-show="modal!=='guide'" x-text="modal==='reset'?t.erase:order?t.leaveOrder:t.leave"></p>
   <GameButton autofocus @click="dismiss()" x-text="modal==='guide'?t.close:t.cancel"/>
   <GameButton class="danger" x-show="modal!=='guide'" @click="confirm()" x-text="modal==='reset'?t.reset:t.abandon"/>
 </dialog>

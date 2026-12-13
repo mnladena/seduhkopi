@@ -3,7 +3,7 @@
 **seduh kopi.**
 Every brew tells a story.
 
-A cozy V60 simulator for web and PWA, with Capacitor configured for Android. New players start in Indonesian. Choose English on Home or in Settings.
+A cozy coffee shop and V60 simulator for web and PWA, with Capacitor configured for Android. New players start in Indonesian. Choose English on Home or in Settings.
 
 Use Node 22 and npm from the repository root.
 
@@ -17,7 +17,7 @@ npm run preview
 
 Use `npm run dev` for development. Serve the production build at the origin root over localhost or HTTPS. Wait for service worker control, disconnect and reload. Development does not install the worker.
 
-Choose Start brewing to set up the V60. Start with 15 g, 93 °C and medium grind. Hold the pour button or focus it and hold Space. Release at 45, 105, 165 and 225 g during the indicated windows. Time runs at 3×. At 165 simulated seconds, check quality and gold, then brew again. Retry uses the current recipe. Edit recipe returns to setup. IndexedDB stores gold and localStorage stores preferences. Reset progress asks before clearing gold and journal records.
+Choose Practice brewing to set up the V60. Start with 15 g, 93 °C and medium grind. Hold the pour button or focus it and hold Space. Release at 45, 105, 165 and 225 g during the indicated windows. Time runs at 3×. At 165 simulated seconds, check quality and gold, then brew again. Retry uses the current recipe. Edit recipe returns to setup. IndexedDB stores gold and localStorage stores preferences. Reset progress asks before clearing gold, journal and customer records.
 
 Choose Guided brew during first setup or replay it from Recipe book. Hold to pour and release at the displayed weight. Pause freezes the clock. Open Point deductions after a brew to see how the score was calculated. Recipe book also contains your Brew journal, with lifetime statistics and the last 20 completed sessions.
 
@@ -34,3 +34,9 @@ See [brand](docs/BRAND_GUIDELINES.md), [design](docs/GDD.md), [architecture](doc
 Auto loads local Rive assets on the first online brew. Brew once under the active service worker to warm animation playback for offline use. The SVG station also works offline after the core installation. Low graphics and reduced motion use SVG. No CLI or authentication is required to build the committed game.
 
 See [runtime behavior](docs/RIVE_RUNTIME_INTEGRATION.md), [CLI authoring](docs/RIVE_CLI_WORKFLOW.md), [local export](docs/RIVE_BUILD_GUIDE.md), [performance](docs/PERFORMANCE_BASELINE.md) and [recorded gameplay](docs/screenshots/phase4c-pour.webm).
+
+## Coffee Shop Mode
+
+Choose Open coffee shop to meet Ardi, Nisa, Pak Budi, Maya, Raka and Dimas. Accept or skip each V60 order. After brewing, choose Serve coffee to record the cup or Brew again to remake it. Quality determines gold. Satisfaction combines quality and order accuracy. Check Brew journal for visits and recent orders. Practice brewing keeps the original solo loop.
+
+[Shop guide](docs/CUSTOMER_SYSTEM.md) · [Characters](docs/CUSTOMER_DESIGN.md) · [Rive contract](docs/CUSTOMER_RIVE_SPEC.md) · [Animation preview](docs/screenshots/phase5-cast.webm)

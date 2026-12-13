@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="216" viewBox="0 0 240 216">
+<g id="dimas">
+<g id="Back">
+</g>
+<g id="Body">
+<path d="M34 210Q35 169 86 155L99 140H140L154 155Q198 163 206 210Z" fill="#42645d" stroke="#392e29" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M97 130V153Q121 174 143 153V130Z" fill="#e2a472" stroke="#392e29" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="Head">
+<ellipse cx="66" cy="102" rx="12" ry="15" fill="#e2a472" stroke="#392e29" stroke-width="3"/>
+<ellipse cx="174" cy="102" rx="12" ry="15" fill="#e2a472" stroke="#392e29" stroke-width="3"/>
+<path d="M65 86Q62 33 120 31Q178 33 175 86L173 111Q169 148 120 150Q71 148 67 111Z" fill="#e2a472" stroke="#392e29" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="85" cy="114" rx="9" ry="4" fill="#d17b5e" stroke="#392e29" stroke-width="0"/>
+<ellipse cx="155" cy="114" rx="9" ry="4" fill="#d17b5e" stroke="#392e29" stroke-width="0"/>
+<path d="M120 102L117 110L121 111" fill="none" stroke="#392e29" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="Hair">
+<path d="M67 102Q49 88 60 65Q53 51 72 45Q99 18 157 43Q194 51 174 99L158 64Q144 83 127 65Q105 87 95 66Q81 82 73 79Z" fill="#41302b" stroke="#392e29" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M58 62Q61 15 116 15Q173 11 182 58Q119 40 58 62Z" fill="#bd6247" stroke="#392e29" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M56 50Q113 30 183 48L184 65Q122 49 55 66Z" fill="#d6805e" stroke="#392e29" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M89 43L89 58M102 41L102 56M115 40L115 55M128 40L128 55M141 41L141 56" fill="none" stroke="#392e29" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="Brows">
+<path d="M86 84Q94 80 101 85M138 85Q145 81 154 84" fill="none" stroke="#392e29" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="Clothing">
+<path d="M78 157L93 148L120 176L147 148L163 159L139 190L120 176L101 190Z" fill="#8ba59e" stroke="#392e29" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M120 176V211" fill="none" stroke="#392e29" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="128" cy="191" rx="2" ry="2" fill="#fff1d5" stroke="#392e29" stroke-width="0"/>
+<ellipse cx="128" cy="201" rx="2" ry="2" fill="#fff1d5" stroke="#392e29" stroke-width="0"/>
+<ellipse cx="162" cy="189" rx="8" ry="9" fill="#edb757" stroke="#392e29" stroke-width="2"/>
+<path d="M160 195Q157 190 166 183" fill="none" stroke="#392e29" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="Accessories">
+<ellipse cx="94" cy="99" rx="18" ry="17" fill="none" stroke="#392e29" stroke-width="2.6"/>
+<ellipse cx="146" cy="99" rx="18" ry="17" fill="none" stroke="#392e29" stroke-width="2.6"/>
+<path d="M112 98Q120 94 128 98M76 96L67 92M164 96L173 92" fill="none" stroke="#392e29" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<g id="Eyes">
+<ellipse cx="94" cy="99" rx="4.5" ry="6" fill="#392e29" stroke="#392e29" stroke-width="0"/>
+<ellipse cx="95" cy="97" rx="1.5" ry="1.7" fill="#fff1d5" stroke="#392e29" stroke-width="0"/>
+<ellipse cx="146" cy="99" rx="4.5" ry="6" fill="#392e29" stroke="#392e29" stroke-width="0"/>
+<ellipse cx="147" cy="97" rx="1.5" ry="1.7" fill="#fff1d5" stroke="#392e29" stroke-width="0"/>
+</g>
+<g id="Mouth">
+<path d="M111 121Q120 130 129 121" fill="none" stroke="#392e29" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

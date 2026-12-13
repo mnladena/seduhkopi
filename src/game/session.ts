@@ -1,6 +1,13 @@
 import type { Locale } from "./locale";
 export type Screen =
-  "home" | "setup" | "brewing" | "result" | "settings" | "book";
+  | "home"
+  | "setup"
+  | "brewing"
+  | "result"
+  | "settings"
+  | "book"
+  | "counter"
+  | "journal";
 export type Settings = {
   locale: Locale;
   reduced: boolean;

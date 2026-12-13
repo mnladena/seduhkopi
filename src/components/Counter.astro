@@ -1,0 +1,52 @@
+---
+import GameButton from './GameButton.astro';
+import GamePanel from './GamePanel.astro';
+import {existsSync} from 'node:fs';
+const hasGuest=existsSync('public/rive/customer.riv');
+---
+<section class="counter">
+  <div class="window">
+    <img x-show="!portraitReady" :src="'/assets/customers/'+order.customer.id+'.svg'" :alt="order.customer.name" width="240" height="216"/>
+    <canvas x-show="portraitReady" x-init="showGuest($el)" data-rive={hasGuest?'yes':'no'} :aria-label="order.customer.name" width="240" height="216"></canvas>
+  </div>
+  <GamePanel>
+    <h2 id="guest-title" tabindex="-1"><span x-text="order.customer.name"></span><small x-text="t[order.customer.difficulty]"></small></h2>
+    <div aria-live="polite" class="speech">
+      <p x-show="phase==='ordering'||phase==='arriving'" x-text="speech[0]"></p>
+      <p x-text="phase==='reaction' ? speech[evaluation.satisfaction>=80?2:evaluation.satisfaction>=60?3:4] : phase==='leaving'?t.farewell:phase==='serving'?t.cupReady:phase==='saving'?t.loading:speech[1]"></p>
+    </div>
+    <template x-if="phase==='arriving'||phase==='ordering'">
+      <div>
+        <div class="ticket">
+          <b x-text="order.method+' · '+t.quality+' ≥ '+order.minimum"></b>
+          <span x-text="t.dose+' '+order.dose+' g'+margin(order.tolerance.dose)+' · '+t[order.grind]"></span>
+          <span x-text="t.water+' '+order.water+' g'+margin(order.tolerance.water)+' · '+order.temperature+' °C'+margin(order.tolerance.temperature)"></span>
+          <span x-text="t.ratio+' 1:'+order.ratio+margin(order.tolerance.ratio)"></span>
+        </div>
+        <div class="pair">
+          <GameButton id="accept" :disabled="phase!=='ordering'" @click="prepare()" x-text="t.accept"/>
+          <GameButton class="light" id="pass" :disabled="phase!=='ordering'" @click="nextGuest()" x-text="t.pass"/>
+        </div>
+      </div>
+    </template>
+    <template x-if="phase==='serving'||phase==='saving'">
+      <div>
+        <b x-text="t.quality+' '+score+'/100'"></b>
+        <p x-text="summary(water)"></p>
+        <p x-text="t[adviceKey]"></p>
+        <GameButton id="serve" @click="serve()" :disabled="phase!=='serving'" x-text="t.serve"/>
+        <GameButton class="light" id="remake" @click="prepare()" :disabled="phase!=='serving'" x-text="t.remake"/>
+      </div>
+    </template>
+    <template x-if="phase==='reaction'">
+      <div>
+        <h3 class="verdict" role="status" x-text="t[evaluation.reaction]+' · '+evaluation.satisfaction+'/100'"></h3>
+        <p x-text="t.quality+' '+score+' · '+t.match+' '+evaluation.accuracy+'% · +'+reward+' '+t.gold"></p>
+        <p x-show="evaluation.accuracy<100" x-text="t.review+' '+Object.keys(evaluation.checks).filter(k=>!evaluation.checks[k]).map(k=>t[k]).join(', ')"></p>
+        <small x-text="t.served+' '+shop.served+' · '+t.average+' '+number(shop.sum/shop.served)"></small>
+        <GameButton id="next-guest" @click="nextGuest()" x-text="t.another"/>
+        <GameButton class="light" @click="back()" x-text="t.home"/>
+      </div>
+    </template>
+  </GamePanel>
+</section>

@@ -13,6 +13,7 @@ import {readFileSync} from 'node:fs';
 import StageIndicator from '../components/StageIndicator.astro';
 import GameToast from '../components/GameToast.astro';
 import RecipeCard from '../components/RecipeCard.astro';
+import Counter from '../components/Counter.astro';
 import Home from '../components/Home.astro';
 import Settings from '../components/Settings.astro';
 import RecipeBook from '../components/RecipeBook.astro';
@@ -33,6 +34,8 @@ const hasRive = existsSync('public/rive/brewing.riv');
 <GameShell>
   <GameHeader/>
   <template x-if="screen==='home'"><Home/></template>
+  <template x-if="screen==='counter' && order"><Counter/></template>
+  <template x-if="screen==='journal'"><GamePanel><Journal/></GamePanel></template>
   <template x-if="screen==='settings'"><Settings/></template>
   <template x-if="screen==='book'"><GamePanel>
     <RecipeBook/>

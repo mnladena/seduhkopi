@@ -71,3 +71,13 @@
 - [x] Check offline Chrome gameplay in Indonesian with Rive (225.3 g, 98 points, 37 to 57 gold) and English with Low SVG (42.1 g, 8 points, 37 to 39 gold). Each isolated profile retained one journal record.
 - [x] Verify keyboard, emulated touch cancel, Back, Retry, hidden tab, OS and saved motion settings, six viewport sizes and twelve entry/exit cycles. See [measurements](PERFORMANCE_BASELINE.md).
 - [ ] Review plan splash screen and run physical low-end Android, TalkBack, battery and longer memory tests before release.
+
+## Phase 5 customer system
+
+- [x] Add six bilingual guests, deterministic V60 tickets, accept, skip, remake, serve, reactions and the Home journal. Keep the Practice scoring and payment rules.
+- [x] Export the shared 39,075-byte customer animation with official CLI 1.14.1. Both projects passed verification, inspection and preview. The Phase 4 brewing export is unchanged.
+- [x] Astro check passed on 42 files without diagnostics. Vitest passed all 59 tests, including the original 42. Production build created one static page.
+- [x] Headless Chrome on Windows rendered all six guests. Tested 320, 360, 390, 412, 768 and 1440 px widths, skip, accept, Back, confirmed abandonment, pause, hidden tabs, keyboard input and emulated touch cancellation. Low and reduced motion selected SVG. HTTP 404 and corrupt customer assets fell back. A worker replacement retained encounters.
+- [x] Offline guided Indonesian service gave Nisa 98 satisfaction at quality 97. Two clicks saved one receipt, one journal record and 19 gold. Subsequent offline Practice added only a journal record for a zero-score brew.
+- [x] Repeated English animated service gave 63 and 15 satisfaction, two records and one shared runtime/WASM download. Offline Low service at 20 g and 82 °C produced 5 satisfaction. An injected transaction abort rolled back. Reload recovered it once. Another reload did not duplicate it. Confirmed reset cleared progress.
+- [ ] Physical Android, TalkBack and sustained device performance remain unverified. Review the plan splash and playtest the six margins before expanding gameplay.

@@ -28,3 +28,20 @@ The initial page fetched 42,938 compressed body bytes before worker installation
 The runtime preserved the Phase 4A composition and Phase 4B spout alignment. Real canvas samples showed idle, tilt and return, stream growth, flow and stop, wet bed, bubbles, drops, steam and the final glint. Samples at x=243 and y=210, 220, 230 showed empty, bottom-only and full liquid for 0, 125 and 250 g. The completion screenshot shows the near-target fill.
 
 Injected HTTP 404, corrupt export bytes and partial WASM fell back to SVG. A browser test substituted an incompatible view model at the runtime getter boundary. It did not alter the binary. After a simulated worker version change, the replacement cache activated, the previous cache disappeared and the existing 37 gold remained. Physical Android, thermal, battery and TalkBack tests remain open.
+
+## Phase 5 customer build
+
+Node gzip measurements of production output in bytes.
+
+| Resource | Phase 4C | Phase 5 |
+| --- | ---: | ---: |
+| Entry JavaScript gzip | 31,090 | 33,921 |
+| CSS gzip | 2,864 | 3,152 |
+| HTML gzip | 4,979 | 5,948 |
+| Customer dialogue gzip | 0 | 1,337 |
+| Customer Rive raw | 0 | 39,075 |
+| Customer Rive gzip | 0 | 11,357 |
+| Station Rive raw | 31,631 | 31,631 |
+| Full dist raw | 2,975,273 | 3,050,181 |
+
+Entry grew 2,831 compressed bytes. Six SVG fallbacks total 16,574 raw bytes. The offline core includes these portraits, window and dialogue, totaling 166,007 raw bytes across the entire core. Cold Auto counter playback requested the character file, the shared JS and URL chunks and one local WASM variant. No Rive files were requested on Home or in Low mode. The customer export is under 150 KB. Browser checks cannot establish physical Android frame rate, thermal or battery behavior.

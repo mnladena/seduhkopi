@@ -7,9 +7,13 @@ import {version} from '../../package.json';
   <p lang="en" class="tag">Every brew tells a story.</p>
   <img class="shop" src="/assets/shop.svg" :alt="t.shop" width="480" height="320"/>
   <h2 x-text="gold ? t.again : t.welcome"></h2>
-  <GameButton id="setup" :disabled="!ready" @click="open('setup')" x-text="ready?t.setup:t.loading"/>
+  <GameButton id="counter" @click="visit()" :disabled="!ready||unsaved" x-text="ready?t.counter:t.loading"/>
+  <GameButton class="light" id="setup" :disabled="!ready" @click="open('setup')" x-text="t.practice"/>
   <div class="pair">
     <GameButton class="light" id="book" @click="open('book')" x-text="t.book"/>
+    <GameButton class="light" id="journal" @click="open('journal')" x-text="t.journal"/>
+  </div>
+  <div>
     <GameButton class="light" id="settings" @click="open('settings')" x-text="t.settings"/>
   </div>
   <footer><Language/><small>v{version}</small></footer>

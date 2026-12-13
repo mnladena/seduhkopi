@@ -9,3 +9,7 @@ Preferences use localStorage key seduh-kopi.settings.v1 with locale, reduced and
 Phase 3 adds translated prompts for setup, stage cues, pause, tutorial, penalties, records, reset and failed-save retry. Pure feedback functions return dictionary keys. Format weights, ratios and averages with one decimal in the selected locale. Format dates using the local calendar and keep the digital timer in minutes:seconds. See [tutorial preferences](TUTORIAL_SPEC.md).
 
 Verify by switching languages twice, reloading offline and checking the document language, decimal separator, stage prompts, coin label, confirmations and errors. Native browser prompts follow the host language.
+
+## Customers
+
+[Dialogue](../src/game/dialogue.ts) requires both locales and all six stable IDs. Each tuple contains introduction, request, positive, neutral and negative lines. Keep proper names unchanged. Use the existing typed messages for actions, difficulty, feedback, missing checks, empty history and abandonment. Reuse localized recipe units, decimal formatting and storage errors. The portrait's accessible label is the customer's name. Dialogue is text outside the canvas.
