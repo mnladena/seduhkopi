@@ -1,0 +1,23 @@
+---
+import GameButton from './GameButton.astro';
+---
+<div class="evaluation">
+  <h2 x-text="t.quality+' '+score+'/100'"></h2>
+  <p class="reward"><span x-show="best" x-text="t.record"></span> <span x-text="'+'+reward+' '+t.gold"></span></p>
+  <p x-text="summary(water)"></p>
+  <p x-text="t[adviceKey]"></p>
+  <details>
+    <summary x-text="t.deductions"></summary>
+    <p x-text="t.guideScore"></p>
+    <dl>
+      <template x-for="(points,key) in losses">
+        <div><dt x-text="t[key]"></dt><dd x-text="points>=0.05?'−'+number(points):number(0)"></dd></div>
+      </template>
+    </dl>
+  </details>
+  <GameButton id="again" :disabled="!ready||unsaved" @click="start()" x-text="t.retry"/>
+  <div class="pair">
+    <GameButton class="light" @click="open('setup')" x-text="t.change"/>
+    <GameButton class="light" @click="back()" x-text="t.home"/>
+  </div>
+</div>

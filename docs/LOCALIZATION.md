@@ -6,4 +6,6 @@ The Indonesian dictionary in src/game/locale.ts defines Key. English must satisf
 
 Preferences use localStorage key seduh-kopi.settings.v1 with locale, reduced and quality. Missing, malformed and unsupported fields fall back to id-ID, false and auto. Read errors leave the screen usable. A localized status reports failed writes. Progress reset preserves these preferences.
 
+Phase 3 adds translated prompts for setup, stage cues, pause, tutorial, penalties, records, reset and failed-save retry. Pure feedback functions return dictionary keys. Format weights, ratios and averages with one decimal in the selected locale. Format dates using the local calendar and keep the digital timer in minutes:seconds. See [tutorial preferences](TUTORIAL_SPEC.md).
+
 Verify by switching languages twice, reloading offline and checking the document language, decimal separator, stage prompts, coin label, confirmations and errors. Native browser prompts follow the host language.

@@ -41,3 +41,19 @@ Measured with the same Node gzipSync method on clean Phase 1 and Phase 2 builds.
 | Full dist raw | 2,904,977 | 2,921,729 |
 
 Entry JS grew 2,263 compressed bytes. The new shop SVG is 1,836 bytes gzipped. Optional Rive chunks are unchanged.
+
+## Phase 3 gameplay
+
+Session extends the same pure Brew domain used by tests. Input transitions and a 100 ms interval advance elapsed simulation time. No render loop controls gameplay. See [brewing rules](BREWING_SPEC.md) and [visual adapter](RIVE_SPEC.md). The journal uses the existing store and atomic reward writes. See [save schema](SAVE_SCHEMA.md) for same-tab retry and limits.
+
+Measured after production builds with Node gzipSync per file. The local Phase 2 baseline includes a small line-ending difference from the earlier table. The station is embedded for CSS access, which increases HTML size. No new runtime packages, service worker changes or binary assets.
+
+| Bytes | Phase 2 rebuilt | Phase 3 |
+| --- | ---: | ---: |
+| Entry JS | 74,838 | 83,262 |
+| Entry JS gzip | 27,353 | 30,403 |
+| CSS gzip | 2,206 | 2,835 |
+| HTML gzip | 2,229 | 4,928 |
+| Full dist raw | 2,921,777 | 2,940,934 |
+
+The compressed JS increase is 3,050 bytes. Optional Rive chunks remain unchanged.

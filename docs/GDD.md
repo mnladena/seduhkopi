@@ -3,4 +3,8 @@ Seduh Kopi is a cozy portrait coffee simulator. MVP: choose dose (10–25g), tem
 
 ## Phase 2 loop
 
-Home leads to setup, the V60 recipe book or settings. Setup and results also expose the same guide. Retry immediately starts a fresh timer with the selected recipe. Abandonment requires confirmation and pays nothing. The result screen shows the quality score, reward and updated balance. Reset clears the balance only after confirmation. No additional brewing method or currency is introduced.
+Home leads to setup, the V60 recipe book or settings. Setup and results also expose the same guide. Retry immediately starts a fresh timer with the selected recipe. Abandonment requires confirmation and pays nothing. The result screen shows the quality score, reward and updated balance. Reset requires confirmation. No additional brewing method or currency is introduced.
+
+## Phase 3 V60 polish
+
+Choose the optional [guide](TUTORIAL_SPEC.md), adjust the recipe, then follow cumulative targets and rest between pours. Pause and resume never award points. The [scoring model](SCORING_SPEC.md) retains its original penalties and gold calculation. The [journal](SAVE_SCHEMA.md) tracks completed sessions, best, average and perfect scores. Reset clears journal and gold together. There are no progression bonuses.
