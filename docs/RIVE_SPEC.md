@@ -1,4 +1,4 @@
-# Brewing station contract · Phase 4B
+# Brewing station contract · Phase 4C
 
 [Source assets](../assets-source/rive/brewing/README.md) · [Editor guide](RIVE_EDITOR_GUIDE.md) · [Animation keys](RIVE_ANIMATION_SPEC.md) · [Controller](RIVE_STATE_MACHINE.md)
 
@@ -12,7 +12,7 @@
 
 ## Binding contract
 
-[Session.visual](../src/game/play.ts) produces this snapshot. [updateStation](../src/game/rive.ts) looks up the exact property names using number or boolean according to the JavaScript value type and assigns their values. All eight are existing Phase 3 fields. Use one-way data flow from the game into the artboard. The view model must not feed gameplay, storage, ticks, scoring or rewards. No additional properties or legacy inputs are needed.
+[Session.visual](../src/game/play.ts) produces this snapshot. [bindStation](../src/game/rive.ts) looks up the exact property names using number or boolean according to the JavaScript value type and assigns their values. All eight are existing Phase 3 fields. Use one-way data flow from the game into the artboard. The view model must not feed gameplay, storage, ticks, scoring or rewards. No additional properties or legacy inputs are needed.
 
 | Property | Type | New Session | Range and interpretation |
 | --- | --- | --- | --- |
@@ -45,22 +45,9 @@ The source [boundaries](../src/game/brew.ts) are the flattened pour windows plus
 
 Do not multiply seconds again. The engine already runs at 3×. The [gameplay spec](BREWING_SPEC.md) permits off-window pouring. Use pouring for stream visibility, even on a rest.
 
-## Runtime audit
+## Runtime validation
 
-Reviewed the installed @rive-app/canvas 2.59.0 declarations, [web data binding](https://rive.app/docs/runtimes/web/data-binding) and [local WASM loading](https://rive.app/docs/runtimes/web/preloading-wasm). Phase 4B defers canvas sizing until reveal.
-
-| Area | Current behavior | Verification still needed with a real export |
-| --- | --- | --- |
-| Availability | [Astro](../src/pages/index.astro) checks file existence at build time. Missing file leaves inline SVG and skips the request. Adding a file enables the attempt on rebuild | Only put a verified export at the final path |
-| Lazy loading | Fetch first. Reject non-OK, HTML and fewer than 16 bytes. Dynamic imports load canvas and the local WASM URL. RuntimeLoader sets that URL and disables the secondary fallback URL | Test actual network trace, invalid data and CSP in the target WebView |
-| Initialization | Named artboard and machine, autoplay and autoBind enabled. [Rive auto-binding](https://rive.app/docs/runtimes/web/data-binding) uses the artboard default instance | A successful load does not validate VM name or fields. Null VM or missing fields are silently skipped. Confirm all eight types and values before trusting the canvas |
-| Synchronization | [Alpine](../src/game/brewing.ts) writes the latest snapshot after load, on ticks and on input or pause edges. No interpolation of game values | Verify late mount, rapid taps and property paths. Unknown or invalid VM data may leave a loaded canvas visually inert |
-| Sizing | Initial canvas attributes are 360 × 260. CSS reserves 8:5. Alpine resizes after reveal | Check rotation and DPR changes on device. No resize observer |
-| Cleanup | Load error cleans up and resolves null. Rejected mounts keep SVG. Stale sessions dispose late results. Pause stops playback. Low graphics and reduced motion bypass or dispose it | Test races, memory after retries and pause while loading. Fetch is not canceled when the session exits |
-| Completion | Last snapshot sent immediately before cleanup. Result screen uses SVG | Completion animation may never render. Do not delay rewards. A visible finale needs a separate lifecycle decision |
-| Offline | [Precache](../scripts/precache.mjs) omits Rive JS and WASM when no binary exists, and includes those assets with a real binary. Native builds package dist directly | Test actual .riv and WASM offline reload and native cold launch after export |
-
-No .riv or editor test is part of Phase 4A. No browser check with the SVG fallback establishes Rive compatibility.
+[Phase 4C runtime](RIVE_RUNTIME_INTEGRATION.md) enforces the contract before display, caches typed handles and writes changed fields only. Invalid contracts warn and select SVG. See [measured results](PERFORMANCE_BASELINE.md) and [build instructions](RIVE_BUILD_GUIDE.md).
 
 ## Phase 4B local export
 

@@ -45,7 +45,7 @@ Do not key the liquid on a timeline. Bind the separate FillWindow clip as descri
 | Steam | 5600 ms (336), loop | Wisps only. 0 ms Δ(0,0) alpha 1, 2800 ms Δ(0,−4) alpha 0.55, 5600 ms Δ(0,0) alpha 1. Smooth | Run during the active session. Freeze or suppress on pause. Hold neutral on finish |
 | Brew_Complete | 500 ms (30), one-shot | Glints only. Set their own group origin at (233.5,106). At 0 ms scale (1,1) alpha 0.65, 200 ms (1.025,1.025) 1, 500 ms (1,1) 0.65. Smooth | Trigger once on finished. No change to parent Steam, kettle or server. Reset on fresh session |
 
-The current host disposes of Rive in the completion tick. Preview Brew_Complete in the editor. A visible runtime finale would require a separately reviewed lifecycle change. The game must never await a clip.
+The host keeps the terminal snapshot visible for up to 650 ms. Rewards start saving before this transition. See [completion](RIVE_RUNTIME_INTEGRATION.md#completion).
 
 ## Review
 

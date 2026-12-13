@@ -3,6 +3,8 @@ Read all docs before changes. Keep Astro static, Alpine UI, pure TypeScript doma
 
 ## Seduh Kopi
 
-Read CLAUDE.md, CODEX_PROMPT.md, README.md and every file in docs/ before editing. Follow docs/BRAND_GUIDELINES.md. Work on feat/phase-0-foundation for Phase 0 only. Stop for explicit approval before Phase 1.
+Read CLAUDE.md, CODEX_PROMPT.md, README.md and every file in docs/ before editing. Follow docs/BRAND_GUIDELINES.md. Use the approved milestone branch and stop for review at its boundary.
 
 Keep the lockfile in sync. Verify the production build at the origin root with the network disabled after service worker activation. Distinguish emulated touch and browser lifecycle tests from physical Android results in docs/TASKS.md. Do not push to main, publish or deploy.
+
+Prefer the official Rive CLI and editable RML. Read docs/RIVE_CLI_WORKFLOW.md and docs/RIVE_BUILD_GUIDE.md. Keep verified exports in version control. Never require authentication in the normal app build. Validate the real browser renderer and the SVG fallback separately.

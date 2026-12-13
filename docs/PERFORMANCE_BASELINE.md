@@ -1,0 +1,30 @@
+# Phase 4C browser baseline
+
+Windows, local static Astro build, Node 22.13.0, @rive-app/canvas 2.59.0, headless Chrome with an isolated profile. HTTP server on loopback with gzip and Cache-Control no-store. Byte counts exclude HTTP headers, transport overhead and disk metadata. The worker maintains its own Cache Storage. No external Rive requests were needed.
+
+| Resource | Raw bytes | Gzip bytes |
+| --- | ---: | ---: |
+| Entry JS | 84,985 | 31,090 |
+| CSS | 9,261 | 2,864 |
+| HTML | 16,471 | 4,979 |
+| Lazy Rive JS | 401,097 | 101,645 |
+| WASM URL module | 59 | 79 |
+| Local WASM | 2,409,682 | 1,014,917 |
+| brewing.riv | 31,631 | 11,335 |
+
+The initial page fetched 42,938 compressed body bytes before worker installation. The total first visit reached 92,172 bytes including the worker and its install requests. The test server forced a second fetch of some shared resources. Zero Rive bytes on Home, Low or OS reduced motion. The first animated brew added 1,127,976 compressed bytes. Cache Storage response bodies totaled 130,520 bytes for 20 core entries and 2,972,989 bytes for 24 warmed entries. Static dist totaled 2,975,273 bytes versus 2,972,701 in Phase 4B.
+
+## Timing and resource use
+
+- One cold run took 491.6 ms from Start to the first animation frame with a visible canvas. This includes network, imports and initialization. It does not measure time to the end of a splash.
+- Chrome requestAnimationFrame intervals during active brewing over 120 samples measured 16.7 ms median, 17.0 ms p95 and 17.3 ms maximum. No interval exceeded 33.34 ms. The frame budgets are 16.67 ms for 60 FPS and 33.33 ms for 30 FPS. Browser callback cadence cannot establish rendered device FPS.
+- Twelve enter/abandon cycles showed one canvas during brewing and none at Home. Chrome DevTools Runtime.getHeapUsage after requested GC measured 3,559,936, 3,763,044 and 3,948,840 bytes of used JS heap after cycles 2, 6 and 12. DOM counters showed 19 listeners at all three points and 1,061 nodes at the last two. Heap rose 388,904 bytes. This short sample cannot rule out leaks or quantify native GPU memory.
+- Mobile widths 320, 360, 390 and 412, tablet 768 and desktop 1440 passed layout checks. Active backing sizes included 170 × 106, 388 × 242 and 440 × 275 at DPR 1.
+
+## Verification evidence
+
+[Flow](screenshots/phase4c-flow.png) · [Finish](screenshots/phase4c-finish.png) · [Low](screenshots/phase4c-low.png) · [Recorded canvas](screenshots/phase4c-pour.webm) · [CLI pose](screenshots/phase4c-cli.png)
+
+The runtime preserved the Phase 4A composition and Phase 4B spout alignment. Real canvas samples showed idle, tilt and return, stream growth, flow and stop, wet bed, bubbles, drops, steam and the final glint. Samples at x=243 and y=210, 220, 230 showed empty, bottom-only and full liquid for 0, 125 and 250 g. The completion screenshot shows the near-target fill.
+
+Injected HTTP 404, corrupt export bytes and partial WASM fell back to SVG. A browser test substituted an incompatible view model at the runtime getter boundary. It did not alter the binary. After a simulated worker version change, the replacement cache activated, the previous cache disappeared and the existing 37 gold remained. Physical Android, thermal, battery and TalkBack tests remain open.

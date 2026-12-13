@@ -15,7 +15,7 @@ Leaving Home pushes one same-document history entry. Setup, brewing, result and 
 
 A native dialog contains the guide, abandon or reset prompt. Cancel receives initial confirmation focus. Canceling abandonment returns to the pour control with pouring stopped. Confirming abandonment discards the engine and returns Home. Confirming reset clears gold and the journal. The recipe book includes the journal and opens guided setup on replay. Pause stays on the brewing screen. Dismissing abandonment while paused restores Resume.
 
-The timer runs only with a visible active engine and no modal. Visibility and page lifecycle events clear the interval, release input and reset the time origin before restarting. On completion or abandonment the controller disposes of the optional renderer and engine.
+The timer runs only with a visible active engine and no modal. Visibility and page lifecycle events clear the interval, release input and reset the time origin before restarting. Abandonment disposes of the renderer and engine immediately. Completion stops the engine and saves immediately. The renderer can stay visible for 650 ms before Result. Back skips the remaining transition and returns Home.
 
 ## Android boundary
 

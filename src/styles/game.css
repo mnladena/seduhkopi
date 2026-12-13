@@ -427,21 +427,24 @@ input[type="checkbox"]:checked::after {
   border-radius: 50%;
   background: var(--coffee);
 }
+.station.complete {
+  outline: 3px solid var(--sage);
+}
 .station.draining .drop {
   background: #b5612c;
 }
 @media (prefers-reduced-motion: no-preference) {
-  main:not(.simple) .station.active:not(.still) #tilt {
+  main:not(.simple) .station.active:not(.still):not(.complete) #tilt {
     transform-origin: 4px 14px;
     transition: transform 0.18s ease-out;
   }
   main:not(.simple) .station.pouring #tilt {
     transform: rotate(-6deg);
   }
-  main:not(.simple) .station.active:not(.still) .drop {
+  main:not(.simple) .station.active:not(.still):not(.complete) .drop {
     animation: drip 0.95s infinite ease-in;
   }
-  main:not(.simple) .station.active:not(.still) svg > path:last-child {
+  main:not(.simple) .station.active:not(.still):not(.complete) svg > path:last-child {
     animation: steam 2.8s infinite alternate ease-in-out;
   }
 }

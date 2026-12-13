@@ -40,11 +40,11 @@ const hasRive = existsSync('public/rive/brewing.riv');
     <Journal/>
   </GamePanel></template>
   <template x-if="screen==='setup'||running||finished">
-    <div class="station" :class="{active:running, wet:water>0 && screen!=='setup', pouring, draining:stage===7, still:paused||modal||hidden}">
-      <div role="img" :aria-label="t.station" x-show="!riveReady" set:html={station}></div>
-      <canvas data-rive={hasRive ? "yes" : "no"} :aria-label="t.station" x-ref="canvas" width="360" height="260" x-show="riveReady"></canvas>
-      <div class="drop" x-show="running && water>0 && !riveReady"></div>
-      <div class="stream" x-show="pouring && !riveReady"></div>
+    <div class="station" :class="{active:running, complete:completing, wet:water>0 && screen!=='setup', pouring, draining:stage===7, still:paused||modal||hidden}">
+      <div role="img" :aria-label="t.station" x-show="!showCanvas" set:html={station}></div>
+      <canvas data-rive={hasRive ? "yes" : "no"} :aria-label="t.station" x-ref="canvas" width="480" height="300" x-show="showCanvas"></canvas>
+      <div class="drop" x-show="running && !completing && water>0 && !showCanvas"></div>
+      <div class="stream" x-show="pouring && !showCanvas"></div>
     </div>
   </template>
   <template x-if="screen==='setup'"><RecipeCard/></template>

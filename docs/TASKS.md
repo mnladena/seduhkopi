@@ -55,8 +55,19 @@
 - [x] Write [manual editor instructions](RIVE_EDITOR_GUIDE.md), [motion keys](RIVE_ANIMATION_SPEC.md), [state layers](RIVE_STATE_MACHINE.md), [asset audit](RIVE_ASSET_PREPARATION.md) and [binding contract](RIVE_SPEC.md).
 - [x] Astro check passed on 36 files with zero diagnostics. All 30 tests passed. Build produced one static page. All 25 dist files matched the pre-change hashes.
 - [x] Chrome offline SVG play reached 224.5 g and 98/100. Legacy 37 gold became 57 and one journal entry survived reload. Rapid touch cancellation, pause, tab visibility and browser Back passed. The offline cache contained no authoring files or Rive runtime payload.
+
 ## Phase 4B
 
 - [x] Author BrewingStation in RML and export public/rive/brewing.riv with the official CLI. Verify the source and inspect the graph.
 - [x] Fix hidden canvas sizing. Check offline Chrome pouring, touch cancellation, pause and backgrounding. See [pour screenshot](screenshots/phase4b-pour.png).
 - [ ] Review splash screen, completion timing, Android performance and TalkBack before release.
+
+## Phase 4C
+
+- [x] Astro check passed on 38 files with zero diagnostics. All 42 tests passed including the original 30. Static build produced one page. CLI 1.14.1 verified and inspected the project without errors or warnings and rendered the 480 × 300 preview.
+- [x] Validate the committed export and eight typed defaults. Reuse the original RML and 31,631-byte binary.
+- [x] Handle canvas sizing, abortable mounting, session cleanup, SVG fallback and bounded completion.
+- [x] Cache integrity-checked Rive assets only on demand. Verify partial WASM recovery, cold and warmed caches and a worker replacement.
+- [x] Check offline Chrome gameplay in Indonesian with Rive (225.3 g, 98 points, 37 to 57 gold) and English with Low SVG (42.1 g, 8 points, 37 to 39 gold). Each isolated profile retained one journal record.
+- [x] Verify keyboard, emulated touch cancel, Back, Retry, hidden tab, OS and saved motion settings, six viewport sizes and twelve entry/exit cycles. See [measurements](PERFORMANCE_BASELINE.md).
+- [ ] Review plan splash screen and run physical low-end Android, TalkBack, battery and longer memory tests before release.

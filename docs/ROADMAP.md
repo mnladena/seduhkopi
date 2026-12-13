@@ -18,15 +18,17 @@ Review [input timing](BREWING_SPEC.md), [feedback](SCORING_SPEC.md), the optiona
 
 ## Phase 4A — Rive asset preparation, ready for review
 
-Review the [source kit](../assets-source/rive/brewing/README.md), registered poses and [animation plan](RIVE_ANIMATION_SPEC.md). The static application still uses the original SVG.
+Review the [source kit](../assets-source/rive/brewing/README.md), registered poses and [animation plan](RIVE_ANIMATION_SPEC.md). The original SVG remains the fallback.
 
 ## Phase 4B — Local animation production
 
 [Editable RML and CLI export](RIVE_SPEC.md#phase-4b-local-export) available for review.
 
-## Phase 4C — Awaiting approval
+## Phase 4C — Runtime integration ready for review
 
-Validate a genuine brewing.riv against [RIVE_SPEC.md](RIVE_SPEC.md). Resolve sizing and binding checks, compare the SVG baseline and measure device performance before release.
+[Runtime](RIVE_RUNTIME_INTEGRATION.md) and [browser measurements](PERFORMANCE_BASELINE.md) cover the committed export, offline caching, SVG fallback and bounded finale.
+
+## Phase 5 proposal — Device validation
 
 Validate touch, safe areas, backgrounding, cold launch and performance on low-end Android. Test TalkBack and Indonesian copy on the existing V60 interface.
 

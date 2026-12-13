@@ -19,7 +19,7 @@ Original Phase 1 and 2 SVG artwork lives in public/assets. Use /assets/ followed
 
 The station embeds geometry from the individual objects to avoid external references inside image elements. Keep both versions aligned during edits. Named groups include window, plant, cloth, scale, server, dripper, kettle and cup. The CSS stream sits above the image. Keep the spout and grounds aligned at half width.
 
-Retain existing icon-192.png and icon-512.png for PWA installation. No external art, font files or Rive binary added. See [Rive contract](RIVE_SPEC.md) before exporting animation.
+Retain existing icon-192.png and icon-512.png for PWA installation. The original SVG set uses no external art or fonts. See [Rive contract](RIVE_SPEC.md) before exporting animation.
 
 The shop uses internal SVG definitions for roof tiles, plants and stools. The existing wordmark and coin remain in the header. Phase 2 review images use the phase2- prefix under docs/screenshots and stay outside the production bundle.
 
@@ -37,4 +37,8 @@ The [Rive kit](../assets-source/rive/brewing/README.md) lives outside public and
 | Pouring | water-stream.svg, kettle-handle.svg, kettle-spout.svg, kettle-body.svg, kettle-lid.svg |
 | Finishing details | steam.svg |
 
-The source parts are editable derivatives of the local station. The web fallback remains the independent public/assets/station.svg. No app import, CDN asset, runtime export or authoring dependency was added.
+The source parts are editable derivatives of the local station. The web fallback remains the independent public/assets/station.svg. The Phase 4A kit introduced no runtime dependency.
+
+## Phase 4C runtime assets
+
+The [RML project](../assets-source/rive/brewing/authoring/scene.rml) produces [brewing.riv](../public/rive/brewing.riv), 31,631 bytes, SHA-256 eb97d0be150e6df92b472bb106a9ad580b0cb43fa849cb728fce7c6bd1a4d901. It retains the Phase 4B splash screen. The JS and WASM chunks come from the same locked canvas package. The SVG backup remains public/assets/station.svg. [Preview media](PERFORMANCE_BASELINE.md#verification-evidence) and authoring sources stay outside dist.

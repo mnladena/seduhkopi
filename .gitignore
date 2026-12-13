@@ -5,3 +5,4 @@ android/.gradle/
 *.jks
 *.keystore
 .env*
+/brewing-preview.png
