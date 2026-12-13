@@ -1,6 +1,7 @@
 {
-  "name": "brew-and-bloom",
+  "name": "seduh-kopi",
   "version": "0.1.0",
+  "description": "Seduh Kopi - Every brew tells a story.",
   "private": true,
   "type": "module",
   "scripts": {

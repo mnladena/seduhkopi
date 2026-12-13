@@ -1,1 +1,23 @@
-{"name":"Brew & Bloom","short_name":"Brew Bloom","start_url":"/","scope":"/","display":"standalone","background_color":"#f5efe6","theme_color":"#343f35","icons":[{"src":"/assets/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/assets/icon-512.png","sizes":"512x512","type":"image/png"}]}
+{
+  "description": "Every brew tells a story.",
+  "lang": "en",
+  "name": "Seduh Kopi",
+  "short_name": "Seduh Kopi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5efe6",
+  "theme_color": "#343f35",
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
