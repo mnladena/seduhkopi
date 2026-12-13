@@ -1,0 +1,8 @@
+---
+import IconButton from './IconButton.astro';
+const {title}=Astro.props;
+---
+<dialog x-ref="guide" aria-label={title}>
+  <IconButton icon="close" label="Close" @click="$el.closest('dialog').close()" />
+  <h2>{title}</h2><slot/>
+</dialog>

@@ -1,0 +1,17 @@
+---
+import GameButton from './GameButton.astro';
+import GamePanel from './GamePanel.astro';
+---
+<GamePanel x-show="!running && !finished">
+  <h2><img src="/assets/bean.svg" width="24" height="24" alt=""/> V60 pour-over</h2>
+  <label for="dose">Coffee dose <output for="dose" x-text="dose+' g'"></output></label>
+  <input id="dose" type="range" min="10" max="25" x-model.number="dose" :aria-valuetext="dose+' grams'"/>
+  <label for="temperature">Temperature <output for="temperature" x-text="temperature+' °C'"></output></label>
+  <input id="temperature" type="range" min="80" max="100" x-model.number="temperature" :aria-valuetext="temperature+' degrees Celsius'"/>
+  <label class="grind">Grind size
+    <select x-model="grind">
+      <option value="fine">Fine</option><option value="medium">Medium</option><option value="coarse">Coarse</option>
+    </select>
+  </label>
+  <GameButton x-ref="start" @click="start()" :disabled="!ready" :aria-busy="!ready" x-text="ready ? 'Start brewing' : 'Loading…'"/>
+</GamePanel>

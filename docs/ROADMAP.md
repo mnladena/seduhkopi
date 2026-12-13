@@ -1,12 +1,16 @@
 # Seduh Kopi roadmap
 
-## Phase 0 ? Foundation
+## Phase 0 — Foundation
 
 Audit the starter, align the brand, verify the locked stack and preserve the V60 loop. Check offline reload, SVG, input cancellation and saves. Record device gaps in [TASKS.md](TASKS.md). Stop for approval.
 
-## Phase 1 ? Proposed, awaiting approval
+## Phase 1 — Design system, ready for review
 
-Agree on Indonesian and English interface copy and mobile layout acceptance tests. Validate the current loop on a low-end Android device before committing to richer visuals.
+Review the V60 screen, original SVG assets, responsive layouts and [design system](DESIGN_SYSTEM.md). Gameplay and storage rules remain unchanged.
+
+## Phase 2 — Proposed, awaiting approval
+
+Validate touch, safe areas, backgrounding, cold launch and performance on low-end Android. Test TalkBack and Indonesian copy on the existing V60 interface.
 
 ## Later candidates
 

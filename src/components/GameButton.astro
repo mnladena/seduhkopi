@@ -1,0 +1,4 @@
+---
+const { class: extra, ...attrs } = Astro.props;
+---
+<button type="button" class:list={['action',extra]} {...attrs}><slot /></button>
