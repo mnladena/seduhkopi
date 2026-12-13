@@ -11,7 +11,7 @@ import { progress } from "./storage";
 import { emptyJournal, recover, type Entry } from "./journal";
 import { Session, advice, cue } from "./play";
 import { tutorialKey, tutorialSeen } from "./session";
-import { mountRive, updateStation } from "./rive";
+import { mountRive, useRive, finaleMs } from "./rive";
 import {
   Capacitor,
   registerPlugin,
@@ -26,7 +26,8 @@ Alpine.data("brewing", () => {
   let pointer: number | "key" | null = null;
   const pendingKey = "seduh-kopi.pending.v1";
   let pending: Entry | null = null;
-  let rive: Awaited<ReturnType<typeof mountRive>> = null;
+  let finale: ReturnType<typeof setTimeout> | undefined;
+  let rive: ReturnType<typeof mountRive> | null = null;
   let listener: Promise<PluginListenerHandle> | undefined;
   let returnFocus = "setup";
   let formatter: Intl.NumberFormat;
@@ -62,6 +63,10 @@ Alpine.data("brewing", () => {
     stage: 0,
     message: "" as Key | "",
     riveReady: false,
+    completing: false,
+    get showCanvas(): boolean {
+      return this.riveReady && !this.paused && !this.hidden && !this.modal;
+    },
     get t(): Record<Key, string> {
       return messages[this.settings.locale];
     },
@@ -250,6 +255,7 @@ Alpine.data("brewing", () => {
       this.focus(screen === "setup" ? "dose" : screen + "-title");
     },
     back(popped = false) {
+      if (this.completing) this.result();
       const action = backAction(this.screen, !!this.modal);
       if (action === "exit") return;
       if (popped && action !== "home") history.pushState({ seduh: true }, "");
@@ -327,29 +333,16 @@ Alpine.data("brewing", () => {
       window.addEventListener("beforeunload", warn);
       this.sync();
       const canvas = this.$refs.canvas as HTMLCanvasElement;
-      if (canvas.dataset.rive === "yes" && !this.simple) {
-        const active = engine;
-        void mountRive(canvas)
-          .then((result) => {
-            if (engine !== active || this.simple) {
-              result?.cleanup();
-              return;
-            }
-            rive = result;
-            this.riveReady = !!result;
-            if (rive && engine) {
-              updateStation(rive, engine.visual);
-              if (engine.paused) rive.pause();
-            }
-            this.$nextTick(() => rive?.resizeDrawingSurfaceToCanvas());
-          })
-          .catch(() => {
-            this.riveReady = false;
-          });
+      if (useRive(canvas.dataset.rive === "yes", this.simple)) {
+        rive = mountRive(canvas, (value) => {
+          this.riveReady = value;
+        });
+        rive.update(engine.visual);
       }
     },
     sync(inactive = false) {
       this.hidden = inactive || document.hidden;
+      if (this.completing && (this.hidden || this.simple)) return this.result();
       pointer = null;
       clearInterval(timer);
       if (!engine) return;
@@ -366,11 +359,8 @@ Alpine.data("brewing", () => {
         rive = null;
         this.riveReady = false;
       }
-      if (paused) {
-        rive?.pause();
-        return;
-      }
-      rive?.play();
+      if (paused) return;
+
       timer = setInterval(() => this.tick(), 100);
     },
     togglePause() {
@@ -381,20 +371,21 @@ Alpine.data("brewing", () => {
     tick(pouring = engine?.pouring, paused = engine?.paused) {
       if (!engine) return;
       engine.advance(performance.now(), pouring, paused);
-      this.water = engine.water;
-      this.seconds = engine.seconds;
-      this.pouring = engine.pouring;
-      this.stage = engine.visual.stage;
-      if (rive) updateStation(rive, engine.visual);
+      const visual = engine.visual;
+      this.water = visual.water;
+      this.seconds = visual.seconds;
+      this.pouring = visual.pouring;
+      this.stage = visual.stage;
+      rive?.update(visual);
       if (!engine.finished) return;
       this.score = engine.score();
       this.reward = rewardFor(this.score);
       this.losses = engine.penalties();
       this.adviceKey = advice(engine);
-      this.stop();
+      this.stop(true);
       if (this.modal) this.dismiss();
       if (this.guided) this.tutorial(true);
-      this.screen = "result";
+
       const at = Date.now();
       pending = {
         id: at + "-" + crypto.getRandomValues(new Uint32Array(2)).join("-"),
@@ -415,6 +406,15 @@ Alpine.data("brewing", () => {
         this.message = "prefs";
       }
       void this.save();
+      this.completing = true;
+      if (this.simple || this.hidden) this.result();
+      else finale = setTimeout(() => this.result(), finaleMs);
+    },
+    result() {
+      if (!this.completing) return;
+      this.stop();
+      this.screen = "result";
+      if (this.ready) this.focus(this.unsaved ? "save" : "again");
     },
     async save() {
       if (!pending || !this.ready) return;
@@ -439,13 +439,16 @@ Alpine.data("brewing", () => {
       this.ready = true;
       if (this.finished) this.focus(this.unsaved ? "save" : "again");
     },
-    stop() {
+    stop(keepFinalFrame = false) {
+      clearTimeout(finale);
+      this.completing = false;
       engine = null;
       pointer = null;
       this.pouring = false;
       this.paused = false;
       clearInterval(timer);
       window.removeEventListener("beforeunload", warn);
+      if (keepFinalFrame && this.riveReady) return;
       rive?.cleanup();
       rive = null;
       this.riveReady = false;

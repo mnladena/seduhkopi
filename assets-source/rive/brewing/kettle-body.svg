@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+<g id="KettleBody">
+<path id="Enamel" d="M341.02 85.56Q329.22 113.88 324.5 143.38L323.32 168.16Q320.96 187.04 343.38 187.04L411.82 187.04Q434.24 187.04 427.16 163.44L409.46 85.56Z" fill="#648578" stroke="#39372b" stroke-width="2.832" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="EnamelPanel" d="M345.74 90.28L379.96 90.28L371.7 176.42L335.12 176.42Z" fill="#89a38b" stroke="none"/>
+<path id="BodySeam" d="M330.4 169.34Q377.6 176.42 425.98 168.16" fill="none" stroke="#39372b" stroke-width="2.832" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="EnamelShine" d="M339.84 152.82L350.46 103.26" fill="none" stroke="#f5dfab" stroke-width="4.72" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

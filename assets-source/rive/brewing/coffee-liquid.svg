@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+<g id="CoffeeLiquid">
+<path id="BrewFill" d="M211 209Q236 215 270 209L274 227Q275 238 263 238L214 238Q202 238 204 226Z" fill="#85462b" stroke="#39372b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse id="Meniscus" cx="240" cy="210" rx="29" ry="4" fill="#c07b42" stroke="#39372b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="GlassGlint" d="M217.83 209L213 224" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

@@ -1,9 +1,9 @@
 # Architecture
-Pure Brew class owns timing and scoring; Alpine owns UI and session lifecycle; IndexedDB stores gold; Rive adapter is optional presentation. Astro static output at origin root. No CDN runtime assets; bundle WASM locally. Service worker precaches build output; native app uses packaged assets. Target 10Hz state updates, pause on hidden, cap elapsed delta, pointer capture and cancellation. Profile release on 2–3GB RAM Android; target stable 30 FPS minimum and 60 where possible, measure frame times, memory and thermal behavior. Keep one canvas; avoid large textures, filters and excessive DOM. Future: versioned save schema and native lifecycle plugin if required. IndexedDB stores gold. Local preferences are separate. Active brews are not persisted. Validate storage failures and update behavior.
+Pure Brew class owns timing and scoring; Alpine owns UI and session lifecycle; IndexedDB stores gold; Rive adapter is optional presentation. Astro static output at origin root. No CDN runtime assets; bundle WASM locally. Service worker precaches the core and caches animation assets on demand; native app uses packaged assets. Target 10Hz state updates, pause on hidden, cap elapsed delta, pointer capture and cancellation. Profile release on 2–3GB RAM Android; target stable 30 FPS minimum and 60 where possible, measure frame times, memory and thermal behavior. Keep one canvas; avoid large textures, filters and excessive DOM. Future: versioned save schema and native lifecycle plugin if required. IndexedDB stores gold. Local preferences are separate. Active brews are not persisted. Validate storage failures and update behavior.
 
 ## Phase 0 implementation
 
-The Astro page checks for the exported animation at build time. Without it, the Alpine controller uses SVG and skips the Rive fetch. The build still emits the local runtime and WASM for verification. The SVG-only worker excludes them from installation. Native packages still include the full dist directory.
+The Astro page checks for the exported animation at build time. Without it, the Alpine controller uses SVG and skips the Rive fetch. The build still emits the local runtime and WASM for verification. The worker excludes them from installation even with an export present. Native packages still include the full dist directory.
 
 The build generates origin-relative URLs using platform-aware paths. The worker uses a content hash for cache versions, serves installed assets first and falls back to the cached root for offline navigation. Close old tabs to let a waiting worker activate. The original IndexedDB identifier remains private to preserve saved gold across upgrades.
 
@@ -57,3 +57,20 @@ Measured after production builds with Node gzipSync per file. The local Phase 2 
 | Full dist raw | 2,921,777 | 2,940,934 |
 
 The compressed JS increase is 3,050 bytes. Optional Rive chunks remain unchanged.
+
+## Phase 4A source isolation
+
+The [asset preparation kit](RIVE_ASSET_PREPARATION.md) lives in assets-source/rive/brewing. It has no application imports. The build-time existence check still points only to public/rive/brewing.riv. Keep candidates outside public until reviewed. Phase 4C resolves the original sizing mismatch.
+
+| Local production measurement | Before preparation | After preparation |
+| --- | ---: | ---: |
+| Entry JS gzip | 30,403 | 30,403 |
+| CSS gzip | 2,835 | 2,835 |
+| HTML gzip | 4,930 | 4,930 |
+| Full dist raw | 2,940,980 | 2,940,980 |
+
+All 25 output paths and SHA-256 hashes matched across clean Astro builds on this checkout. The historical Phase 3 table differs by 46 raw bytes across the inline station and its standalone SVG. This local comparison uses the same checkout and line endings for both builds.
+
+## Phase 4C runtime
+
+See [renderer ownership and cache integrity](RIVE_RUNTIME_INTEGRATION.md), [CLI checks](RIVE_CLI_WORKFLOW.md) and [performance data](PERFORMANCE_BASELINE.md). The renderer consumes Session.visual. Completion starts storage immediately and ends the visual transition on a bounded timer. No domain, dependency or save schema changes.

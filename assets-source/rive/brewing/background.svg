@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+<g id="Background">
+<path id="Sky" d="M0 0L480 0L480 300L0 300Z" fill="#ffdfb4" stroke="none"/>
+<circle id="Sun" cx="167" cy="65" r="39" fill="#fff6ce" stroke="none"/>
+<path id="Clouds" d="M22 57Q32 47 45 50Q61 32 79 51Q104 49 115 57M197 41Q212 32 221 35Q237 19 254 35L289 41" fill="#fff1cf" stroke="none"/>
+<path id="Mountain" d="M0 107L77 69L128 96L207 61L345 134L0 134Z" fill="#dba67c" stroke="none"/>
+<path id="FarHills" d="M0 135L94 94L142 115L256 73L307 103L480 40L480 200L0 200" fill="#9ca783" stroke="none"/>
+<path id="NearHills" d="M0 99Q87 103 191 162Q369 72 480 84L480 201L0 201" fill="#6f8965" stroke="none"/>
+<path id="Terraces" d="M0 125Q100 124 211 184M0 149Q105 140 168 182M480 103Q298 117 213 181M480 129Q307 136 255 180" fill="none" stroke="#b2b981" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Rails" d="M0 184L480 184M103 0L103 184M421 0L421 184" fill="none" stroke="#86502f" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="SunlitRails" d="M0 180L480 180M108 0L108 179M426 0L426 179" fill="none" stroke="#c18758" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

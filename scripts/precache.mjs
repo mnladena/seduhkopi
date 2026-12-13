@@ -9,14 +9,20 @@ const paths = files
   .sort();
 const hash = createHash("sha256");
 const core = ["/"];
-const hasRive = paths.includes("rive/brewing.riv");
+const optional = {};
 for (const path of paths) {
-  hash.update(path).update(await readFile(join("dist", path)));
+  const content = await readFile(join("dist", path));
+  hash.update(path).update(content);
+  if (path === "sw.js" || path === "index.html" || path === "rive/README.txt") continue;
   if (
-    path === "sw.js" ||
-    (!hasRive && (path.endsWith(".wasm") || path.startsWith("_astro/rive.")))
-  )
+    path.endsWith(".wasm") ||
+    path.startsWith("_astro/rive.") ||
+    path === "rive/brewing.riv"
+  ) {
+    optional["/" + path] =
+      "sha256-" + createHash("sha256").update(content).digest("base64");
     continue;
+  }
   core.push("/" + path);
 }
 const sw = await readFile("dist/sw.js", "utf8");
@@ -24,5 +30,6 @@ await writeFile(
   "dist/sw.js",
   sw
     .replace("__VERSION__", hash.digest("hex").slice(0, 16))
+    .replace("/* optional */", JSON.stringify(optional).slice(1, -1))
     .replace("/* assets */", JSON.stringify(core).slice(1, -1)),
 );

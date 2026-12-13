@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+<g id="V60Dripper">
+<path id="DripperHandle" d="M279 128C308 123 274 163 258 157" fill="none" stroke="#39372b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Porcelain" d="M194 126L284 126L255 172L223 172Z" fill="#fff3d7" stroke="#39372b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Fluting" d="M204 129L226 166M221 133L232 166M239 133L239 166M257 133L246 166M274 129L252 166" fill="none" stroke="#dca473" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect id="DripperFoot" x="209" y="169" width="60" height="8" rx="4" fill="#edc697" stroke="#39372b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse id="DripperRim" cx="239" cy="127" rx="46" ry="7" fill="#ffe8c3" stroke="#39372b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

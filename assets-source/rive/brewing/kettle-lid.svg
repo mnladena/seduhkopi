@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+<g id="KettleLid">
+<path id="WoodKnob" d="M368.16 65.5L363.44 51.34Q376.42 46.62 388.22 51.34L383.5 65.5Z" fill="#b77344" stroke="#39372b" stroke-width="2.832" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="LidDome" d="M333.94 85.56Q375.24 41.9 416.54 85.56Z" fill="#a5b49a" stroke="#39372b" stroke-width="2.832" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="LidEdge" d="M341.02 86.74L409.46 86.74" fill="none" stroke="#39372b" stroke-width="5.9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

@@ -25,6 +25,12 @@ See the [brewing rules](docs/BREWING_SPEC.md), [score calculation](docs/SCORING_
 
 See [navigation](docs/NAVIGATION_SPEC.md), [localization](docs/LOCALIZATION.md) and the [Home screen](docs/screenshots/phase2-home-390.png).
 
-The station uses local SVG. A real `public/rive/brewing.riv` is optional and requires a rebuild. Android packages `dist` without registering the worker. No native project is included.
+The station loads [local Rive animation](docs/RIVE_SPEC.md#phase-4b-local-export) with SVG fallback. Rebuild after changing the export. Android packages `dist` without registering the worker. No native project is included.
 
 See [brand](docs/BRAND_GUIDELINES.md), [design](docs/GDD.md), [architecture](docs/TECH_SPEC.md), [Android](docs/CAPACITOR.md), [roadmap](docs/ROADMAP.md) and [tasks](docs/TASKS.md).
+
+## Animated brewing
+
+Auto loads local Rive assets on the first online brew. Brew once under the active service worker to warm animation playback for offline use. The SVG station also works offline after the core installation. Low graphics and reduced motion use SVG. No CLI or authentication is required to build the committed game.
+
+See [runtime behavior](docs/RIVE_RUNTIME_INTEGRATION.md), [CLI authoring](docs/RIVE_CLI_WORKFLOW.md), [local export](docs/RIVE_BUILD_GUIDE.md), [performance](docs/PERFORMANCE_BASELINE.md) and [recorded gameplay](docs/screenshots/phase4c-pour.webm).

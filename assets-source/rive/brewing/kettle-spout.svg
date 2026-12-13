@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+<g id="KettleSpout">
+<path id="Gooseneck" d="M324.5 143.38C282.02 163.44 290.28 63.14 241.9 48.98L238.36 56.06C273.76 66.68 265.5 188.22 323.32 168.16L330.4 161.08L330.4 141.02Z" fill="#648578" stroke="#39372b" stroke-width="2.832" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="SpoutSeam" d="M328.04 155.18Q293.82 174.06 276.12 107.98" fill="none" stroke="#39372b" stroke-width="2.832" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>
