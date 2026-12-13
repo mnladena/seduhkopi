@@ -7,7 +7,13 @@ import {
   goal,
   rewardFor,
 } from "./brew";
-import { progress } from "./storage";
+import { rules, beans, product, type Bean } from "./catalog";
+import { remaining } from "./inventory";
+import { unlocked, nextUnlock } from "./unlocks";
+import { needsRelief } from "./market";
+import { snapshot, resume, type Snapshot, type Draft } from "./active";
+import { starter, activeId, transactionId, type Action } from "./economy";
+import { progress, type Save } from "./storage";
 import { emptyJournal, recover, type Entry } from "./journal";
 import { Session, advice, cue } from "./play";
 import { tutorialKey, tutorialSeen } from "./session";
@@ -32,6 +38,10 @@ import { messages, type Key } from "./locale";
 import { backAction, readSettings, settingsKey, type Screen } from "./session";
 
 Alpine.data("brewing", () => {
+  let busy = false,
+    purchaseId = "",
+    lastSave = 0;
+  let finalCup: Snapshot | null = null;
   let engine: Session | null = null;
   let timer: ReturnType<typeof setInterval> | undefined;
   let pointer: number | "key" | null = null;
@@ -56,6 +66,173 @@ Alpine.data("brewing", () => {
   };
   return {
     ...standard,
+    beans,
+    rules,
+    product,
+    remaining,
+    unlocked,
+    economy: starter(0),
+    choice: "gayo" as Bean,
+    buying: "gayo" as Bean,
+    storageOK: false,
+    notice: "" as Bean | "",
+    get nextBean(): ReturnType<typeof nextUnlock> {
+      return nextUnlock(this.shop.served);
+    },
+    get eligible(): boolean {
+      return needsRelief(this.economy.stock, this.gold);
+    },
+    get savedName(): string {
+      return this.current
+        ? orderFor(this.current.visit, this.journal.epoch).customer.name
+        : "";
+    },
+    get current(): Save["economy"]["active"] {
+      return this.economy.active;
+    },
+    get canBrew(): boolean {
+      return !this.order || this.economy.stock[this.choice] >= this.dose;
+    },
+    get transaction(): string {
+      return transactionId(this.journal.epoch, this.economy);
+    },
+    amount(n: number) {
+      return n.toLocaleString(this.settings.locale);
+    },
+    draft(): Draft {
+      return {
+        recipe: {
+          dose: this.dose,
+          temperature: this.temperature,
+          grind: this.grind,
+        },
+        bean: this.choice,
+        guided: this.guided,
+      };
+    },
+    reflect(data: Save) {
+      this.gold = data.gold;
+      this.economy = data.economy;
+      this.shop = data.shop;
+      this.journal = data.journal;
+    },
+    async action(c: Action) {
+      if (!this.ready || busy || !this.storageOK) return false;
+      busy = true;
+      this.ready = false;
+      try {
+        const data = await progress(c);
+        this.reflect(data);
+        this.message = "";
+        return true;
+      } catch {
+        this.message = "saveIssue";
+        return false;
+      } finally {
+        busy = false;
+        this.ready = true;
+      }
+    },
+    async restock() {
+      if (!this.eligible) return;
+      if (await this.action({ kind: "aid", id: this.transaction })) {
+        this.choice = "gayo";
+        this.message = "relief";
+        this.saveDraft();
+      }
+    },
+    buy(bean: Bean) {
+      if (!this.ready || !this.storageOK || this.modal) return;
+      this.buying = bean;
+      purchaseId = this.transaction;
+      this.ask("buy");
+    },
+    saveDraft() {
+      if (!this.order || this.phase !== "accepted" || !this.current || busy)
+        return;
+      const id = this.current.draftId;
+      const draft = this.draft();
+      void progress({ kind: "draft", id, draft }).catch(() => {
+        this.message = "saveIssue";
+      });
+    },
+    async recoverOrder() {
+      if (!this.ready || !this.current || pending) return;
+      this.ready = false;
+      try {
+        this.lines = (await import("./dialogue")).dialogue;
+        const data = await progress();
+        this.reflect(data);
+        const a = data.economy.active;
+        if (!a || this.screen !== "recovery") {
+          if (!a) this.back();
+          return;
+        }
+        Object.assign(this, a.recipe);
+        this.guided = a.guided;
+        this.choice = a.bean;
+        this.order = orderFor(a.visit, data.journal.epoch);
+        this.phase = "accepted";
+        this.screen = "setup";
+        if (!a.cup) {
+          this.focus("dose");
+          return;
+        }
+        const restored = resume(a);
+        this.go("brewing");
+        if (restored.finished) {
+          this.score = restored.score();
+          this.water = restored.water;
+          this.seconds = duration;
+          this.reward = rewardFor(this.score);
+          this.adviceKey = advice(restored);
+          this.evaluation = evaluate(this.order, {
+            ...a.recipe,
+            water: this.water,
+            score: this.score,
+          });
+          this.go("serving");
+          this.screen = "counter";
+          this.focus("serve");
+        } else
+          this.$nextTick(() => {
+            if (this.screen === "setup" && this.phase === "brewing")
+              this.launch(restored, true);
+          });
+      } catch {
+        this.message = "saveIssue";
+      } finally {
+        this.ready = true;
+      }
+    },
+    savePoint(s: Session) {
+      const id = this.current?.attempt;
+      if (!id) return;
+      const cup = snapshot(s);
+      lastSave = s.seconds;
+      void progress({ kind: "checkpoint", id, cup }).catch(() => {
+        this.message = "saveIssue";
+      });
+    },
+    async storeCup() {
+      if (!finalCup || !this.current) return;
+      const saved = await this.action({
+        kind: "checkpoint",
+        id: this.current.attempt,
+        cup: finalCup,
+      });
+      if (saved) {
+        finalCup = null;
+        this.unsaved = false;
+      } else this.unsaved = true;
+    },
+    park() {
+      if (!this.ready) return;
+      this.saveDraft();
+      this.leaveCounter();
+      this.screen = "setup";
+      this.back();
+    },
     order: null as Order | null,
     shop: emptyShop(),
     phase: "completed" as Phase,
@@ -113,6 +290,11 @@ Alpine.data("brewing", () => {
       this.animateGuest();
     },
     async visit() {
+      if (!this.storageOK) return;
+      if (this.current && this.screen === "home") {
+        this.open("recovery");
+        return;
+      }
       if (
         !this.ready ||
         pending ||
@@ -129,9 +311,8 @@ Alpine.data("brewing", () => {
         this.lines = (await import("./dialogue")).dialogue;
         const data = await progress("visit");
         if (token !== visitToken) return;
-        this.shop = data.shop;
-        this.journal = data.journal;
-        this.gold = data.gold;
+        this.reflect(data);
+        this.notice = "";
         if (this.screen === "home") {
           returnFocus = "counter";
           history.pushState({ seduh: true }, "");
@@ -180,9 +361,26 @@ Alpine.data("brewing", () => {
       if (this.simple) leave();
       else sceneTimer = setTimeout(leave, 320);
     },
-    prepare() {
+    async prepare() {
+      if (!this.order || !this.ready || this.unsaved || this.modal) return;
       if (this.phase !== "ordering" && this.phase !== "serving") return;
       clearTimeout(sceneTimer);
+      if (this.phase === "ordering") {
+        this.choice = this.economy.selected;
+        if (
+          !(await this.action({
+            kind: "accept",
+            id: this.order.id,
+            visit: this.order.visit,
+            draft: this.draft(),
+          }))
+        )
+          return;
+      } else if (
+        !this.current ||
+        !(await this.action({ kind: "remake", id: this.current.attempt }))
+      )
+        return;
       this.go("accepted");
       this.releasePortrait();
       this.open("setup");
@@ -191,6 +389,8 @@ Alpine.data("brewing", () => {
       if (
         !this.order ||
         !this.evaluation ||
+        !this.current?.cup ||
+        this.unsaved ||
         this.phase !== "serving" ||
         pending ||
         !this.ready ||
@@ -201,6 +401,7 @@ Alpine.data("brewing", () => {
       const { id, visit, customer } = this.order;
       this.commit({
         id,
+        attempt: this.current.attempt,
         at: Date.now(),
         score: this.score,
         water: this.water,
@@ -226,7 +427,7 @@ Alpine.data("brewing", () => {
       this.evaluation = null;
     },
     screen: "home" as Screen,
-    modal: "" as "" | "guide" | "reset" | "abandon",
+    modal: "" as "" | "buy" | "guide" | "reset" | "abandon",
     settings: readSettings(null),
     systemReduced: motion.matches,
     gold: 0,
@@ -370,6 +571,7 @@ Alpine.data("brewing", () => {
         this.message = "prefs";
       }
       this.language();
+      this.$watch("guided", () => this.saveDraft());
       this.$watch("settings", () => {
         this.language();
         try {
@@ -414,9 +616,8 @@ Alpine.data("brewing", () => {
       }
       try {
         const data = await progress();
-        this.gold = data.gold;
-        this.journal = data.journal;
-        this.shop = data.shop;
+        this.storageOK = true;
+        this.reflect(data);
         if (data.invalid) this.message = "storage";
         else {
           try {
@@ -436,19 +637,42 @@ Alpine.data("brewing", () => {
       if (pending) await this.save();
     },
     focus(id: string) {
-      this.$nextTick(() => document.getElementById(id)?.focus());
+      this.$nextTick(() => {
+        const target = document.getElementById(id);
+        if (!target) return;
+        // Alpine can reveal the HUD on the next frame after it inserts the controls.
+        if (target.offsetHeight) target.focus();
+        else requestAnimationFrame(() => {
+          if (target.isConnected && document.activeElement === document.body)
+            target.focus();
+        });
+      });
     },
-    open(screen: "setup" | "settings" | "book" | "journal") {
+    open(
+      screen:
+        | "market"
+        | "inventory"
+        | "recovery"
+        | "setup"
+        | "settings"
+        | "book"
+        | "journal",
+    ) {
       if (this.running || this.modal || !this.ready) return;
       if (this.screen === "home") {
         returnFocus = screen;
         history.pushState({ seduh: true }, "");
       }
       this.guided = false;
+      this.message = this.storageOK ? "" : "storage";
       this.screen = screen;
       this.focus(screen === "setup" ? "dose" : screen + "-title");
     },
     back(popped = false) {
+      if (busy) {
+        if (popped) history.pushState({ seduh: true }, "");
+        return;
+      }
       if (this.completing) this.result();
       const activeOrder =
         this.order && ["accepted", "brewing", "serving"].includes(this.phase);
@@ -468,7 +692,7 @@ Alpine.data("brewing", () => {
       this.screen = "home";
       this.focus(returnFocus);
     },
-    ask(kind: "guide" | "abandon" | "reset") {
+    ask(kind: "buy" | "guide" | "abandon" | "reset") {
       this.modal = kind;
       this.sync();
       if (!this.modal) return;
@@ -481,7 +705,8 @@ Alpine.data("brewing", () => {
       (this.$refs.dialog as HTMLDialogElement).close();
       this.modal = "";
       this.sync();
-      if (this.screen === "counter") this.focus("serve");
+      if (previous === "buy") this.focus("buy-" + this.buying);
+      else if (this.screen === "counter") this.focus("serve");
       else if (this.screen === "setup" && previous === "abandon")
         this.focus("dose");
       else if (this.running) this.focus(this.paused ? "pause" : "pour");
@@ -490,7 +715,23 @@ Alpine.data("brewing", () => {
     },
     async confirm() {
       const kind = this.modal;
+      if (kind === "buy") {
+        const bean = this.buying;
+        this.dismiss();
+        if (await this.action({ kind: "buy", id: purchaseId, bean, packs: 1 }))
+          this.message = "bought";
+        this.focus("market-title");
+        return;
+      }
       if (kind === "abandon") {
+        if (
+          this.order &&
+          this.current &&
+          !(await this.action({ kind: "abandon", id: activeId(this.current) }))
+        )
+          return;
+        finalCup = null;
+        this.unsaved = false;
         this.stop();
         this.leaveCounter();
         this.screen = "setup";
@@ -501,6 +742,10 @@ Alpine.data("brewing", () => {
         this.ready = false;
         try {
           const data = await progress("reset");
+          this.economy = data.economy;
+          this.storageOK = true;
+          this.choice = "gayo";
+          this.notice = "";
           this.gold = 0;
           this.journal = data.journal;
           this.shop = data.shop;
@@ -519,27 +764,44 @@ Alpine.data("brewing", () => {
         if (this.screen === "settings") this.focus("reset");
       }
     },
-    start() {
+    async start() {
       if (pending || !this.ready || !(this.screen === "setup" || this.finished))
         return;
-      this.paused = false;
+      if (!this.canBrew || this.modal) return;
+      const draft = this.draft();
+      const fresh = new Session(draft.recipe);
+      if (this.order) {
+        if (
+          !this.current ||
+          this.phase !== "accepted" ||
+          !(await this.action({
+            kind: "start",
+            id: this.current.draftId,
+            draft,
+          }))
+        )
+          return;
+        this.go("brewing");
+      }
+      Object.assign(this, draft.recipe);
+      this.launch(fresh, false);
+    },
+    launch(fresh: Session, paused: boolean) {
+      this.paused = paused;
+      lastSave = fresh.seconds;
       this.best = false;
       if (this.finished) this.guided = false;
       if (this.first && !this.guided) this.tutorial();
-      if (this.order) this.go("brewing");
-      engine = new Session({
-        dose: this.dose,
-        temperature: this.temperature,
-        grind: this.grind,
-      });
+      engine = fresh;
       this.screen = "brewing";
       this.stage = this.water = this.seconds = 0;
       if (this.message === "cleared") this.message = "";
-      this.focus("pour");
+      this.focus(paused ? "pause" : "pour");
       window.addEventListener("beforeunload", warn);
       this.sync();
-      const canvas = this.$refs.canvas as HTMLCanvasElement;
-      if (useRive(canvas.dataset.rive === "yes", this.simple)) {
+      const canvas = (this.$refs.canvas ??
+        document.querySelector(".station canvas")) as HTMLCanvasElement | null;
+      if (canvas && useRive(canvas.dataset.rive === "yes", this.simple)) {
         rive = mountRive(canvas, (value) => {
           this.riveReady = value;
         });
@@ -577,7 +839,14 @@ Alpine.data("brewing", () => {
     },
     tick(pouring = engine?.pouring, paused = engine?.paused) {
       if (!engine) return;
+      const edge = engine.pouring !== pouring || engine.paused !== paused;
       engine.advance(performance.now(), pouring, paused);
+      if (
+        this.order &&
+        !engine.finished &&
+        (edge || engine.seconds - lastSave >= 3)
+      )
+        this.savePoint(engine);
       const visual = engine.visual;
       this.water = visual.water;
       this.seconds = visual.seconds;
@@ -589,6 +858,10 @@ Alpine.data("brewing", () => {
       this.reward = rewardFor(this.score);
       this.losses = engine.penalties();
       this.adviceKey = advice(engine);
+      if (this.order) {
+        finalCup = snapshot(engine);
+        void this.storeCup();
+      }
       this.stop(true);
       if (this.modal) this.dismiss();
       if (this.guided) this.tutorial(true);
@@ -637,20 +910,26 @@ Alpine.data("brewing", () => {
         this.go("serving");
         this.screen = "counter";
 
-        this.focus("serve");
+        this.focus(this.unsaved ? "save" : "serve");
         return;
       }
       this.screen = "result";
       if (this.ready) this.focus(this.unsaved ? "save" : "again");
     },
     async save() {
+      if (finalCup) {
+        await this.storeCup();
+        return;
+      }
       if (!pending || !this.ready) return;
       this.ready = false;
       try {
+        const before = this.shop.served;
         const data = await progress(pending);
-        this.gold = data.gold;
-        this.journal = data.journal;
-        this.shop = data.shop;
+        this.notice =
+          beans.find((b) => b.unlock > before && b.unlock <= data.shop.served)
+            ?.id ?? "";
+        this.reflect(data);
         this.best = data.best;
         if (this.phase === "saving" && this.order) {
           this.go("reaction");

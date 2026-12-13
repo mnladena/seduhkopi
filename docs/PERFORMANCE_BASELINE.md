@@ -45,3 +45,15 @@ Node gzip measurements of production output in bytes.
 | Full dist raw | 2,975,273 | 3,050,181 |
 
 Entry grew 2,831 compressed bytes. Six SVG fallbacks total 16,574 raw bytes. The offline core includes these portraits, window and dialogue, totaling 166,007 raw bytes across the entire core. Cold Auto counter playback requested the character file, the shared JS and URL chunks and one local WASM variant. No Rive files were requested on Home or in Low mode. The customer export is under 150 KB. Browser checks cannot establish physical Android frame rate, thermal or battery behavior.
+
+## Phase 6 production build
+
+Node gzipSync on each emitted file, bytes. Full uncompressed dist grew from 3,050,181 to 3,078,817 bytes.
+
+| File | Phase 5 gzip | Phase 6 gzip | Growth |
+|---|---:|---:|---:|
+| Entry JS | 33,921 | 38,810 | 4,889 |
+| CSS | 3,152 | 3,484 | 332 |
+| HTML | 5,948 | 7,409 | 1,461 |
+
+Entry includes recovery, validation and bilingual catalog data needed offline. Dialogue remains split at 1,337 gzip bytes. The lazy Rive JS is 101,645 gzip bytes. Brewing and customer exports remain 31,631 and 39,075 raw bytes. No extra renderer, runtime dependency or WASM variant. These sizes do not predict device performance.

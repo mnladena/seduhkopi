@@ -17,4 +17,8 @@ Every order requests 15 g coffee, 225 g water, 93 °C, medium grind and 1:15. Th
 
 Arrival enters ordering after 450 ms or immediately in simple graphics. Accept moves to accepted setup. Start enters brewing. At completion the engine stops and the existing bounded finale ends in serving. A remake returns to accepted without saving. Serve enters saving and locks the action. A successful commit opens reaction. Next or Skip enters leaving for 320 ms, then completed and a fresh arrival. Simple mode skips exit motion.
 
-Back during setup, brewing or serving requests confirmation. Cancelling resumes the same order. Confirming abandons the cup without payment. Back before acceptance or after reaction returns Home. An in-flight save remains independent of navigation. Reload discards an unserved order. The session recovery marker exists only after Serve. The transition table rejects illegal edges. No timeout forces a sale or refusal.
+Back during setup, brewing or serving requests confirmation. Cancelling resumes the same order. Confirming abandons the cup without payment. Back before acceptance or after reaction returns Home. An in-flight save remains independent of navigation. Reload preserves the accepted order, paid attempt or completed cup. Serve adds a session receipt for payment retries. The transition table rejects illegal edges. No timeout forces a sale or refusal.
+
+## Attempt identity
+
+Accept saves a draft. Starting atomically consumes the configured dose and assigns an attempt receipt. Remaking replaces the finished attempt with a fresh draft on the same visit. Serving checks the current attempt. [Recovery details](ACTIVE_ORDER_RECOVERY.md).

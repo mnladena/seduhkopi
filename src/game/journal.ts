@@ -3,6 +3,7 @@ import { rewardFor } from "./brew";
 
 export type Entry = {
   delivery?: Delivery;
+  attempt?: string;
   id: string;
   score: number;
   water: number;

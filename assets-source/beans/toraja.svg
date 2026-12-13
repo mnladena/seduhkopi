@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="158" viewBox="0 0 120 158">
+<g stroke="#49352c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<g id="pouch">
+<path fill="#9c5545" d="M18 7H102L100 33L111 140Q111 151 101 151H19Q9 151 9 140L20 33Z"/>
+<path d="M20 33H100M19 15H101M12 140L23 130H98L109 140" fill="none"/>
+<path d="M22 43H98L101 119H19Z" fill="#fff0cf"/>
+</g>
+<g id="illustration">
+<path d="M43 101V77H77V101Z" fill="#dfa457"/>
+<path d="M28 55Q60 86 92 55L82 82H38Z" fill="#9b503b"/>
+<path d="M36 69Q60 84 84 69M50 85V99M70 85V99M56 91L60 86L64 91L60 96Z" fill="#fff4cf"/>
+</g>
+<g id="seal">
+<ellipse cx="60" cy="24" rx="8" ry="5" fill="#fff0cf"/>
+<path d="M54 26Q59 28 65 21" fill="none"/>
+<path d="M35 109H85M46 113H74" stroke="#9c5545"/>
+<path d="M33 141H86" stroke="#e5ac52"/>
+</g>
+</g>
+</svg>

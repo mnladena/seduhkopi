@@ -24,8 +24,8 @@ const hasGuest=existsSync('public/rive/customer.riv');
           <span x-text="t.ratio+' 1:'+order.ratio+margin(order.tolerance.ratio)"></span>
         </div>
         <div class="pair">
-          <GameButton id="accept" :disabled="phase!=='ordering'" @click="prepare()" x-text="t.accept"/>
-          <GameButton class="light" id="pass" :disabled="phase!=='ordering'" @click="nextGuest()" x-text="t.pass"/>
+          <GameButton id="accept" :disabled="!ready||phase!=='ordering'" @click="prepare()" x-text="t.accept"/>
+          <GameButton class="light" id="pass" :disabled="!ready||phase!=='ordering'" @click="nextGuest()" x-text="t.pass"/>
         </div>
       </div>
     </template>
@@ -34,8 +34,9 @@ const hasGuest=existsSync('public/rive/customer.riv');
         <b x-text="t.quality+' '+score+'/100'"></b>
         <p x-text="summary(water)"></p>
         <p x-text="t[adviceKey]"></p>
-        <GameButton id="serve" @click="serve()" :disabled="phase!=='serving'" x-text="t.serve"/>
-        <GameButton class="light" id="remake" @click="prepare()" :disabled="phase!=='serving'" x-text="t.remake"/>
+        <GameButton id="serve" @click="serve()" :disabled="!ready||unsaved||phase!=='serving'" x-text="t.serve"/>
+        <small x-text="t.restartHint"></small>
+        <GameButton class="light" id="remake" @click="prepare()" :disabled="!ready||unsaved||phase!=='serving'" x-text="t.remake"/>
       </div>
     </template>
     <template x-if="phase==='reaction'">
@@ -44,6 +45,7 @@ const hasGuest=existsSync('public/rive/customer.riv');
         <p x-text="t.quality+' '+score+' · '+t.match+' '+evaluation.accuracy+'% · +'+reward+' '+t.gold"></p>
         <p x-show="evaluation.accuracy<100" x-text="t.review+' '+Object.keys(evaluation.checks).filter(k=>!evaluation.checks[k]).map(k=>t[k]).join(', ')"></p>
         <small x-text="t.served+' '+shop.served+' · '+t.average+' '+number(shop.sum/shop.served)"></small>
+        <template x-if="notice"><p class="unlock" role="status" x-text="t.unlocked+' · '+product(notice).name"></p></template>
         <GameButton id="next-guest" @click="nextGuest()" x-text="t.another"/>
         <GameButton class="light" @click="back()" x-text="t.home"/>
       </div>

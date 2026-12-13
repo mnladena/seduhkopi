@@ -49,3 +49,7 @@ The [RML project](../assets-source/rive/brewing/authoring/scene.rml) produces [b
 - [Static SVGs](../public/assets/customers/) use the corresponding ID as filename. [Window](../public/assets/window.svg) is separate scenery.
 - [customer.riv](../public/rive/customer.riv) is a 39,075-byte local CLI export with the plan splash. SHA-256 8eecfdd3060f10c4ec1d8e9d39c464b7a5ae42f508c0b34d148f418356773712.
 - [Browser recording](screenshots/phase5-cast.webm) and [CLI preview](screenshots/phase5-maya.png) stay outside dist. See [authoring commands](CUSTOMER_RIVE_SPEC.md).
+
+## Coffee collection
+
+[Six editable pack designs](../assets-source/beans/) map to public/assets/beans/{id}.svg by [catalog ID](COFFEE_CATALOG.md). The same public directory includes inventory.svg, market.svg, selected.svg, lock.svg, confirm.svg and low.svg. These local vectors use the existing core cache. Receipt and unlock feedback use CSS respecting simple mode and system motion reduction. No new Rive artboards or runtime variants.
