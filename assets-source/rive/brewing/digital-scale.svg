@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+<g id="DigitalScale">
+<rect id="ScaleBase" x="181" y="241" width="116" height="16" rx="6" fill="#415448" stroke="#39372b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect id="Display" x="216" y="245" width="46" height="8" rx="2" fill="#ccd4ad" stroke="#39372b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Digits" d="M226 249L232 249M237 249L243 249M248 249L252 249" fill="none" stroke="#39372b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle id="PowerButton" cx="281" cy="249" r="3" fill="#dca473" stroke="#39372b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

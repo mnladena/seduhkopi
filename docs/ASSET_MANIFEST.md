@@ -24,3 +24,17 @@ Retain existing icon-192.png and icon-512.png for PWA installation. No external 
 The shop uses internal SVG definitions for roof tiles, plants and stools. The existing wordmark and coin remain in the header. Phase 2 review images use the phase2- prefix under docs/screenshots and stay outside the production bundle.
 
 Phase 3 reads the trusted local station.svg at build time so CSS can address the tilt and grounds layers. The station keeps the original standalone SVG file. Rotate the kettle around the spout. Darken wet grounds and use CSS for stream, rising steam and a falling drop. Disable motion on pause, hidden pages, reduced motion or low graphics. No new binary asset. Review images use the phase3- prefix.
+
+## Phase 4A authoring sources
+
+The [Rive kit](../assets-source/rive/brewing/README.md) lives outside public and dist. [Manifest](../assets-source/rive/brewing/asset-manifest.json) order is back to front. The dry [master](../assets-source/rive/brewing/brewing-station-master.svg) and [registration preview](../assets-source/rive/brewing/preview.svg) share the same 480 × 300 frame.
+
+| Source group | Standalone SVGs |
+| --- | --- |
+| Scenery | background.svg, countertop.svg |
+| Scale and server | digital-scale.svg, coffee-server.svg, coffee-liquid.svg, coffee-drops.svg |
+| Cone and bed | v60-dripper.svg, coffee-filter.svg, dry-grounds.svg, wet-grounds.svg, blooming-bubbles.svg |
+| Pouring | water-stream.svg, kettle-handle.svg, kettle-spout.svg, kettle-body.svg, kettle-lid.svg |
+| Finishing details | steam.svg |
+
+The source parts are editable derivatives of the local station. The web fallback remains the independent public/assets/station.svg. No app import, CDN asset, runtime export or authoring dependency was added.

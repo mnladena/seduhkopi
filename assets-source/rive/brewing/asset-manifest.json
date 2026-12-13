@@ -1,0 +1,347 @@
+{
+  "version": 1,
+  "artboard": "BrewingStation",
+  "stateMachine": "BrewingController",
+  "viewModel": "BrewingVM",
+  "width": 480,
+  "height": 300,
+  "viewBox": [
+    0,
+    0,
+    480,
+    300
+  ],
+  "safeRect": [
+    12,
+    12,
+    456,
+    276
+  ],
+  "fit": "contain",
+  "alignment": "center",
+  "coordinates": "Artboard units from top left. Bounds are visible x,y,width,height at 1x including strokes, rounded outward. Pivots use x,y. Order is back to front. Opacity is idle in master. Parts are visible in isolation.",
+  "master": "brewing-station-master.svg",
+  "preview": "preview.svg",
+  "kettlePivot": [
+    240.72,
+    52.52
+  ],
+  "layers": [
+    {
+      "id": "Background",
+      "label": "Sunrise, terraces and window",
+      "file": "background.svg",
+      "parent": "BrewingStation",
+      "pivot": [
+        240,
+        95
+      ],
+      "opacity": 1,
+      "boundsPx": [
+        0,
+        0,
+        480,
+        300
+      ],
+      "order": 1
+    },
+    {
+      "id": "Countertop",
+      "label": "Worktop, cloth and static props",
+      "file": "countertop.svg",
+      "parent": "BrewingStation",
+      "pivot": [
+        240,
+        245
+      ],
+      "opacity": 1,
+      "boundsPx": [
+        0,
+        29,
+        480,
+        271
+      ],
+      "order": 2
+    },
+    {
+      "id": "DigitalScale",
+      "label": "Scale and readout",
+      "file": "digital-scale.svg",
+      "parent": "BrewingStation",
+      "pivot": [
+        239,
+        249
+      ],
+      "opacity": 1,
+      "boundsPx": [
+        179,
+        239,
+        120,
+        20
+      ],
+      "order": 3
+    },
+    {
+      "id": "CoffeeServer",
+      "label": "Server glass and handle",
+      "file": "coffee-server.svg",
+      "parent": "BrewingStation",
+      "pivot": [
+        239,
+        241
+      ],
+      "opacity": 1,
+      "boundsPx": [
+        199,
+        175,
+        95,
+        68
+      ],
+      "order": 4
+    },
+    {
+      "id": "CoffeeLiquid",
+      "label": "Full coffee silhouette",
+      "file": "coffee-liquid.svg",
+      "parent": "BrewingStation",
+      "pivot": [
+        239,
+        239
+      ],
+      "opacity": 0,
+      "boundsPx": [
+        202,
+        204,
+        74,
+        36
+      ],
+      "order": 5
+    },
+    {
+      "id": "CoffeeDrops",
+      "label": "Suspended coffee drop",
+      "file": "coffee-drops.svg",
+      "parent": "BrewingStation",
+      "pivot": [
+        240,
+        193
+      ],
+      "opacity": 0,
+      "boundsPx": [
+        237,
+        189,
+        6,
+        9
+      ],
+      "order": 6
+    },
+    {
+      "id": "V60Dripper",
+      "label": "Ceramic cone and foot",
+      "file": "v60-dripper.svg",
+      "parent": "BrewingStation",
+      "pivot": [
+        239,
+        173
+      ],
+      "opacity": 1,
+      "boundsPx": [
+        191,
+        118,
+        102,
+        61
+      ],
+      "order": 7
+    },
+    {
+      "id": "CoffeeFilter",
+      "label": "Folded paper",
+      "file": "coffee-filter.svg",
+      "parent": "BrewingStation",
+      "pivot": [
+        239,
+        128
+      ],
+      "opacity": 1,
+      "boundsPx": [
+        196,
+        120,
+        86,
+        15
+      ],
+      "order": 8
+    },
+    {
+      "id": "DryGrounds",
+      "label": "Dry coffee bed",
+      "file": "dry-grounds.svg",
+      "parent": "BrewingStation",
+      "pivot": [
+        239,
+        129
+      ],
+      "opacity": 1,
+      "boundsPx": [
+        201,
+        123,
+        76,
+        12
+      ],
+      "order": 9
+    },
+    {
+      "id": "WetGrounds",
+      "label": "Saturated coffee bed",
+      "file": "wet-grounds.svg",
+      "parent": "BrewingStation",
+      "pivot": [
+        239,
+        129
+      ],
+      "opacity": 0,
+      "boundsPx": [
+        201,
+        123,
+        76,
+        12
+      ],
+      "order": 10
+    },
+    {
+      "id": "BloomingBubbles",
+      "label": "Foam clusters",
+      "file": "blooming-bubbles.svg",
+      "parent": "BrewingStation",
+      "pivot": [
+        239,
+        129
+      ],
+      "opacity": 0,
+      "boundsPx": [
+        214,
+        125,
+        50,
+        7
+      ],
+      "order": 11
+    },
+    {
+      "id": "WaterStream",
+      "label": "Spout to bed",
+      "file": "water-stream.svg",
+      "parent": "BrewingStation",
+      "pivot": [
+        240.72,
+        52.52
+      ],
+      "opacity": 0,
+      "boundsPx": [
+        237,
+        51,
+        8,
+        79
+      ],
+      "order": 12
+    },
+    {
+      "id": "KettleHandle",
+      "label": "Handle",
+      "file": "kettle-handle.svg",
+      "parent": "Kettle",
+      "pivot": [
+        240.72,
+        52.52
+      ],
+      "opacity": 1,
+      "boundsPx": [
+        400,
+        83,
+        54,
+        89
+      ],
+      "order": 13
+    },
+    {
+      "id": "KettleSpout",
+      "label": "Gooseneck",
+      "file": "kettle-spout.svg",
+      "parent": "Kettle",
+      "pivot": [
+        240.72,
+        52.52
+      ],
+      "opacity": 1,
+      "boundsPx": [
+        236,
+        47,
+        96,
+        125
+      ],
+      "order": 14
+    },
+    {
+      "id": "KettleBody",
+      "label": "Sage enamel",
+      "file": "kettle-body.svg",
+      "parent": "Kettle",
+      "pivot": [
+        240.72,
+        52.52
+      ],
+      "opacity": 1,
+      "boundsPx": [
+        321,
+        84,
+        110,
+        105
+      ],
+      "order": 15
+    },
+    {
+      "id": "KettleLid",
+      "label": "Lid and wood knob",
+      "file": "kettle-lid.svg",
+      "parent": "Kettle",
+      "pivot": [
+        240.72,
+        52.52
+      ],
+      "opacity": 1,
+      "boundsPx": [
+        332,
+        47,
+        86,
+        43
+      ],
+      "order": 16
+    },
+    {
+      "id": "Steam",
+      "label": "Cup vapour and finishing glints",
+      "file": "steam.svg",
+      "parent": "BrewingStation",
+      "pivot": [
+        134,
+        191
+      ],
+      "opacity": 1,
+      "boundsPx": [
+        123,
+        61,
+        170,
+        132
+      ],
+      "order": 17
+    }
+  ],
+  "bindings": {
+    "water": "Number",
+    "seconds": "Number",
+    "stage": "Number",
+    "pouring": "Boolean",
+    "finished": "Boolean",
+    "blooming": "Boolean",
+    "drawdown": "Boolean",
+    "paused": "Boolean"
+  }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+<g id="CoffeeServer">
+<path id="GlassHandle" d="M271 187Q304 184 279 227L269 227" fill="none" stroke="#39372b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="GlassBody" d="M213 177L266 177L277 225Q281 241 264 241L214 241Q197 241 201 225L217 187Z" fill="#fff7de" stroke="#39372b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Reflection" d="M224 195L213 224M258 196L264 196M258 202L264 202" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Collar" d="M214 183L268 183L268 192L214 192Z" fill="#476154" stroke="#39372b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

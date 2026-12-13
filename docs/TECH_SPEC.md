@@ -57,3 +57,16 @@ Measured after production builds with Node gzipSync per file. The local Phase 2 
 | Full dist raw | 2,921,777 | 2,940,934 |
 
 The compressed JS increase is 3,050 bytes. Optional Rive chunks remain unchanged.
+
+## Phase 4A source isolation
+
+The [asset preparation kit](RIVE_ASSET_PREPARATION.md) lives in assets-source/rive/brewing. It has no application imports. The build-time existence check still points only to public/rive/brewing.riv. Keep candidates outside public until reviewed. See the [runtime audit](RIVE_SPEC.md) for view model checks, cleanup timing and the 360 × 260 canvas versus 480 × 300 artwork mismatch.
+
+| Local production measurement | Before preparation | After preparation |
+| --- | ---: | ---: |
+| Entry JS gzip | 30,403 | 30,403 |
+| CSS gzip | 2,835 | 2,835 |
+| HTML gzip | 4,930 | 4,930 |
+| Full dist raw | 2,940,980 | 2,940,980 |
+
+All 25 output paths and SHA-256 hashes matched across clean Astro builds on this checkout. The historical Phase 3 table differs by 46 raw bytes across the inline station and its standalone SVG. This local comparison uses the same checkout and line endings for both builds.

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+<g id="Countertop">
+<path id="CounterEdge" d="M0 191L480 191L480 300L0 300Z" fill="#c68a5e" stroke="none"/>
+<path id="Timber" d="M0 197L480 197L480 297L0 297Z" fill="#e3ac77" stroke="none"/>
+<path id="Grain" d="M0 221L480 221M0 270L480 270M22 280L97 280M54 286L129 286M369 211L449 211M333 289L454 289M5 212L62 212" fill="none" stroke="#be8056" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="PottedPlant">
+<path id="Branches" d="M43 143Q43 97 78 62M43 136Q35 62 -3 43" fill="none" stroke="#39372b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Leaf1" d="M43 139Q14 136 11 104Q39 104 43 139" fill="#567354" stroke="#39372b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vein1" d="M43 139L20 115" fill="none" stroke="#a5b49a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Leaf2" d="M43 134Q40.919 104.92 71.912 96.408Q76.774 123.983 43 134" fill="#567354" stroke="#39372b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vein2" d="M43 134L62.641 107.182" fill="none" stroke="#a5b49a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Leaf3" d="M31 99Q3.133 107.57 -12.132 79.286Q13.642 68.345 31 99" fill="#567354" stroke="#39372b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vein3" d="M31 99L0.451 85.895" fill="none" stroke="#a5b49a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Leaf4" d="M25 85Q5.456 63.366 24.639 37.578Q45.447 56.313 25 85" fill="#567354" stroke="#39372b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vein4" d="M25 85L23.967 51.775" fill="none" stroke="#a5b49a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Leaf5" d="M59 89Q47.098 62.385 73.311 43.787Q87.311 68.036 59 89" fill="#567354" stroke="#39372b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vein5" d="M59 89L68.285 57.081" fill="none" stroke="#a5b49a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Leaf6" d="M69 72Q41.257 63.036 44.976 31.112Q72.364 36.933 69 72" fill="#567354" stroke="#39372b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vein6" d="M69 72L51.492 43.742" fill="none" stroke="#a5b49a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Leaf7" d="M51 110Q70.091 87.965 98.025 103.862Q81.965 126.799 51 110" fill="#567354" stroke="#39372b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vein7" d="M51 110L83.852 104.925" fill="none" stroke="#a5b49a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Planter" d="M9 139L77 139L68 203Q43 210 18 203Z" fill="#b45836" stroke="#39372b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect id="Lip" x="6" y="134" width="74" height="14" rx="4" fill="#e49060" stroke="#39372b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Zigzag" d="M16 167L29 178L43 167L57 178L70 167" fill="none" stroke="#ffce93" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path id="Linen" d="M94 207L369 207L405 279L61 279Z" fill="#f8e8bf" stroke="#39372b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Stripes" d="M111 212L83 273M120 212L94 273M348 212L376 273M339 212L365 273" fill="none" stroke="#b16347" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse id="StationShadow" cx="239" cy="256" rx="94" ry="10" fill="#bc9069" stroke="none"/>
+<g id="Cup">
+<path id="CupHandle" d="M149.06 213.28Q176.32 211.4 150 234.9" fill="none" stroke="#39372b" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Clay" d="M105.82 210.46L151.88 210.46L146.24 241.48Q130.26 248.06 112.4 241.48Z" fill="#ce7950" stroke="#39372b" stroke-width="2.256" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse id="Rim" cx="129.32" cy="210.46" rx="23.5" ry="5.64" fill="#ffeac6" stroke="#39372b" stroke-width="2.256" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="PaintedBand" d="M112.4 222.68L119.92 229.26L128.38 222.68L136.84 229.26L146.24 222.68" fill="none" stroke="#ffeac6" stroke-width="2.256" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="Bean1">
+<ellipse id="Shell1" cx="359.514" cy="246.402" rx="7.04" ry="9.6" transform="rotate(39 359.514 246.402)" fill="#a47856" stroke="#39372b" stroke-width="1.536" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Seam1" d="M373.36 235.2C364.4 240.32 372.08 242.88 363.12 249.28" fill="none" stroke="#fff0ce" stroke-width="1.536" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="Bean2">
+<ellipse id="Shell2" cx="382.159" cy="255.027" rx="5.39" ry="7.35" transform="rotate(39 382.159 255.027)" fill="#a47856" stroke="#39372b" stroke-width="1.176" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Seam2" d="M392.76 246.45C385.9 250.37 391.78 252.33 384.92 257.23" fill="none" stroke="#fff0ce" stroke-width="1.176" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="Bean3">
+<ellipse id="Shell3" cx="345.183" cy="261.252" rx="5.5" ry="7.5" transform="rotate(39 345.183 261.252)" fill="#a47856" stroke="#39372b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Seam3" d="M356 252.5C349 256.5 355 258.5 348 263.5" fill="none" stroke="#fff0ce" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</svg>

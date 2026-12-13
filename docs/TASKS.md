@@ -45,4 +45,14 @@
 - [x] Verify keyboard, visible focus, accessibility names, rapid mouse clicks, touch cancellation, paused Back, hidden tab, reduced motion, low graphics, SVG, guide skip and replay.
 - [x] Play offline in Indonesian with guidance, reaching 225.9 g, 98/100 and 20 gold. Verify a legacy 37 gold becomes 57. Complete an unguided English brew at 3.3 g and 0/100.
 - [x] Abort the second IndexedDB write transaction in the test browser. Check retry visibility, reload recovery, repeated receipt, two entries, best 98, average 49, unchanged balance and confirmed reset.
-- [ ] Review Phase 3 before beginning Phase 4. Physical Android, TalkBack and a real Rive export remain open.
+- [x] Phase 3 completed. Physical Android, TalkBack and a real Rive export remain open.
+
+## Phase 4A — Rive asset preparation
+
+- [x] Audit Phase 3 screenshots, SVG hierarchy, coordinate transforms, eight data fields and installed canvas 2.59.0 types.
+- [x] Prepare 17 self-contained parts, a dry master, a registration preview, source README and JSON manifest.
+- [x] Parse all 19 SVGs and check their frames, unique IDs and external references. Independently reassemble both poses from the parts and match rendered pixels at 960 × 600.
+- [x] Write [manual editor instructions](RIVE_EDITOR_GUIDE.md), [motion keys](RIVE_ANIMATION_SPEC.md), [state layers](RIVE_STATE_MACHINE.md), [asset audit](RIVE_ASSET_PREPARATION.md) and [binding contract](RIVE_SPEC.md).
+- [x] Astro check passed on 36 files with zero diagnostics. All 30 tests passed. Build produced one static page. All 25 dist files matched the pre-change hashes.
+- [x] Chrome offline SVG play reached 224.5 g and 98/100. Legacy 37 gold became 57 and one journal entry survived reload. Rapid touch cancellation, pause, tab visibility and browser Back passed. The offline cache contained no authoring files or Rive runtime payload.
+- [ ] Manual editor import, authoring, export and visual QA remain outstanding. No physical Android or TalkBack verification. Wait for review before further work. Phase 4C requires a genuine runtime export.

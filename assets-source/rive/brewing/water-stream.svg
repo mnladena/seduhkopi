@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+<g id="WaterStream">
+<path id="Flow" d="M238.5 52.52Q239 85 237.7 127Q240.72 130 243.74 127Q242.44 85 242.94 52.52Z" fill="#c9eff5" stroke="#477f89" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="StreamLight" d="M240 60L239.6 117" fill="none" stroke="#fff9ed" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>
