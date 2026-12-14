@@ -90,3 +90,36 @@
 - [x] Cache Auto while online. Resume paused offline, exercise emulated touch cancellation and pours, reload before service, then double-click Serve. Observe one 96-point journal entry, one customer, 19 gold and 135 g. Start a second order, remake, abandon with Back and verify 105 g left.
 - [x] Check keyboard Enter, Escape, focus return, Space press and release, Chrome freeze and thaw, reduced motion, offline resume and confirmed abandonment. Low and reduced paths used SVG. Check visible button, select and input dimensions and horizontal overflow on representative screens at 320, 390, 768 and 1280 px. [Picker](screenshots/phase6-picker.png) · [Tablet](screenshots/phase6-tablet.png) · [Desktop](screenshots/phase6-desktop.png).
 - [ ] Physical Android, TalkBack, native process death and low-end device performance remain unverified. Browser checks used synthetic events and a local worker update. Review [balance risks](ECONOMY_BALANCING.md) before another milestone.
+
+## Phase 7 — Shop management, ready for review
+
+- [x] Four shop levels, six decorations and six equipment displays. [Mobile](screenshots/phase7-mobile.png) · [Furnished shop](screenshots/phase7-level4.png) · [Desktop](screenshots/phase7-desktop.png).
+- [x] npm run check passed on 65 files with zero diagnostics. npm test passed 81 tests across eight files. npm run build generated one static page.
+- [x] Chrome at the production origin root with the network disabled after worker activation. Migrated ten prior customers to ten XP. Double confirmation bought one monstera and one dripper for 180 gold total, leaving 2320. Reload retained both placements. Removing the plant retained ownership. Checked seeded levels, loaded images, control sizes and horizontal overflow across representative 320, 390, 768 and 1280 px views.
+- [x] Chrome emulated touch cancellation stopped pouring with the Rive canvas visible. An active brew resumed after freeze and thaw. A manually paused brew stayed paused across freeze, thaw and offline reload with Low quality and reduced motion. SVG was visible with the canvas hidden at 3.8 g and 0:07.
+- [ ] Physical Android lifecycle, TalkBack, native process death, low-end performance and player feedback remain unverified. Review before further milestones.
+
+### Final acceptance audit
+
+- [x] Fixed a reproducible stale checkpoint overwrite. Reject falling water totals, falling outside-window totals, changes to recorded targets and conflicting snapshots at equal times. An identical incomplete retry remains valid.
+- [x] npm run check passed with zero diagnostics. npm test passed 82 tests in eight files. npm run build generated one page. npm run economy:simulate passed eight scenarios in one selected test. npm run rive:check and npm run customer:check each reported zero errors and warnings. No separate shop script exists.
+- [x] Chrome production root after service worker activation. A second offline tab entered read-only mode and explicitly took control. A forced checkpoint from the hidden previous owner left the ledger unchanged. Returning to that tab showed the read-only notice. Closing the owner and crashing a subsequent renderer both allowed automatic recovery with Web Locks. Explicit takeover worked with Web Locks disabled on the owner.
+- [x] Seeded a completed cup offline and aborted the IndexedDB transaction at the journal write. Gold, journal, customers, economy and room remained unchanged. Double retry recorded one service, one entry, 20 gold and 5 XP. Reload retained the room.
+- [x] Repeated offline shop, layout, Rive, emulated touch cancel, paused freeze and thaw, and SVG recovery checks after the fix. Management focused its heading and exposed labels on item buttons. See [performance](PERFORMANCE_BASELINE.md) and [simulation](ECONOMY_BALANCING.md).
+- [ ] Review against the supplied checklist. No standalone original Phase 7 brief was found in the repository. Physical Android, TalkBack and human playtesting remain open.
+
+## Phase 8A — Animation renderer optimization, pending review
+
+- [x] Reproduced the licensed splash during active timing, including with a warm offline worker. Moved High preview to setup. Gate the clock on a visible station and mounted control. Use SVG for early starts.
+- [x] Native Auto supports eleven station behaviors, server fill, nine portrait behaviors and all six customers. Retain opt-in Rive and static Low and reduced motion. No changes to gameplay rules or save schema.
+- [x] npm run check passed on 67 files with zero diagnostics. npm test passed 85 tests across nine files. npm run build produced one static page. npm run economy:simulate passed. npm run rive:check and npm run customer:check each verified with zero errors or warnings.
+- [x] Production root, fresh Chrome profiles, network disabled after activation. Verified keyboard, rapid input, emulated touch cancellation, manual pause, freeze, thaw, restored visibility, reduced motion, offline order recovery and four viewport widths. Tested 50 Auto cycles and 50 early-start High cycles. See [evidence and videos](ANIMATION_RENDERER_COMPARISON.md).
+- [ ] Physical Android WebView, native process termination, TalkBack, thermal and battery testing remain unverified. Review before another milestone.
+
+## Phase 8B — PWA and offline reliability, pending review
+
+- [x] Verified a 347-file snapshot before changing the shared Phase 7 and 8A worktree. No staging, commit or history rewrite.
+- [x] Stable origin-root manifest, portrait preference, original maskable icons, localized installation help, verified offline status, storage persistence request and repair.
+- [x] npm run check passed with 70 files and zero diagnostics. npm test passed 88 tests in ten files. npm run build generated one static page. npm run economy:simulate passed. npm run rive:check and npm run customer:check each reported zero errors and warnings.
+- [x] Headless Chrome desktop installed and launched the app standalone with the origin unavailable. Separate fresh-process offline restart and reload passed. Verified Practice, Coffee Shop, native blink and pour, inventory, market, management, purchases, paused order recovery, High fallback and warmed High playback. Verified interrupted installation, corrupt and missing files, quota override, injected transaction abort, two-tab takeover, offline activation, old cache cleanup and preserved save records. See [browser scenarios](PWA_SPEC.md) and [measurements](PERFORMANCE_BASELINE.md).
+- [ ] Physical Android installation, TalkBack, real OS eviction, browser-specific storage policies, actual migration blocking, Safari and Firefox remain unverified. Stop for review.

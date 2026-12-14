@@ -1,12 +1,29 @@
 ---
+import Interior from "./Interior.astro";
 import GameButton from './GameButton.astro';
 import GamePanel from './GamePanel.astro';
 import {existsSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
+import {customers} from '../game/customer';
+const faces = customers.map(({id}) => {
+  const source = readFileSync('public/assets/customers/'+id+'.svg','utf8');
+  // Separate the common eye highlights and mouth from the original portrait.
+  const eyes = source.indexOf('<ellipse cx="94" cy="99" rx="4.5"');
+  const mouth = source.indexOf('<path d="M111 121');
+  if (eyes < 0 || mouth < eyes) throw Error('Missing face parts for '+id);
+  return source.slice(0,eyes)+'<g class="eyes">'+source.slice(eyes,mouth)+'</g>'+
+    '<g class="smile">'+source.slice(mouth,source.indexOf('</svg>'))+'</g>'+
+    '<path class="flat" d="M112 123h16" stroke="#392e29" stroke-width="3" stroke-linecap="round"/>'+
+    '<ellipse class="talk" cx="120" cy="124" rx="8" ry="5" fill="#542e27"/></svg>';
+});
 const hasGuest=existsSync('public/rive/customer.riv');
 ---
 <section class="counter">
-  <div class="window">
-    <img x-show="!portraitReady" :src="'/assets/customers/'+order.customer.id+'.svg'" :alt="order.customer.name" width="240" height="216"/>
+  <div class="window"><Interior/>
+    <div class="portrait" role="img" :aria-label="order.customer.name" :data-pose="guestPose"
+      :class="{still:hidden||modal}" x-show="!portraitReady">
+      {faces.map((face,i) => <template x-if={'order.index==='+i}><div set:html={face}/></template>)}
+    </div>
     <canvas x-show="portraitReady" x-init="showGuest($el)" data-rive={hasGuest?'yes':'no'} :aria-label="order.customer.name" width="240" height="216"></canvas>
   </div>
   <GamePanel>
@@ -45,6 +62,7 @@ const hasGuest=existsSync('public/rive/customer.riv');
         <p x-text="t.quality+' '+score+' · '+t.match+' '+evaluation.accuracy+'% · +'+reward+' '+t.gold"></p>
         <p x-show="evaluation.accuracy<100" x-text="t.review+' '+Object.keys(evaluation.checks).filter(k=>!evaluation.checks[k]).map(k=>t[k]).join(', ')"></p>
         <small x-text="t.served+' '+shop.served+' · '+t.average+' '+number(shop.sum/shop.served)"></small>
+        <p class="unlock" role="status" x-text="'+'+earnedXP+' XP · '+t.reputation+(promoted?' · '+t.levelUp+' · '+levels[level-1].name:'')"></p>
         <template x-if="notice"><p class="unlock" role="status" x-text="t.unlocked+' · '+product(notice).name"></p></template>
         <GameButton id="next-guest" @click="nextGuest()" x-text="t.another"/>
         <GameButton class="light" @click="back()" x-text="t.home"/>

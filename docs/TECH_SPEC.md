@@ -81,8 +81,16 @@ Pure TypeScript owns the customer catalog, deterministic tickets, legal transiti
 
 Both typed contracts use the same abortable renderer and local @rive-app/canvas WASM. The counter mounts on its own canvas element after Alpine inserts it. Reuse that player across consecutive visitors. Release it before opening setup. The station is disposed before service. [CustomerVM details](CUSTOMER_RIVE_SPEC.md) cover the rig.
 
-The offline core includes the six small fallback portraits, counter scenery and bilingual dialogue chunk for first offline play. The worker hashes every .riv file and caches it only after a successful integrity-checked request. Warm both renderers online under the active worker for animated offline play. Invalid files retain SVG gameplay.
+The offline core includes the six small fallback portraits, counter scenery and bilingual dialogue chunk for first offline play. The worker hashes every .riv file and caches it only after a successful integrity-checked request. Only High requires warming both Rive assets online for offline Rive playback. Invalid files retain SVG gameplay.
 
 ## Local economy
 
 The pure update function in storage.ts composes the existing journal and shop with economy.ts commands. IndexedDB serializes read, validation and write. The controller saves shop snapshots on input edges and at three simulated second intervals. Rendering and service worker updates own no economy data. The existing core precache covers the new SVGs and bundled product definitions. See [transaction boundaries](ECONOMY_SYSTEM.md).
+
+## Phase 8A graphics
+
+The [renderer architecture](RENDERER_ARCHITECTURE.md) supersedes earlier Auto loading rules. The same v1 settings key accepts auto, high and low. The station and six portraits ship inline. The worker skips their duplicate public files and retains its content hash and optional resource checks. Neither graphics mode nor animation state enters IndexedDB. Order recovery reads the saved Session snapshot before enabling input.
+
+## Phase 8B web delivery
+
+The [PWA specification](PWA_SPEC.md), [offline resource groups](OFFLINE_RELIABILITY.md) and [update lifecycle](UPDATE_STRATEGY.md) supersede earlier caching details. The production-only web controller owns browser installation prompts, service worker registration, online and visibility checks, and optional storage persistence requests. It uses the Alpine controller's abort signal. The browser worker uses release-specific integrity values for core and optional bytes. Root and /index.html share the same HTML response. Save storage remains independent. No native shell or dependency change.

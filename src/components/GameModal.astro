@@ -2,9 +2,9 @@
 import GameButton from './GameButton.astro';
 import RecipeBook from './RecipeBook.astro';
 ---
-<dialog x-ref="dialog" :aria-label="modal==='guide'?t.book:modal==='buy'?t.confirmBuy:modal==='reset'?t.reset:t.abandon" :aria-describedby="modal==='guide'?null:'question'" @cancel.prevent="dismiss()">
+<dialog x-ref="dialog" :aria-label="modal==='guide'?t.book:['collect','buy'].includes(modal)?t.confirmBuy:modal==='reset'?t.reset:t.abandon" :aria-describedby="modal==='guide'?null:'question'" @cancel.prevent="dismiss()">
   <template x-if="modal==='guide'"><RecipeBook/></template>
-  <p id="question" x-show="modal!=='guide'" x-text="modal==='buy'?t.buyOnce+' · '+product(buying).name+' · '+product(buying).price+' '+t.gold+'?':modal==='reset'?t.eraseAll:order?t.leaveOrder+' '+t.noRefund:t.leave"></p>
+  <p id="question" x-show="modal!=='guide'" x-text="modal==='collect'?t.buyOnce+' · '+t[chosen]+' · '+selected.price+' '+t.gold+'?':['collect','buy'].includes(modal)?t.buyOnce+' · '+product(buying).name+' · '+product(buying).price+' '+t.gold+'?':modal==='reset'?t.eraseAll:order?t.leaveOrder+' '+t.noRefund:t.leave"></p>
   <GameButton autofocus @click="dismiss()" x-text="modal==='guide'?t.close:t.cancel"/>
-  <GameButton :class="{danger:modal!=='buy'}" :disabled="!ready" x-show="modal!=='guide'" @click="confirm()" x-text="modal==='buy'?t.confirmBuy:modal==='reset'?t.reset:t.abandon"/>
+  <GameButton :class="{danger:!['collect','buy'].includes(modal)}" :disabled="!ready" x-show="modal!=='guide'" @click="confirm()" x-text="['collect','buy'].includes(modal)?t.confirmBuy:modal==='reset'?t.reset:t.abandon"/>
 </dialog>

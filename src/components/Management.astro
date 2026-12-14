@@ -1,0 +1,44 @@
+---
+import Interior from './Interior.astro'
+import GameButton from './GameButton.astro'
+import GamePanel from './GamePanel.astro'
+---
+<section class="management">
+  <h2 id="manage-title" tabindex="-1" x-text="levels[level-1].name"></h2>
+  <p x-text="t['room'+level]"></p>
+  <Interior/>
+  <div class="standing">
+    <b x-text="t.reputation+' · '+amount(points)+' XP'"></b>
+    <small x-text="t.level+' '+level+'/4'"></small>
+  </div>
+  <progress :value="nextLevel?String(Math.min(points/nextLevel.xp,shop.served/nextLevel.guests)):1" max="1" :aria-label="t.nextLevel"></progress>
+  <small x-text="nextLevel?nextLevel.name+' · '+points+'/'+nextLevel.xp+' XP · '+shop.served+'/'+nextLevel.guests+' '+t.people:t.maxLevel"></small>
+  <small x-show="interior.migrated" x-text="t.legacyXP+' · '+amount(interior.migrated)"></small>
+  <div class="pair">
+    <GameButton id="inventory" class="light" @click="open('inventory')" x-text="t.inventory"/>
+    <GameButton id="market" class="light" @click="open('market')" x-text="t.market"/>
+  </div>
+  <GamePanel>
+    <div class="pair">
+      <template x-for="name in ['decor','gear']" :key="name">
+        <button class="action" :class="{light:name!==category}" :aria-pressed="name===category" :id="name" @click="category=name;choose((name==='decor'?decorations:equipment)[0].id)" x-text="t[name]"></button>
+      </template>
+    </div>
+    <div class="swatches">
+      <template x-for="it in category==='decor'?decorations:equipment" :key="it.id">
+        <button :id="'item-'+it.id" :aria-pressed="chosen===it.id" :aria-label="t[it.id]+' · '+(interior.placed[it.slot]?t.placed:interior.owned.includes(it.id)?t.owned:it.price+' '+t.gold)" @click="choose(it.id)">
+          <img width="46" height="46" :src="'/assets/shop/'+(it.id==='player'?'record':it.id)+'.svg'" alt=""/>
+          <span x-show="interior.owned.includes(it.id)" x-text="interior.placed[it.slot]?'★':'✓'"></span>
+        </button>
+      </template>
+    </div>
+    <div aria-live="polite">
+      <b x-text="t[chosen]+' · '+(onShelf?t.placed:owned?t.owned:selected.price+' '+t.gold)"></b>
+      <p x-text="t[chosen+'Note']"></p>
+      <small x-text="t.collectionHint"></small>
+      <button class="try" x-show="!onShelf" @click="previewing=!previewing" :aria-pressed="previewing" x-text="t.previewItem"></button>
+      <p class="unlock" x-show="message" x-text="t[message]"></p>
+    </div>
+    <GameButton id="place" :disabled="!ready||(!owned&&(level<selected.level||gold<selected.price))" @click="customize()" x-text="owned?(onShelf?t.removeItem:t.displayItem):level<selected.level?t.level+' '+selected.level:gold<selected.price?t.shortGold:t.buy+' · '+selected.price+' '+t.gold"/>
+  </GamePanel>
+</section>

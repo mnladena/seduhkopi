@@ -17,7 +17,14 @@ it.each(["auto", "low", "reduced", "system"])(
   "saves once before the %s finale, even with slow storage",
   async (mode) => {
     vi.stubGlobal("window", new EventTarget());
-    vi.stubGlobal("document", { hidden: false });
+    let width = 0;
+    vi.stubGlobal("document", {
+      hidden: false,
+      querySelector: () => ({ getBoundingClientRect: () => ({ width }) }),
+      getElementById: () => ({}),
+    });
+    vi.stubGlobal("requestAnimationFrame", (fn: () => void) => setTimeout(fn, 16));
+    vi.stubGlobal("cancelAnimationFrame", clearTimeout);
     vi.stubGlobal("matchMedia", () => ({ matches: mode === "system" }));
     vi.stubGlobal("sessionStorage", { setItem: vi.fn() });
     await import("../src/game/brewing");
@@ -42,6 +49,10 @@ it.each(["auto", "low", "reduced", "system"])(
     game.settings.quality = mode === "low" ? "low" : "auto";
     expect(game.simple).toBe(mode !== "auto");
     game.start();
+    vi.advanceTimersByTime(500);
+    expect(game.seconds).toBe(0);
+    expect(game.stationReady).toBe(false);
+    width = 480;
     vi.advanceTimersByTime(55100);
     expect(game.seconds).toBe(165);
     expect(progress).toHaveBeenCalledTimes(1);

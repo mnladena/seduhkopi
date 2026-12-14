@@ -54,7 +54,7 @@ import GameButton from './GameButton.astro'
       <small x-text="t.spending+' '+amount(-economy.events.filter(e=>e.kind==='bought').reduce((n,e)=>n+e.gold,0))+' · '+t.revenue+' '+amount(economy.events.reduce((n,e)=>n+Math.max(0,e.gold),0))+' '+t.gold"></small>
       <ol>
         <template x-for="event in economy.events" :key="event.id">
-          <li x-text="t[event.kind]+(event.bean?' · '+product(event.bean).name:'')+(event.grams?' · '+amount(event.grams)+' g':'')+(event.gold||!event.grams?' · '+amount(event.gold)+' '+t.gold:'')"></li>
+          <li x-text="t[event.kind]+(event.item?' · '+t[event.item]:'')+(event.bean?' · '+product(event.bean).name:'')+(event.grams?' · '+amount(event.grams)+' g':'')+(event.gold||!event.grams?' · '+amount(event.gold)+' '+t.gold:'')"></li>
         </template>
       </ol>
     </details>

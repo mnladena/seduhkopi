@@ -1,3 +1,11 @@
+import { offlineApp } from "./pwa";
+import { graphics, liquidScale, stationPainted } from "./renderer";
+import { item, room, type Id, type Item } from "./ownership";
+import { decorations } from "./decorations";
+import { equipment } from "./equipment";
+import { levels, tier } from "./progression";
+import type { Collect } from "./shopPurchase";
+import type { Placement } from "./customization";
 import Alpine from "alpinejs";
 import {
   duration,
@@ -48,6 +56,7 @@ Alpine.data("brewing", () => {
   const pendingKey = "seduh-kopi.pending.v1";
   let pending: Entry | null = null;
   let finale: ReturnType<typeof setTimeout> | undefined;
+  let pendingFrame = 0;
   let rive: ReturnType<typeof mountRive> | null = null;
   let guest: ReturnType<
     typeof mountRenderer<typeof character.defaults>
@@ -66,6 +75,67 @@ Alpine.data("brewing", () => {
   };
   return {
     ...standard,
+    blocked: false,
+    pwa: offlineApp(),
+    interior: room(),
+    levels,
+    equipment,
+    decorations,
+    item,
+    category: "decor" as "decor" | "gear",
+    chosen: "monstera" as Id,
+    previewing: false,
+    earnedXP: 0,
+    promoted: false,
+    get selected(): Item {
+      return item(this.chosen);
+    },
+    get points(): number {
+      return this.interior.migrated + this.interior.earned;
+    },
+    get level(): number {
+      return tier(this.points, this.shop.served);
+    },
+    get nextLevel(): (typeof levels)[number] | undefined {
+      return levels[this.level];
+    },
+    get onShelf(): boolean {
+      return this.interior.placed[this.selected.slot] === this.chosen;
+    },
+    get owned(): boolean {
+      return this.interior.owned.includes(this.chosen);
+    },
+    get visuals(): Id[] {
+      const ids = Object.values(this.interior.placed) as Id[];
+      if (this.screen === "manage" && this.previewing && !this.onShelf)
+        ids.push(this.chosen);
+      return ids;
+    },
+    choose(id: Id) {
+      this.chosen = id;
+      this.previewing = true;
+      this.message = "";
+    },
+    async customize() {
+      if (!this.ready || this.modal) return;
+      if (!this.owned) {
+        purchaseId = this.transaction;
+        this.ask("collect");
+        return;
+      }
+      if (
+        await this.action({
+          kind: "place",
+          item: this.chosen,
+          slot: this.selected.slot,
+          show: !this.onShelf,
+        })
+      ) {
+        this.previewing = false;
+        this.message = this.onShelf ? "placed" : "owned";
+        this.focus("place");
+      }
+    },
     beans,
     rules,
     product,
@@ -111,12 +181,13 @@ Alpine.data("brewing", () => {
       };
     },
     reflect(data: Save) {
+      this.interior = data.room ?? room(data.shop.served);
       this.gold = data.gold;
       this.economy = data.economy;
       this.shop = data.shop;
       this.journal = data.journal;
     },
-    async action(c: Action) {
+    async action(c: Action | Collect | Placement) {
       if (!this.ready || busy || !this.storageOK) return false;
       busy = true;
       this.ready = false;
@@ -239,6 +310,7 @@ Alpine.data("brewing", () => {
     evaluation: null as ReturnType<typeof evaluate> | null,
     lines: null as typeof import("./dialogue").dialogue | null,
     portraitReady: false,
+    guestPose: 0,
     get speech(): string[] {
       return this.lines && this.order
         ? this.lines[this.settings.locale][this.order.customer.id]
@@ -254,7 +326,7 @@ Alpine.data("brewing", () => {
     },
     showGuest(canvas: HTMLCanvasElement) {
       this.$nextTick(() => {
-        if (!this.order || this.screen !== "counter" || guest || this.simple)
+        if (!this.order || this.screen !== "counter" || guest || this.mode !== "rive")
           return;
 
         if (!canvas.isConnected || canvas.dataset.rive !== "yes") return;
@@ -269,19 +341,12 @@ Alpine.data("brewing", () => {
       });
     },
     animateGuest() {
-      if (this.simple) {
-        this.releasePortrait();
-        return;
-      }
+      this.guestPose = this.phase === "ordering" && !speaking
+        ? 0 : portrait(this.phase, this.evaluation?.satisfaction ?? 0);
+      if (this.mode !== "rive") return this.releasePortrait();
       if (this.order)
         guest?.update(
-          {
-            customer: this.order.index,
-            pose:
-              this.phase === "ordering" && !speaking
-                ? 0
-                : portrait(this.phase, this.evaluation?.satisfaction ?? 0),
-          },
+          { customer: this.order.index, pose: this.guestPose },
           this.hidden || !!this.modal,
         );
     },
@@ -427,7 +492,7 @@ Alpine.data("brewing", () => {
       this.evaluation = null;
     },
     screen: "home" as Screen,
-    modal: "" as "" | "buy" | "guide" | "reset" | "abandon",
+    modal: "" as "" | "collect" | "buy" | "guide" | "reset" | "abandon",
     settings: readSettings(null),
     systemReduced: motion.matches,
     gold: 0,
@@ -449,6 +514,7 @@ Alpine.data("brewing", () => {
     pouring: false,
     stage: 0,
     message: "" as Key | "",
+    stationReady: false,
     riveReady: false,
     completing: false,
     get showCanvas(): boolean {
@@ -457,12 +523,14 @@ Alpine.data("brewing", () => {
     get t(): Record<Key, string> {
       return messages[this.settings.locale];
     },
+    get mode(): ReturnType<typeof graphics> {
+      return graphics(this.settings, this.systemReduced);
+    },
     get simple(): boolean {
-      return (
-        this.settings.reduced ||
-        this.systemReduced ||
-        this.settings.quality === "low"
-      );
+      return this.mode === "static";
+    },
+    get fill(): number {
+      return liquidScale(this.water);
     },
     get running(): boolean {
       return this.screen === "brewing";
@@ -564,6 +632,7 @@ Alpine.data("brewing", () => {
       });
     },
     async init() {
+      if (import.meta.env.PROD && !Capacitor.isNativePlatform()) void this.pwa.start(events.signal, () => this.mode === "rive");
       try {
         this.first = !tutorialSeen(localStorage.getItem(tutorialKey));
         this.settings = readSettings(localStorage.getItem(settingsKey));
@@ -614,8 +683,48 @@ Alpine.data("brewing", () => {
           else this.back();
         });
       }
+
+      window.addEventListener(
+        "readonly",
+        () => {
+          if (this.storageOK) {
+            this.stop();
+            this.releasePortrait();
+            location.reload();
+            return;
+          }
+          this.blocked = true;
+          this.focus("take");
+        },
+        options,
+      );
+      const verify = () => {
+        if (this.storageOK && !document.hidden)
+          void progress(undefined, "check").catch(() => {});
+      };
+      window.addEventListener(
+        "storage",
+        (e) => {
+          if (e.key === "seduh.control") verify();
+        },
+        options,
+      );
+      document.addEventListener("visibilitychange", verify, options);
+      window.addEventListener(
+        "pageshow",
+        (e) => {
+          if (e.persisted) location.reload();
+        },
+        options,
+      );
+      await this.loadGame("claim");
+    },
+    async loadGame(mode: "claim" | "take") {
+      this.ready = false;
       try {
-        const data = await progress();
+        const data = await progress(undefined, mode);
+        this.blocked = false;
+        this.message = "";
         this.storageOK = true;
         this.reflect(data);
         if (data.invalid) this.message = "storage";
@@ -642,14 +751,16 @@ Alpine.data("brewing", () => {
         if (!target) return;
         // Alpine can reveal the HUD on the next frame after it inserts the controls.
         if (target.offsetHeight) target.focus();
-        else requestAnimationFrame(() => {
-          if (target.isConnected && document.activeElement === document.body)
-            target.focus();
-        });
+        else
+          requestAnimationFrame(() => {
+            if (target.isConnected && document.activeElement === document.body)
+              target.focus();
+          });
       });
     },
     open(
       screen:
+        | "manage"
         | "market"
         | "inventory"
         | "recovery"
@@ -665,6 +776,7 @@ Alpine.data("brewing", () => {
       }
       this.guided = false;
       this.message = this.storageOK ? "" : "storage";
+      this.previewing = false;
       this.screen = screen;
       this.focus(screen === "setup" ? "dose" : screen + "-title");
     },
@@ -688,11 +800,12 @@ Alpine.data("brewing", () => {
         history.back();
         return;
       }
+      this.stop();
       this.leaveCounter();
       this.screen = "home";
       this.focus(returnFocus);
     },
-    ask(kind: "buy" | "guide" | "abandon" | "reset") {
+    ask(kind: "collect" | "buy" | "guide" | "abandon" | "reset") {
       this.modal = kind;
       this.sync();
       if (!this.modal) return;
@@ -705,7 +818,8 @@ Alpine.data("brewing", () => {
       (this.$refs.dialog as HTMLDialogElement).close();
       this.modal = "";
       this.sync();
-      if (previous === "buy") this.focus("buy-" + this.buying);
+      if (previous === "collect") this.focus("place");
+      else if (previous === "buy") this.focus("buy-" + this.buying);
       else if (this.screen === "counter") this.focus("serve");
       else if (this.screen === "setup" && previous === "abandon")
         this.focus("dose");
@@ -715,6 +829,18 @@ Alpine.data("brewing", () => {
     },
     async confirm() {
       const kind = this.modal;
+      if (kind === "collect") {
+        const selected = this.chosen;
+        this.dismiss();
+        if (
+          await this.action({ kind: "collect", id: purchaseId, item: selected })
+        ) {
+          this.previewing = false;
+          this.message = "bought";
+        }
+        this.focus("place");
+        return;
+      }
       if (kind === "buy") {
         const bean = this.buying;
         this.dismiss();
@@ -742,7 +868,7 @@ Alpine.data("brewing", () => {
         this.ready = false;
         try {
           const data = await progress("reset");
-          this.economy = data.economy;
+          this.reflect(data);
           this.storageOK = true;
           this.choice = "gayo";
           this.notice = "";
@@ -786,7 +912,19 @@ Alpine.data("brewing", () => {
       Object.assign(this, draft.recipe);
       this.launch(fresh, false);
     },
+    previewStation(canvas: HTMLCanvasElement) {
+      if (this.screen !== "setup" || this.phase === "brewing" || this.mode !== "rive" ||
+          !useRive(canvas.dataset.rive === "yes", this.simple) || rive) return;
+      rive = mountRive(canvas, (value) => {
+        this.riveReady = value;
+      });
+    },
     launch(fresh: Session, paused: boolean) {
+      // Choose once. A late optional load must never replace an active pour.
+      if (rive && (!this.riveReady || !stationPainted(this.$refs.canvas as HTMLCanvasElement))) {
+        rive.cleanup();
+        rive = null;
+      }
       this.paused = paused;
       lastSave = fresh.seconds;
       this.best = false;
@@ -794,19 +932,25 @@ Alpine.data("brewing", () => {
       if (this.first && !this.guided) this.tutorial();
       engine = fresh;
       this.screen = "brewing";
-      this.stage = this.water = this.seconds = 0;
+      this.stage = fresh.visual.stage;
+      this.water = fresh.water;
+      this.seconds = fresh.seconds;
       if (this.message === "cleared") this.message = "";
-      this.focus(paused ? "pause" : "pour");
       window.addEventListener("beforeunload", warn);
-      this.sync();
-      const canvas = (this.$refs.canvas ??
-        document.querySelector(".station canvas")) as HTMLCanvasElement | null;
-      if (canvas && useRive(canvas.dataset.rive === "yes", this.simple)) {
-        rive = mountRive(canvas, (value) => {
-          this.riveReady = value;
-        });
-        rive.update(engine.visual);
-      }
+      // Wait for Alpine to insert the controls and for a visible station frame.
+      const begin = () => {
+        if (engine !== fresh) return;
+        const visual = document.querySelector(this.showCanvas ? ".station canvas" : ".station svg");
+        if (!visual?.getBoundingClientRect().width || !document.getElementById("pour")) {
+          pendingFrame = requestAnimationFrame(begin);
+          return;
+        }
+        pendingFrame = 0;
+        this.stationReady = true;
+        this.sync();
+        this.focus(paused ? "pause" : "pour");
+      };
+      pendingFrame = requestAnimationFrame(begin);
     },
     sync(inactive = false) {
       this.hidden = inactive || document.hidden;
@@ -814,7 +958,14 @@ Alpine.data("brewing", () => {
       if (this.completing && (this.hidden || this.simple)) return this.result();
       pointer = null;
       clearInterval(timer);
-      if (!engine) return;
+      if (this.simple && rive) {
+        rive.cleanup();
+        rive = null;
+      }
+      if (!engine || pendingFrame) {
+        rive?.suspend(this.hidden || !!this.modal);
+        return;
+      }
       const paused = !!(
         inactive ||
         document.hidden ||
@@ -823,11 +974,6 @@ Alpine.data("brewing", () => {
       );
       this.tick(false, paused);
       if (!engine) return;
-      if (this.simple) {
-        rive?.cleanup();
-        rive = null;
-        this.riveReady = false;
-      }
       if (paused) return;
 
       timer = setInterval(() => this.tick(), 100);
@@ -924,12 +1070,16 @@ Alpine.data("brewing", () => {
       if (!pending || !this.ready) return;
       this.ready = false;
       try {
+        const old = this.level,
+          points = this.points;
         const before = this.shop.served;
         const data = await progress(pending);
         this.notice =
           beans.find((b) => b.unlock > before && b.unlock <= data.shop.served)
             ?.id ?? "";
         this.reflect(data);
+        this.earnedXP = this.points - points;
+        this.promoted = this.level > old;
         this.best = data.best;
         if (this.phase === "saving" && this.order) {
           this.go("reaction");
@@ -952,6 +1102,9 @@ Alpine.data("brewing", () => {
       else if (this.finished) this.focus("again");
     },
     stop(keepFinalFrame = false) {
+      if (pendingFrame) cancelAnimationFrame(pendingFrame);
+      pendingFrame = 0;
+      this.stationReady = false;
       clearTimeout(finale);
       this.completing = false;
       engine = null;
@@ -999,11 +1152,3 @@ Alpine.data("brewing", () => {
   };
 });
 Alpine.start();
-if (
-  !Capacitor.isNativePlatform() &&
-  import.meta.env.PROD &&
-  "serviceWorker" in navigator
-)
-  window.addEventListener("load", () => {
-    void navigator.serviceWorker.register("/sw.js").catch(console.warn);
-  });

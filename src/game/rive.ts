@@ -1,7 +1,6 @@
-import type { Session } from "./play";
+import type { Renderer, StationFrame as Visual } from "./renderer";
 import type { Rive } from "@rive-app/canvas";
 
-type Visual = Session["visual"];
 const defaults: Visual = {
   water: 0,
   seconds: 0,
@@ -84,7 +83,7 @@ export function mountRenderer<T extends object>(
   canvas: HTMLCanvasElement,
   ready: (value: boolean) => void,
   spec: Contract<T>,
-) {
+): Renderer<T> {
   const controller = new AbortController();
   const { signal } = controller;
   let instance: Rive | undefined;
@@ -105,6 +104,7 @@ export function mountRenderer<T extends object>(
   }
   function fail(error: unknown) {
     if (signal.aborted) return;
+    globalThis.dispatchEvent?.(new Event("rive-unavailable"));
     console.warn(spec.artboard + " using SVG", error);
     cleanup();
   }
@@ -182,5 +182,5 @@ export function mountRenderer<T extends object>(
     });
   }
   void load().catch(fail);
-  return { update, cleanup };
+  return { update, suspend: (value) => update(latest, value), cleanup };
 }

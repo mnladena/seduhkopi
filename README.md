@@ -25,13 +25,13 @@ See the [brewing rules](docs/BREWING_SPEC.md), [score calculation](docs/SCORING_
 
 See [navigation](docs/NAVIGATION_SPEC.md), [localization](docs/LOCALIZATION.md) and the [Home screen](docs/screenshots/phase2-home-390.png).
 
-The station loads [local Rive animation](docs/RIVE_SPEC.md#phase-4b-local-export) with SVG fallback. Rebuild after changing the export. Android packages `dist` without registering the worker. No native project is included.
+Auto animates the inline SVG station. High requests the [local Rive export](docs/RIVE_SPEC.md#phase-4b-local-export) during setup. Rebuild after changing the export. Android packages `dist` without registering the worker. No native project is included.
 
 See [brand](docs/BRAND_GUIDELINES.md), [design](docs/GDD.md), [architecture](docs/TECH_SPEC.md), [Android](docs/CAPACITOR.md), [roadmap](docs/ROADMAP.md) and [tasks](docs/TASKS.md).
 
 ## Animated brewing
 
-Auto loads local Rive assets on the first online brew. Brew once under the active service worker to warm animation playback for offline use. The SVG station also works offline after the core installation. Low graphics and reduced motion use SVG. No CLI or authentication is required to build the committed game.
+Auto works offline after core installation. Low and reduced motion retain static SVG feedback. High can show the Rive intro in setup and at the counter. Starting before the preview is ready keeps SVG for that brew. No CLI or account is needed for the normal build. See [renderer architecture](docs/RENDERER_ARCHITECTURE.md).
 
 See [runtime behavior](docs/RIVE_RUNTIME_INTEGRATION.md), [CLI authoring](docs/RIVE_CLI_WORKFLOW.md), [local export](docs/RIVE_BUILD_GUIDE.md), [performance](docs/PERFORMANCE_BASELINE.md) and [recorded gameplay](docs/screenshots/phase4c-pour.webm).
 
@@ -46,3 +46,11 @@ Choose Open coffee shop to meet Ardi, Nisa, Pak Budi, Maya, Raka and Dimas. Acce
 Start with 150 g Aceh Gayo. Visit Inventory to check grams and recent transactions. Coffee Market sells 100 g packs for earned gold. Unlock more origins by serving guests. Shop Start uses the chosen dose, including remakes. Choose Resume order after a reload. Practice remains free and pays the original reward. Run `npm run economy:simulate` for deterministic balance scenarios.
 
 [Economy](docs/ECONOMY_SYSTEM.md) · [Stock](docs/INVENTORY_SYSTEM.md) · [Collection](docs/COFFEE_CATALOG.md) · [Recovery](docs/ACTIVE_ORDER_RECOVERY.md) · [Simulation](docs/ECONOMY_BALANCING.md)
+
+## Install and play offline
+
+Serve the production build at the origin root over HTTPS or localhost. On Home, open **Pasang & main luring** or **Install & play offline**. Wait for **Siap dimainkan luring** or **Ready for offline play** before disconnecting. The first visit needs a network connection. Install from the button when offered or use the browser instructions.
+
+Close all tabs and installed windows after saving to activate a waiting update. Reopen to continue. If the download is incomplete, reconnect and run the repair control on Home. Clearing browser data can erase progress.
+
+See [installation and Chrome test commands](docs/PWA_SPEC.md), [offline recovery](docs/OFFLINE_RELIABILITY.md) and [safe updates](docs/UPDATE_STRATEGY.md).

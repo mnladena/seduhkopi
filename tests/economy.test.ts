@@ -10,6 +10,9 @@ import { standard, windows, duration } from "../src/game/brew";
 import { resume, snapshot } from "../src/game/active";
 import { migrate } from "../src/game/migration";
 import { needsRelief } from "../src/game/market";
+import { xp } from "../src/game/reputation";
+import { items } from "../src/game/ownership";
+import { tier } from "../src/game/progression";
 function init(gold = 0): Save {
   return {
     gold,
@@ -166,12 +169,35 @@ test("paid snapshot survives closure without wall time or held pour", () => {
   ).toThrow();
   expect(() => resume({ ...a, cup: { ...snapshot(b), water: -1 } })).toThrow();
 });
+test("checkpoints cannot rewind elapsed time, water, penalties or recorded targets", () => {
+  const s = start(accept(init()));
+  const a = s.economy.active!;
+  const brew = resume(a);
+  brew.pouring = true;
+  brew.tick(12);
+  const cup = snapshot(brew);
+  expect(cup.outside).toBeGreaterThan(0);
+  expect(cup.checkpoints.length).toBeGreaterThan(0);
+  const cmd = { kind: "checkpoint", id: a.attempt, cup } as const;
+  const saved = update(s, cmd);
+  expect(update(saved, cmd)).toEqual(saved);
+  for (const patch of [
+    { seconds: 11 },
+    { water: cup.water - 1 },
+    { seconds: 13, outside: 0 },
+    { seconds: 13, checkpoints: [1] },
+    { water: cup.water + 1 },
+  ]) {
+    expect(() => update(saved, { ...cmd, cup: { ...cup, ...patch } })).toThrow("Stale checkpoint");
+  }
+});
 test("completed service retry commits one reward, one customer and one record", () => {
   const s = structuredClone(finish(start(accept(init())))),
     r = receipt(s);
   expect(() => update(s, { ...r, score: 0 })).toThrow();
   expect(s.gold).toBe(0);
   const next = update(s, r);
+  expect(next.room?.earned).toBe(xp(next.shop.recent[0].satisfaction));
   expect(update(next, r)).toEqual(next);
   expect(() => acceptDuplicate(next)).toThrow();
   function acceptDuplicate(state: Save) {
@@ -193,6 +219,7 @@ test("practice income leaves parked order and stock untouched", () => {
   const s = start(accept(init()));
   const p = update(s, { at: 1, id: "free", score: 100, water: 225 });
   expect(p.gold).toBe(20);
+  expect(p.room).toEqual(s.room);
   expect(p.economy.active).toEqual(s.economy.active);
   expect(p.economy.stock).toEqual(s.economy.stock);
 });
@@ -210,6 +237,7 @@ test("relief caps stock and reset invalidates pending purchases", () => {
 test("economy simulation", () => {
   for (const mode of [
     "standard",
+    "furnish",
     "poor",
     "premium25",
     "small10",
@@ -265,6 +293,20 @@ test("economy simulation", () => {
       }
       revenue +=
         s.economy.events[0].kind === "income" ? s.economy.events[0].gold : 0;
+      if (mode === "furnish") {
+        const room = s.room!;
+        const level = tier(room.earned, s.shop.served);
+        // Buy the cheapest available display and reserve one Gayo refill.
+        const choice = items
+          .filter((item) => item.level <= level && !room.owned.includes(item.id))
+          .sort((a, b) => a.price - b.price)[0];
+        if (choice && s.gold >= choice.price + 40) {
+          s = update(s, { kind: "collect", item: choice.id, id: id(s) });
+          expense += choice.price;
+        }
+        if ([10, 50, 100].includes(i))
+          console.log("shop XP, level, owned", room.earned, level, s.room!.owned.length);
+      }
       expect(s.gold).toBe(opening + revenue - expense);
       expect(s.gold).toBeGreaterThanOrEqual(0);
       if ([10, 50, 100].includes(i))
