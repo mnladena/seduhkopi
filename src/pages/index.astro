@@ -1,4 +1,5 @@
 ---
+import Management from "../components/Management.astro";
 import { existsSync } from 'node:fs';
 import GameShell from '../components/GameShell.astro';
 import GameButton from '../components/GameButton.astro';
@@ -34,7 +35,10 @@ const hasRive = existsSync('public/rive/brewing.riv');
 </head>
 <body>
 <GameShell>
+  <template x-if="blocked"><GamePanel><p role="alert" x-text="t.readOnly"></p><GameButton id="take" @click="loadGame('take')" :disabled="!ready" x-text="t.take"/></GamePanel></template>
+  <div class="game-content" :inert="blocked" x-show="!blocked">
   <GameHeader/>
+  <template x-if="screen==='manage'"><Management/></template>
   <template x-if="screen==='home'"><Home/></template>
   <template x-if="screen==='market'||screen==='inventory'"><BeanShelf/></template>
   <template x-if="screen==='recovery'&&current"><Recovery/></template>
@@ -47,11 +51,11 @@ const hasRive = existsSync('public/rive/brewing.riv');
     <Journal/>
   </GamePanel></template>
   <template x-if="screen==='setup'||running||finished">
-    <div class="station" :class="{active:running, complete:completing, wet:water>0 && screen!=='setup', pouring, draining:stage===7, still:paused||modal||hidden}">
+    <div class="station" :style="{'--fill':screen==='setup'?0:fill}" :class="{native:!showCanvas, bloom:stage===0, active:running, complete:completing, wet:water>0 && screen!=='setup', pouring, draining:stage===7, still:paused||modal||hidden}">
       <div role="img" :aria-label="t.station" x-show="!showCanvas" set:html={station}></div>
-      <canvas data-rive={hasRive ? "yes" : "no"} :aria-label="t.station" x-ref="canvas" width="480" height="300" x-show="showCanvas"></canvas>
+      <canvas data-rive={hasRive ? "yes" : "no"} :aria-label="t.station" x-ref="canvas" x-init="previewStation($el)" width="480" height="300" x-show="showCanvas"></canvas>
       <div class="drop" x-show="running && !completing && water>0 && !showCanvas"></div>
-      <div class="stream" x-show="pouring && !showCanvas"></div>
+      <div class="stream" x-show="!showCanvas"></div>
     </div>
   </template>
   <template x-if="screen==='setup'"><RecipeCard/></template>
@@ -67,6 +71,7 @@ const hasRive = existsSync('public/rive/brewing.riv');
   <GameButton x-show="unsaved" id="save" :disabled="!ready" @click="save()" x-text="t.saveAgain"/>
   <GameToast/>
   <GameModal/>
+</div>
 </GameShell>
 <script>import "../game/brewing";</script>
 </body>

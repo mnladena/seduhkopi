@@ -57,3 +57,38 @@ Node gzipSync on each emitted file, bytes. Full uncompressed dist grew from 3,05
 | HTML | 5,948 | 7,409 | 1,461 |
 
 Entry includes recovery, validation and bilingual catalog data needed offline. Dialogue remains split at 1,337 gzip bytes. The lazy Rive JS is 101,645 gzip bytes. Brewing and customer exports remain 31,631 and 39,075 raw bytes. No extra renderer, runtime dependency or WASM variant. These sizes do not predict device performance.
+
+## Phase 7 acceptance build
+
+Measured with Node gzipSync per emitted file. Full dist was 3,107,928 bytes, up 29,111 from Phase 6.
+
+| Resource | Phase 6 bytes | Phase 7 bytes | Change |
+|---|---:|---:|---:|
+| Entry JS gzip | 38,810 | 42,281 | +3,471 |
+| CSS gzip | 3,484 | 3,909 | +425 |
+| HTML gzip | 7,409 | 8,391 | +982 |
+| Brewing Rive raw | 31,631 | 31,631 | 0 |
+| Customer Rive raw | 39,075 | 39,075 | 0 |
+
+The 16 public shop SVGs total 13,590 raw bytes and 5,188 gzip bytes. Editable copies live under assets-source/shop. Separate gzip sizes are 1,337 bytes for dialogue, 101,645 for Rive JS, 79 for its URL module and 1,014,917 for WASM. The worker precaches dialogue. It fetches Rive resources on demand.
+
+Fresh headless Chrome profile, localhost root, gzip server with no-store HTTP responses. Navigation and resource timing recorded 11 Home responses with 57,490 encoded body bytes and 60,790 transfer bytes including Chrome's header estimate. The server recorded 68 responses totaling 137,625 gzip body bytes through worker installation, including repeat requests. Management added no server requests. Neither screen requested Rive JS, WASM or .riv files.
+
+Cache Storage held 56 responses totaling 223,020 decoded body bytes before opening the counter. After the customer and brewing renderers loaded it held 61 responses totaling 3,104,564 bytes. These counts exclude browser metadata and IndexedDB.
+
+## Phase 8A production build
+
+Node gzipSync per emitted file, bytes. Full dist was 3,131,235 bytes. Review screenshots and videos stay outside dist.
+
+| Resource | Phase 7 gzip | Phase 8A gzip |
+|---|---:|---:|
+| Entry JS | 42,281 | 42,783 |
+| CSS | 3,909 | 4,726 |
+| HTML | 8,391 | 10,830 |
+| Dialogue | 1,337 | 1,337 |
+| Optional Rive JS and URL module | 101,724 | 101,724 |
+| Optional WASM | 1,014,917 | 1,014,917 |
+
+The station SVG is 5,854 raw bytes and 1,906 compressed on its own. It and the six customer portraits are included in HTML. No additional animation library ships. Brewing and customer exports remain 31,631 and 39,075 bytes raw, 11,335 and 11,357 gzip. Auto transferred zero optional animation bytes. Loading both Rive players adds 1,139,333 gzip body bytes including WASM.
+
+Fresh Chrome Home used 61,248 encoded body bytes and 64,548 reported transfer bytes, up 3,758 bytes from Phase 7. Through worker installation the local server recorded 61 responses and 139,217 gzip body bytes including repeat requests. Core Cache Storage held 49 decoded responses totaling 224,096 bytes. After both Rive players loaded it held 54 totaling 3,105,640 bytes. These figures exclude IndexedDB and browser metadata. See [timing, heap and limitations](ANIMATION_RENDERER_COMPARISON.md).

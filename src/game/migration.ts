@@ -1,3 +1,4 @@
+import { item } from "./ownership";
 import { beans, product, rules } from "./catalog";
 import { natural } from "./inventory";
 import { starter, type Economy } from "./economy";
@@ -16,6 +17,7 @@ export function migrate(raw: unknown, epoch: number, visits: number): Economy {
     !e.events.every(
       (m, i) =>
         m?.id === epoch + ":" + (e.sequence - i) &&
+        (m.item === undefined || item(m.item)) &&
         Number.isSafeInteger(m.gold) &&
         Number.isSafeInteger(m.grams) &&
         ["starter", "bought", "used", "income", "relief"].includes(m.kind) &&

@@ -1,3 +1,8 @@
+import { collect, type Collect } from "./shopPurchase";
+import { place, type Placement } from "./customization";
+import { room, readRoom, type Room } from "./ownership";
+import { xp } from "./reputation";
+import { fence, announce,prepare } from "./coordination";
 import { migrate } from "./migration";
 import {
   transact,
@@ -49,9 +54,42 @@ export function applyChange(
   const { id, at, score, water } = change;
   return { ...record(gold, journal, { id, at, score, water }), shop: next };
 }
-export type Save = Progress & { economy: Economy };
-export type Command = Entry | "reset" | "visit" | Action;
+export type Save = Progress & { economy: Economy; room?: Room };
+export type Command = Entry | "reset" | "visit" | Action | Collect | Placement;
 export function update(data: Save, change?: Command): Save {
+  const r = data.room ?? room(data.shop.served);
+  if (change === "reset") return { ...apply(data, change), room: room() };
+  if (change && typeof change === "object" && "kind" in change) {
+    if (change.kind === "place") return { ...data, room: place(r, change) };
+    if (change.kind === "collect")
+      return {
+        ...data,
+        ...collect(
+          r,
+          data.economy,
+          data.gold,
+          data.shop.served,
+          data.journal.epoch,
+          change,
+        ),
+      };
+  }
+  const next = apply(
+    data,
+    change as Exclude<Command, Collect | Placement> | undefined,
+  );
+  return {
+    ...next,
+    room:
+      next.shop.served > data.shop.served
+        ? { ...r, earned: r.earned + xp(next.shop.recent[0].satisfaction) }
+        : r,
+  };
+}
+function apply(
+  data: Save,
+  change?: Exclude<Command, Collect | Placement>,
+): Save {
   const { journal, shop, gold, economy: e } = data;
   if (!change) return data;
   if (change === "reset") {
@@ -114,12 +152,18 @@ export function update(data: Save, change?: Command): Save {
   return { ...next, economy };
 }
 // Read and apply each reward in one transaction, including across tabs.
-export async function progress(change?: Command) {
+export async function progress(
+  change?: Command,
+  mode?: "claim" | "take" | "check",
+) {
   const db = await open();
+  const claim=mode==="claim"||mode==="take"?await prepare(db,mode==="take"):undefined;let committed=false;
   try {
     return await new Promise<Save>((resolve, reject) => {
       const tx = db.transaction("save", "readwrite");
       const store = tx.objectStore("save");
+      const decor = store.get("room");
+      const owner = store.get("controller");
       const gold = store.get("gold"),
         history = store.get("journal"),
         guests = store.get("customers"),
@@ -127,6 +171,12 @@ export async function progress(change?: Command) {
       let result: Save;
       ledger.onsuccess = () => {
         try {
+          if (!fence(store, owner.result, claim)) {
+            
+            window.dispatchEvent(new Event("readonly"));
+            tx.abort();
+            return;
+          }
           const journal =
             change === "reset"
               ? emptyJournal(
@@ -142,8 +192,13 @@ export async function progress(change?: Command) {
             journal.epoch,
             shop.encounters,
           );
+          const interior = readRoom(
+            change === "reset" ? undefined : decor.result,
+            shop.served,
+          );
           result = update(
             {
+              room: interior,
               gold: validGold(gold.result),
               journal,
               shop,
@@ -152,6 +207,8 @@ export async function progress(change?: Command) {
             },
             change,
           );
+          if (result.room !== interior || decor.result === undefined)
+            store.put(result.room, "room");
           if (result.economy !== economy || ledger.result === undefined)
             store.put(result.economy, "economy");
           if (change === "reset" || result.gold !== validGold(gold.result))
@@ -166,10 +223,13 @@ export async function progress(change?: Command) {
           }
         }
       };
-      tx.oncomplete = () => resolve(result);
+      tx.oncomplete = () => {
+        committed=true;if(claim)announce(claim);
+        resolve(result);
+      };
       tx.onabort = () => reject(tx.error);
     });
   } finally {
-    db.close();
+    if(!committed)claim?.release();db.close();
   }
 }

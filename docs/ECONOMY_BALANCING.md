@@ -34,3 +34,15 @@ Start with 150 g Gayo and zero gold except for premium, which starts with 10,000
 - Practice submits perfect journal entries. Unlimited free gold makes it the fastest way to accumulate gold at equal quality. It cannot unlock products. The existing reward rule is unchanged.
 
 Gayo minimizes spend at equal quality. Premium products offer collection value only. Relief can subsidize repeated weak cups, but cannot stack. Test these incentives before proposing any balance changes.
+
+## Phase 7 furnishing simulation
+
+The furnish scenario follows standard service and buys at most one display after each sale. It selects the cheapest unlocked unowned item and reserves 40 gold for Gayo. Purchases include beans and displays.
+
+| Served | XP | Level | Owned | Revenue | Purchases | Gold | Stock g | Relief |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 10 | 50 | 2 | 2 | 200 | 150 | 50 | 0 | 0 |
+| 50 | 250 | 3 | 6 | 1,000 | 880 | 120 | 0 | 0 |
+| 100 | 500 | 4 | 9 | 2,000 | 1,810 | 190 | 50 | 0 |
+
+At 100 perfect services, 560 gold went to beans and 1,250 to displays. The guest requirement kept the shop at level 3 after 50 services despite reaching 250 XP. Playtest affordability with less accurate pours before changing prices.

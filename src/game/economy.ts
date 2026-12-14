@@ -14,6 +14,7 @@ import { orderFor } from "./customer";
 import { unlocked } from "./unlocks";
 
 export type Movement = {
+  item?: import("./ownership").Id;
   id: string;
   kind: "starter" | "bought" | "used" | "income" | "relief";
   bean: Bean | null;
@@ -130,7 +131,17 @@ export function transact(
       }
     }
     if (c.kind === "checkpoint") {
-      if (!a.cup || a.cup.seconds === duration || c.cup.seconds < a.cup.seconds)
+      const previous = a.cup;
+      if (
+        !previous ||
+        previous.seconds === duration ||
+        c.cup.seconds < previous.seconds ||
+        c.cup.water < previous.water ||
+        c.cup.outside < previous.outside ||
+        previous.checkpoints.some((value, i) => c.cup.checkpoints[i] !== value) ||
+        (c.cup.seconds === previous.seconds &&
+          (c.cup.water !== previous.water || c.cup.outside !== previous.outside))
+      )
         throw Error("Stale checkpoint");
       next = { ...e, active: { ...a, cup: c.cup } };
     }

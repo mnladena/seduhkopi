@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<g id="grinder" stroke="#593e30" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 5H51L42 25H20Z" fill="#bc936f"/>
+<rect x="10" y="3" width="43" height="6" fill="#593e30" rx="3"/>
+<rect x="15" y="23" width="33" height="15" fill="#bc5f43" rx="3"/>
+<rect x="19" y="38" width="25" height="19" fill="#fff1d7" rx="3"/>
+<circle cx="32" cy="30" r="5" fill="#e6b25f"/>
+<rect x="12" y="54" width="40" height="5" fill="#593e30" rx="3"/>
+</g>
+</svg>

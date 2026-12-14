@@ -13,6 +13,8 @@ const optional = {};
 for (const path of paths) {
   const content = await readFile(join("dist", path));
   hash.update(path).update(content);
+  // The production page already contains the station and all six portraits.
+  if (path === "assets/station.svg" || path.startsWith("assets/customers/")) continue;
   if (path === "sw.js" || path === "index.html" || path === "rive/README.txt")
     continue;
   if (

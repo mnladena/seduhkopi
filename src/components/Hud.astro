@@ -15,7 +15,7 @@ import {duration,goal} from '../game/brew';
   </div>
   <ProgressBar label="t.phase" max={1} value="stageProgress"/>
   <div class="pair" x-show="!completing">
-    <GameButton id="pour" class="pour" :aria-pressed="pouring" :disabled="paused"
+    <GameButton id="pour" class="pour" :aria-pressed="pouring" :disabled="paused||!stationReady"
       @pointerdown.prevent="hold($event)" @pointerup="release($event)"
       @pointercancel="release($event)" @lostpointercapture="release($event)"
       @contextmenu.prevent="release()" @blur.window="release()" @keydown.space.prevent="hold($event)"

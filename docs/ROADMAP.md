@@ -36,7 +36,15 @@ Six original guests, deterministic V60 orders, serving, reactions and bounded pr
 
 Six products, stock, atomic purchases and brewing receipts, offline ticket recovery and [economy simulations](ECONOMY_BALANCING.md). Awaiting review.
 
-## Phase 7 proposal — Playtesting and device validation
+## Phase 7 — Shop management, pending review
+
+Manage decorations and equipment, earn reputation through service and unlock four shop levels. See the [save rules](SAVE_SCHEMA.md) and [verification results](TASKS.md).
+
+## Phase 8A ? Animation renderer evaluation, pending review
+
+Auto uses native SVG. High retains opt-in Rive previews. See the [measurement report](ANIMATION_RENDERER_COMPARISON.md). The next decision depends on physical WebView testing and visual review.
+
+## Proposed playtesting and device validation
 
 Observe low-stock recovery, Practice income and the appeal of more expensive beans before adjusting any rules.
 
@@ -46,7 +54,7 @@ Validate touch, safe areas, backgrounding, cold launch and performance on low-en
 
 ## Later candidates
 
-- Scope shop progression separately after playtesting the brew loop.
+- Review shop progression costs and unlock timing after playtesting the brew loop.
 - Confirm Android identity, signing and release requirements before distribution.
 
 Each milestone requires its own scope and approval.

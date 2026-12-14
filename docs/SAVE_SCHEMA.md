@@ -30,3 +30,16 @@ In Practice the existing commit point is simulation completion. In Shop the comp
 Keep brew-bloom v1 and the save store. A missing economy key is the legacy or first-run case. In the same serialized transaction create version 1 with starter true, selected gayo, integer stock by product ID, sequence 1, starter movement and active null. A failed transaction leaves the key absent for retry. A malformed existing record fails closed. No database recreation or preference change occurs.
 
 Events retain the latest 40 unique epoch and sequence pairs with kind, optional bean, grams and gold. Sequence continues after eviction. Served totals derive collection status. Active holds the order ID, visit, draft ID, recipe, bean, guided flag, attempt token and optional cup snapshot. The pending receipt carries the attempt for service validation. Reset replaces progression in one transaction with a fresh epoch and one new starter allocation. See [recovery](ACTIVE_ORDER_RECOVERY.md).
+
+## Phase 7 shop management
+
+The IndexedDB save store holds a version 1 room record. A missing record starts with one migrated XP per previously served guest. New service awards 1 through 5 XP at satisfaction thresholds of 0, 40, 60, 80 and 90. Practice leaves reputation unchanged.
+
+| Shop | Minimum XP | Guests served |
+| --- | ---: | ---: |
+| Warung Kopi | 0 | 0 |
+| Kedai Seduh | 40 | 10 |
+| Rumah Kopi | 120 | 30 |
+| Seduh House | 250 | 60 |
+
+Both thresholds apply. The room stores owned item IDs and placements by slot. Purchases debit gold and advance the economy sequence. Removing a display keeps it available for reuse. Reset clears the room. The controller key identifies the tab allowed to write. A takeover checks the previously observed owner inside the save transaction.

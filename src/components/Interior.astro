@@ -1,0 +1,9 @@
+<div class="interior" role="img" :aria-label="t.roomView+' · '+levels[level-1].name+' · '+visuals.map(id=>t[id]).join(', ')">
+  <img src="/assets/shop/room.svg" alt="" width="480" height="300"/>
+  <template x-for="n in level-1" :key="n">
+    <img class="layer" :src="'/assets/shop/level'+(n+1)+'.svg'" alt=""/>
+  </template>
+  <template x-for="id in visuals" :key="id">
+    <img class="piece" :class="id" :src="'/assets/shop/'+(id==='player'?'record':id)+'.svg'" alt=""/>
+  </template>
+</div>

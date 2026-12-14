@@ -1,5 +1,6 @@
 import type { Locale } from "./locale";
 export type Screen =
+  | "manage"
   | "home"
   | "setup"
   | "brewing"
@@ -14,7 +15,7 @@ export type Screen =
 export type Settings = {
   locale: Locale;
   reduced: boolean;
-  quality: "auto" | "low";
+  quality: "auto" | "high" | "low";
 };
 export const settingsKey = "seduh-kopi.settings.v1";
 
@@ -28,7 +29,7 @@ export function readSettings(raw: string | null): Settings {
   return {
     locale: value?.locale === "en-US" ? "en-US" : "id-ID",
     reduced: value?.reduced === true,
-    quality: value?.quality === "low" ? "low" : "auto",
+    quality: value?.quality === "low" || value?.quality === "high" ? value.quality : "auto",
   };
 }
 

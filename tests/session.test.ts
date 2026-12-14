@@ -13,7 +13,7 @@ import {
 } from "../src/game/brew";
 
 describe("preferences", () => {
-  it.each([null, "{", "null", '{"locale":"fr","quality":"high","reduced":1}'])(
+  it.each([null, "{", "null", '{"locale":"fr","quality":"unknown","reduced":1}'])(
     "defaults safely for %s",
     (raw) => {
       expect(readSettings(raw)).toEqual({
