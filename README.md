@@ -46,3 +46,11 @@ Choose Open coffee shop to meet Ardi, Nisa, Pak Budi, Maya, Raka and Dimas. Acce
 Start with 150 g Aceh Gayo. Visit Inventory to check grams and recent transactions. Coffee Market sells 100 g packs for earned gold. Unlock more origins by serving guests. Shop Start uses the chosen dose, including remakes. Choose Resume order after a reload. Practice remains free and pays the original reward. Run `npm run economy:simulate` for deterministic balance scenarios.
 
 [Economy](docs/ECONOMY_SYSTEM.md) · [Stock](docs/INVENTORY_SYSTEM.md) · [Collection](docs/COFFEE_CATALOG.md) · [Recovery](docs/ACTIVE_ORDER_RECOVERY.md) · [Simulation](docs/ECONOMY_BALANCING.md)
+
+## Install and play offline
+
+Serve the production build at the origin root over HTTPS or localhost. On Home, open **Pasang & main luring** or **Install & play offline**. Wait for **Siap dimainkan luring** or **Ready for offline play** before disconnecting. The first visit needs a network connection. Install from the button when offered or use the browser instructions.
+
+Close all tabs and installed windows after saving to activate a waiting update. Reopen to continue. If the download is incomplete, reconnect and run the repair control on Home. Clearing browser data can erase progress.
+
+See [installation and Chrome test commands](docs/PWA_SPEC.md), [offline recovery](docs/OFFLINE_RELIABILITY.md) and [safe updates](docs/UPDATE_STRATEGY.md).

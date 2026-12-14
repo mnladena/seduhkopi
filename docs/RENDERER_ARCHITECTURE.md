@@ -23,3 +23,7 @@ Manual pause, dialogs and background events stop the clock and release pouring. 
 ## Offline boundary
 
 The static page includes all six portraits and the station. The worker precaches the page, CSS, entry, dialogue and other core assets. It skips redundant standalone copies of the inlined art. Rive JS, WASM and binary exports remain optional, integrity checked and cached on demand. A core-only offline install can play in Auto. High falls back to SVG when the optional resources are unavailable. No save schema, gameplay rule or package dependency changed.
+
+## Phase 8B offline verification
+
+The worker checks the core separately from optional files. Only High asks the worker to verify the cached Rive group during a readiness check. The probe reads local responses and cannot trigger a download. The app exposes an optional-animation warning after a player failure or when offline without full High coverage. Selecting High can still render an individually cached scene. Auto and Low issue no Rive requests. The station readiness gate and native timing remain unchanged. See [offline recovery](OFFLINE_RELIABILITY.md).

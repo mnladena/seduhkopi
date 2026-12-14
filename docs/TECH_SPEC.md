@@ -90,3 +90,7 @@ The pure update function in storage.ts composes the existing journal and shop wi
 ## Phase 8A graphics
 
 The [renderer architecture](RENDERER_ARCHITECTURE.md) supersedes earlier Auto loading rules. The same v1 settings key accepts auto, high and low. The station and six portraits ship inline. The worker skips their duplicate public files and retains its content hash and optional resource checks. Neither graphics mode nor animation state enters IndexedDB. Order recovery reads the saved Session snapshot before enabling input.
+
+## Phase 8B web delivery
+
+The [PWA specification](PWA_SPEC.md), [offline resource groups](OFFLINE_RELIABILITY.md) and [update lifecycle](UPDATE_STRATEGY.md) supersede earlier caching details. The production-only web controller owns browser installation prompts, service worker registration, online and visibility checks, and optional storage persistence requests. It uses the Alpine controller's abort signal. The browser worker uses release-specific integrity values for core and optional bytes. Root and /index.html share the same HTML response. Save storage remains independent. No native shell or dependency change.

@@ -877,3 +877,37 @@ summary {
 .management [aria-pressed=true] {border-color:var(--forest);box-shadow:inset 0 0 0 2px var(--sage)}
 @media(prefers-reduced-motion:no-preference){main:not(.simple) .management .piece {animation:receipt .2s ease-out}}
 @media(max-width:405px){.swatches {grid-template-columns:repeat(3,1fr)}}
+
+.offline {
+  margin-top: var(--md);
+  text-align: left;
+  font-size: var(--small);
+  color: var(--text);
+}
+.offline summary::after {
+  content: "+";
+  position: absolute;
+  right: var(--md);
+  top: var(--sm);
+  font-size: var(--large);
+}
+.offline details[open] summary::after { content: "-" }
+.offline summary {
+  position: relative;
+  text-decoration: none;
+  padding: var(--sm) 2.5rem var(--sm) var(--md);
+  min-height: 48px;
+  background: var(--surface);
+  border: var(--edge);
+  border-radius: var(--round);
+  cursor: pointer;
+  font-weight: bold;
+}
+.offline summary small {
+  display: block;
+  font-size: inherit;
+  font-weight: normal;
+  margin-left: 0;
+}
+.offline p { margin: var(--sm) 0; line-height: 1.45 }
+.offline [role=status]:first-child { font-weight: bold }

@@ -40,11 +40,17 @@ Six products, stock, atomic purchases and brewing receipts, offline ticket recov
 
 Manage decorations and equipment, earn reputation through service and unlock four shop levels. See the [save rules](SAVE_SCHEMA.md) and [verification results](TASKS.md).
 
-## Phase 8A ? Animation renderer evaluation, pending review
+## Phase 8A - Animation renderer evaluation, pending review
 
 Auto uses native SVG. High retains opt-in Rive previews. See the [measurement report](ANIMATION_RENDERER_COMPARISON.md). The next decision depends on physical WebView testing and visual review.
 
-## Proposed playtesting and device validation
+## Phase 8B - PWA and offline reliability, pending review
+
+See [installation](PWA_SPEC.md), [offline recovery](OFFLINE_RELIABILITY.md) and [safe updates](UPDATE_STRATEGY.md). Chrome desktop verification is complete.
+
+## Proposed Phase 8C - Device validation and playtesting
+
+Test physical browser installation, storage pressure, low-end cold launches, multiple windows and update recovery before extending scope.
 
 Observe low-stock recovery, Practice income and the appeal of more expensive beans before adjusting any rules.
 

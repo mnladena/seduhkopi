@@ -104,6 +104,7 @@ export function mountRenderer<T extends object>(
   }
   function fail(error: unknown) {
     if (signal.aborted) return;
+    globalThis.dispatchEvent?.(new Event("rive-unavailable"));
     console.warn(spec.artboard + " using SVG", error);
     cleanup();
   }

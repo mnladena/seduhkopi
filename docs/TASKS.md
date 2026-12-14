@@ -115,3 +115,11 @@
 - [x] npm run check passed on 67 files with zero diagnostics. npm test passed 85 tests across nine files. npm run build produced one static page. npm run economy:simulate passed. npm run rive:check and npm run customer:check each verified with zero errors or warnings.
 - [x] Production root, fresh Chrome profiles, network disabled after activation. Verified keyboard, rapid input, emulated touch cancellation, manual pause, freeze, thaw, restored visibility, reduced motion, offline order recovery and four viewport widths. Tested 50 Auto cycles and 50 early-start High cycles. See [evidence and videos](ANIMATION_RENDERER_COMPARISON.md).
 - [ ] Physical Android WebView, native process termination, TalkBack, thermal and battery testing remain unverified. Review before another milestone.
+
+## Phase 8B — PWA and offline reliability, pending review
+
+- [x] Verified a 347-file snapshot before changing the shared Phase 7 and 8A worktree. No staging, commit or history rewrite.
+- [x] Stable origin-root manifest, portrait preference, original maskable icons, localized installation help, verified offline status, storage persistence request and repair.
+- [x] npm run check passed with 70 files and zero diagnostics. npm test passed 88 tests in ten files. npm run build generated one static page. npm run economy:simulate passed. npm run rive:check and npm run customer:check each reported zero errors and warnings.
+- [x] Headless Chrome desktop installed and launched the app standalone with the origin unavailable. Separate fresh-process offline restart and reload passed. Verified Practice, Coffee Shop, native blink and pour, inventory, market, management, purchases, paused order recovery, High fallback and warmed High playback. Verified interrupted installation, corrupt and missing files, quota override, injected transaction abort, two-tab takeover, offline activation, old cache cleanup and preserved save records. See [browser scenarios](PWA_SPEC.md) and [measurements](PERFORMANCE_BASELINE.md).
+- [ ] Physical Android installation, TalkBack, real OS eviction, browser-specific storage policies, actual migration blocking, Safari and Firefox remain unverified. Stop for review.

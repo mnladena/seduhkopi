@@ -18,5 +18,23 @@ import {version} from '../../package.json';
   <div>
     <GameButton class="light" id="settings" @click="open('settings')" x-text="t.settings"/>
   </div>
+  <template x-if="pwa.enabled">
+    <aside class="offline">
+      <p role="status" x-show="ready && !unsaved && !current && !modal && (pwa.waiting || pwa.updateFailed)"
+        x-text="pwa.waiting?t.updateReady:t.updateFailed"></p>
+      <details @toggle="if ($el.open) pwa.check()">
+        <summary><span x-text="t.offlineTitle"></span><small role="status" id="offline-status" x-text="t[pwa.state]"></small></summary>
+        <p x-show="pwa.offline && pwa.state==='offlineReady'" x-text="t.fallbackMode"></p>
+        <p x-show="mode==='rive' && (pwa.animationFailed || (pwa.offline && !pwa.optional))" x-text="t.noAnimation"></p>
+        <template x-if="pwa.canInstall && !pwa.installed">
+          <GameButton id="install-app" @click="pwa.install()" x-text="t.installApp"/>
+        </template>
+        <p x-show="!pwa.canInstall" x-text="pwa.installed?t.installedApp:t.installHelp"></p>
+        <GameButton id="repair-offline" class="light" :disabled="pwa.state==='preparing' || !ready || unsaved || !!current" @click="pwa.retry()" x-text="t.repairOffline"/>
+        <GameButton class="light" x-show="pwa.canPersist" @click="pwa.protect()" x-text="t.protectData"/>
+        <p x-text="t[pwa.protection || 'bestEffort']"></p>
+      </details>
+    </aside>
+  </template>
   <footer><Language/><small>v{version}</small></footer>
 </section>

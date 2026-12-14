@@ -21,7 +21,17 @@ const open = () =>
   new Promise<IDBDatabase>((resolve, reject) => {
     const r = indexedDB.open("brew-bloom", 1);
     r.onupgradeneeded = () => r.result.createObjectStore("save");
-    r.onsuccess = () => resolve(r.result);
+    let blocked = false;
+    r.onblocked = () => {
+      blocked = true;
+      reject(new Error("Save upgrade blocked"));
+    };
+    r.onsuccess = () => {
+      const db = r.result;
+      if (blocked) return db.close();
+      db.onversionchange = () => db.close();
+      resolve(db);
+    };
     r.onerror = () => reject(r.error);
   });
 
@@ -157,8 +167,10 @@ export async function progress(
   mode?: "claim" | "take" | "check",
 ) {
   const db = await open();
-  const claim=mode==="claim"||mode==="take"?await prepare(db,mode==="take"):undefined;let committed=false;
+  let claim: Awaited<ReturnType<typeof prepare>> | undefined;
+  let committed = false;
   try {
+    if (mode === "claim" || mode === "take") claim = await prepare(db, mode === "take");
     return await new Promise<Save>((resolve, reject) => {
       const tx = db.transaction("save", "readwrite");
       const store = tx.objectStore("save");

@@ -1,3 +1,4 @@
+import { offlineApp } from "./pwa";
 import { graphics, liquidScale, stationPainted } from "./renderer";
 import { item, room, type Id, type Item } from "./ownership";
 import { decorations } from "./decorations";
@@ -75,6 +76,7 @@ Alpine.data("brewing", () => {
   return {
     ...standard,
     blocked: false,
+    pwa: offlineApp(),
     interior: room(),
     levels,
     equipment,
@@ -630,6 +632,7 @@ Alpine.data("brewing", () => {
       });
     },
     async init() {
+      if (import.meta.env.PROD && !Capacitor.isNativePlatform()) void this.pwa.start(events.signal, () => this.mode === "rive");
       try {
         this.first = !tutorialSeen(localStorage.getItem(tutorialKey));
         this.settings = readSettings(localStorage.getItem(settingsKey));
@@ -1149,11 +1152,3 @@ Alpine.data("brewing", () => {
   };
 });
 Alpine.start();
-if (
-  !Capacitor.isNativePlatform() &&
-  import.meta.env.PROD &&
-  "serviceWorker" in navigator
-)
-  window.addEventListener("load", () => {
-    void navigator.serviceWorker.register("/sw.js").catch(console.warn);
-  });
